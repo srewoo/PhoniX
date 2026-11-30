@@ -1,0 +1,268 @@
+{
+  "id": 7,
+  "slug": "castle",
+  "title": "Word Builder Castle",
+  "level": "advanced",
+  "units": [
+    {
+      "id": "w7-u01", "title": "Compound words",
+      "focus": [],
+      "rule": "Two small words join to make a big one: sun + set = sunset.",
+      "words": [
+        {"text": "sunset", "graphemes": ["s", "u", "n", "s", "e", "t"], "picture": "🌇", "syllables": ["sun", "set"]},
+        {"text": "cupcake", "graphemes": ["c", "u", "p", "c", "a_e", "k"], "picture": "🧁", "syllables": ["cup", "cake"]},
+        {"text": "rainbow", "graphemes": ["r", "ai", "n", "b", "ow-o"], "picture": "🌈", "syllables": ["rain", "bow"]},
+        {"text": "popcorn", "graphemes": ["p", "o", "p", "c", "or", "n"], "picture": "🍿", "syllables": ["pop", "corn"]},
+        {"text": "sailboat", "graphemes": ["s", "ai", "l", "b", "oa", "t"], "syllables": ["sail", "boat"]},
+        {"text": "airplane", "graphemes": ["air", "p", "l", "a_e", "n"], "picture": "✈️", "syllables": ["air", "plane"]},
+        {"text": "backpack", "graphemes": ["b", "a", "ck", "p", "a", "ck"], "syllables": ["back", "pack"]},
+        {"text": "lunchbox", "graphemes": ["l", "u", "n", "ch", "b", "o", "x"], "syllables": ["lunch", "box"]},
+        {"text": "notebook", "graphemes": ["n", "o_e", "t", "b", "oo-s", "k"], "syllables": ["note", "book"]},
+        {"text": "sandbox", "graphemes": ["s", "a", "n", "d", "b", "o", "x"], "syllables": ["sand", "box"]},
+        {"text": "catfish", "graphemes": ["c", "a", "t", "f", "i", "sh"], "syllables": ["cat", "fish"]},
+        {"text": "bedtime", "graphemes": ["b", "e", "d", "t", "i_e", "m"], "syllables": ["bed", "time"]},
+        {"text": "hilltop", "graphemes": ["h", "i", "ll", "t", "o", "p"], "syllables": ["hill", "top"]}
+      ],
+      "games": ["syllable-chop", "build-a-word"]
+    },
+    {
+      "id": "w7-u02", "title": "un re",
+      "focus": ["un", "re"],
+      "words": [
+        {"text": "unlock", "graphemes": ["un", "l", "o", "ck"], "from": "lock", "wand": "un"},
+        {"text": "unpack", "graphemes": ["un", "p", "a", "ck"], "from": "pack", "wand": "un"},
+        {"text": "unzip", "graphemes": ["un", "z", "i", "p"], "from": "zip", "wand": "un"},
+        {"text": "untie", "graphemes": ["un", "t", "ie"], "from": "tie", "wand": "un"},
+        {"text": "unfair", "graphemes": ["un", "f", "air"], "from": "fair", "wand": "un"},
+        {"text": "unkind", "graphemes": ["un", "k", "i-open", "n", "d"], "from": "kind", "wand": "un"},
+        {"text": "unsafe", "graphemes": ["un", "s", "a_e", "f"], "from": "safe", "wand": "un"},
+        {"text": "unwrap", "graphemes": ["un", "wr", "a", "p"], "from": "wrap", "wand": "un"},
+        {"text": "replay", "graphemes": ["re", "p", "l", "ay"], "from": "play", "wand": "re"},
+        {"text": "rewrite", "graphemes": ["re", "wr", "i_e", "t"], "from": "write", "wand": "re"},
+        {"text": "retell", "graphemes": ["re", "t", "e", "ll"], "from": "tell", "wand": "re"},
+        {"text": "refill", "graphemes": ["re", "f", "i", "ll"], "from": "fill", "wand": "re"},
+        {"text": "reheat", "graphemes": ["re", "h", "ea", "t"], "from": "heat", "wand": "re"},
+        {"text": "restart", "graphemes": ["re", "s", "t", "ar", "t"], "from": "start", "wand": "re"},
+        {"text": "repaint", "graphemes": ["re", "p", "ai", "n", "t"], "from": "paint", "wand": "re"},
+        {"text": "recount", "graphemes": ["re", "c", "ou", "n", "t"], "from": "count", "wand": "re"},
+        {"text": "rerun", "graphemes": ["re", "r", "u", "n"], "from": "run", "wand": "re"}
+      ],
+      "games": ["magic-wand", "sorting-baskets"]
+    },
+    {
+      "id": "w7-u03", "title": "pre dis",
+      "focus": ["pre", "dis"],
+      "words": [
+        {"text": "precut", "graphemes": ["pre", "c", "u", "t"], "from": "cut", "wand": "pre"},
+        {"text": "prewrite", "graphemes": ["pre", "wr", "i_e", "t"], "from": "write", "wand": "pre"},
+        {"text": "prefix", "graphemes": ["pre", "f", "i", "x"], "from": "fix", "wand": "pre"},
+        {"text": "preplan", "graphemes": ["pre", "p", "l", "a", "n"], "from": "plan", "wand": "pre"},
+        {"text": "dislike", "graphemes": ["dis", "l", "i_e", "k"], "from": "like", "wand": "dis"},
+        {"text": "disagree", "graphemes": ["dis", "a-schwa", "g", "r", "ee"], "from": "agree", "wand": "dis"},
+        {"text": "distrust", "graphemes": ["dis", "t", "r", "u", "s", "t"], "from": "trust", "wand": "dis"},
+        {"text": "dismount", "graphemes": ["dis", "m", "ou", "n", "t"], "from": "mount", "wand": "dis"}
+      ],
+      "games": ["magic-wand", "sorting-baskets"]
+    },
+    {
+      "id": "w7-u04", "title": "s and es",
+      "focus": ["suf-s", "suf-es"],
+      "words": [
+        {"text": "cats", "graphemes": ["c", "a", "t", "suf-s"], "from": "cat", "wand": "s"},
+        {"text": "dogs", "graphemes": ["d", "o", "g", "suf-s"], "from": "dog", "wand": "s"},
+        {"text": "hats", "graphemes": ["h", "a", "t", "suf-s"], "from": "hat", "wand": "s"},
+        {"text": "pigs", "graphemes": ["p", "i", "g", "suf-s"], "from": "pig", "wand": "s"},
+        {"text": "cups", "graphemes": ["c", "u", "p", "suf-s"], "from": "cup", "wand": "s"},
+        {"text": "books", "graphemes": ["b", "oo-s", "k", "suf-s"], "from": "book", "wand": "s"},
+        {"text": "trees", "graphemes": ["t", "r", "ee", "suf-s"], "from": "tree", "wand": "s"},
+        {"text": "cakes", "graphemes": ["c", "a_e", "k", "suf-s"], "from": "cake", "wand": "s"},
+        {"text": "boxes", "graphemes": ["b", "o", "x", "suf-es"], "from": "box", "wand": "es"},
+        {"text": "foxes", "graphemes": ["f", "o", "x", "suf-es"], "from": "fox", "wand": "es"},
+        {"text": "dishes", "graphemes": ["d", "i", "sh", "suf-es"], "from": "dish", "wand": "es"},
+        {"text": "wishes", "graphemes": ["w", "i", "sh", "suf-es"], "from": "wish", "wand": "es"},
+        {"text": "buses", "graphemes": ["b", "u", "s", "suf-es"], "from": "bus", "wand": "es"},
+        {"text": "kisses", "graphemes": ["k", "i", "ss", "suf-es"], "from": "kiss", "wand": "es"},
+        {"text": "benches", "graphemes": ["b", "e", "n", "ch", "suf-es"], "from": "bench", "wand": "es"},
+        {"text": "brushes", "graphemes": ["b", "r", "u", "sh", "suf-es"], "from": "brush", "wand": "es"},
+        {"text": "peaches", "graphemes": ["p", "ea", "ch", "suf-es"], "from": "peach", "wand": "es"}
+      ],
+      "games": ["sorting-baskets", "magic-wand"]
+    },
+    {
+      "id": "w7-u05", "title": "ing",
+      "focus": ["suf-ing"],
+      "words": [
+        {"text": "jumping", "graphemes": ["j", "u", "m", "p", "suf-ing"], "from": "jump", "wand": "ing"},
+        {"text": "hopping", "graphemes": ["h", "o", "pp", "suf-ing"], "from": "hop", "wand": "ing"},
+        {"text": "running", "graphemes": ["r", "u", "nn", "suf-ing"], "from": "run", "wand": "ing"},
+        {"text": "sitting", "graphemes": ["s", "i", "tt", "suf-ing"], "from": "sit", "wand": "ing"},
+        {"text": "digging", "graphemes": ["d", "i", "gg", "suf-ing"], "from": "dig", "wand": "ing"},
+        {"text": "packing", "graphemes": ["p", "a", "ck", "suf-ing"], "from": "pack", "wand": "ing"},
+        {"text": "looking", "graphemes": ["l", "oo-s", "k", "suf-ing"], "from": "look", "wand": "ing"},
+        {"text": "playing", "graphemes": ["p", "l", "ay", "suf-ing"], "from": "play", "wand": "ing"},
+        {"text": "eating", "graphemes": ["ea", "t", "suf-ing"], "from": "eat", "wand": "ing"},
+        {"text": "singing", "graphemes": ["s", "i", "ng", "suf-ing"], "from": "sing", "wand": "ing"},
+        {"text": "fishing", "graphemes": ["f", "i", "sh", "suf-ing"], "from": "fish", "wand": "ing"},
+        {"text": "camping", "graphemes": ["c", "a", "m", "p", "suf-ing"], "from": "camp", "wand": "ing"},
+        {"text": "clapping", "graphemes": ["c", "l", "a", "pp", "suf-ing"], "from": "clap", "wand": "ing"},
+        {"text": "swimming", "graphemes": ["s", "w", "i", "mm", "suf-ing"], "from": "swim", "wand": "ing"}
+      ],
+      "games": ["magic-wand", "build-a-word"]
+    },
+    {
+      "id": "w7-u06", "title": "ed",
+      "focus": ["suf-ed"],
+      "words": [
+        {"text": "jumped", "graphemes": ["j", "u", "m", "p", "suf-ed"], "from": "jump", "wand": "ed"},
+        {"text": "looked", "graphemes": ["l", "oo-s", "k", "suf-ed"], "from": "look", "wand": "ed"},
+        {"text": "played", "graphemes": ["p", "l", "ay", "suf-ed"], "from": "play", "wand": "ed"},
+        {"text": "helped", "graphemes": ["h", "e", "l", "p", "suf-ed"], "from": "help", "wand": "ed"},
+        {"text": "camped", "graphemes": ["c", "a", "m", "p", "suf-ed"], "from": "camp", "wand": "ed"},
+        {"text": "filled", "graphemes": ["f", "i", "ll", "suf-ed"], "from": "fill", "wand": "ed"},
+        {"text": "packed", "graphemes": ["p", "a", "ck", "suf-ed"], "from": "pack", "wand": "ed"},
+        {"text": "painted", "graphemes": ["p", "ai", "n", "t", "suf-ed"], "from": "paint", "wand": "ed"},
+        {"text": "hopped", "graphemes": ["h", "o", "pp", "suf-ed"], "from": "hop", "wand": "ed"},
+        {"text": "clapped", "graphemes": ["c", "l", "a", "pp", "suf-ed"], "from": "clap", "wand": "ed"},
+        {"text": "rained", "graphemes": ["r", "ai", "n", "suf-ed"], "from": "rain", "wand": "ed"},
+        {"text": "cooked", "graphemes": ["c", "oo-s", "k", "suf-ed"], "from": "cook", "wand": "ed"},
+        {"text": "yelled", "graphemes": ["y", "e", "ll", "suf-ed"], "from": "yell", "wand": "ed"},
+        {"text": "stopped", "graphemes": ["s", "t", "o", "pp", "suf-ed"], "from": "stop", "wand": "ed"}
+      ],
+      "nonsense": [
+        {"text": "zumped", "graphemes": ["z", "u", "m", "p", "suf-ed"]},
+        {"text": "yibbed", "graphemes": ["y", "i", "bb", "suf-ed"]},
+        {"text": "wocked", "graphemes": ["w", "o", "ck", "suf-ed"]},
+        {"text": "vemmed", "graphemes": ["v", "e", "mm", "suf-ed"]}
+      ],
+      "games": ["magic-wand", "word-fishing"]
+    },
+    {
+      "id": "w7-u07", "title": "er and est",
+      "focus": ["suf-er", "suf-est"],
+      "words": [
+        {"text": "bigger", "graphemes": ["b", "i", "gg", "suf-er"], "from": "big", "wand": "er"},
+        {"text": "slower", "graphemes": ["s", "l", "ow-o", "suf-er"], "from": "slow", "wand": "er"},
+        {"text": "colder", "graphemes": ["c", "o-open", "l", "d", "suf-er"], "from": "cold", "wand": "er"},
+        {"text": "quicker", "graphemes": ["qu", "i", "ck", "suf-er"], "from": "quick", "wand": "er"},
+        {"text": "darker", "graphemes": ["d", "ar", "k", "suf-er"], "from": "dark", "wand": "er"},
+        {"text": "louder", "graphemes": ["l", "ou", "d", "suf-er"], "from": "loud", "wand": "er"},
+        {"text": "sweeter", "graphemes": ["s", "w", "ee", "t", "suf-er"], "from": "sweet", "wand": "er"},
+        {"text": "higher", "graphemes": ["h", "igh", "suf-er"], "from": "high", "wand": "er"},
+        {"text": "kinder", "graphemes": ["k", "i-open", "n", "d", "suf-er"], "from": "kind", "wand": "er"},
+        {"text": "shorter", "graphemes": ["sh", "or", "t", "suf-er"], "from": "short", "wand": "er"},
+        {"text": "biggest", "graphemes": ["b", "i", "gg", "suf-est"], "from": "big", "wand": "est"},
+        {"text": "darkest", "graphemes": ["d", "ar", "k", "suf-est"], "from": "dark", "wand": "est"},
+        {"text": "coolest", "graphemes": ["c", "oo", "l", "suf-est"], "from": "cool", "wand": "est"},
+        {"text": "loudest", "graphemes": ["l", "ou", "d", "suf-est"], "from": "loud", "wand": "est"},
+        {"text": "sweetest", "graphemes": ["s", "w", "ee", "t", "suf-est"], "from": "sweet", "wand": "est"},
+        {"text": "quickest", "graphemes": ["qu", "i", "ck", "suf-est"], "from": "quick", "wand": "est"},
+        {"text": "slowest", "graphemes": ["s", "l", "ow-o", "suf-est"], "from": "slow", "wand": "est"},
+        {"text": "brightest", "graphemes": ["b", "r", "igh", "t", "suf-est"], "from": "bright", "wand": "est"},
+        {"text": "smartest", "graphemes": ["s", "m", "ar", "t", "suf-est"], "from": "smart", "wand": "est"},
+        {"text": "kindest", "graphemes": ["k", "i-open", "n", "d", "suf-est"], "from": "kind", "wand": "est"}
+      ],
+      "games": ["sorting-baskets", "magic-wand"]
+    },
+    {
+      "id": "w7-u08", "title": "ly ful less",
+      "focus": ["suf-ly", "suf-ful", "suf-less"],
+      "words": [
+        {"text": "slowly", "graphemes": ["s", "l", "ow-o", "suf-ly"], "from": "slow", "wand": "ly"},
+        {"text": "quickly", "graphemes": ["qu", "i", "ck", "suf-ly"], "from": "quick", "wand": "ly"},
+        {"text": "badly", "graphemes": ["b", "a", "d", "suf-ly"], "from": "bad", "wand": "ly"},
+        {"text": "sadly", "graphemes": ["s", "a", "d", "suf-ly"], "from": "sad", "wand": "ly"},
+        {"text": "gladly", "graphemes": ["g", "l", "a", "d", "suf-ly"], "from": "glad", "wand": "ly"},
+        {"text": "loudly", "graphemes": ["l", "ou", "d", "suf-ly"], "from": "loud", "wand": "ly"},
+        {"text": "kindly", "graphemes": ["k", "i-open", "n", "d", "suf-ly"], "from": "kind", "wand": "ly"},
+        {"text": "helpful", "graphemes": ["h", "e", "l", "p", "suf-ful"], "from": "help", "wand": "ful"},
+        {"text": "playful", "graphemes": ["p", "l", "ay", "suf-ful"], "from": "play", "wand": "ful"},
+        {"text": "joyful", "graphemes": ["j", "oy", "suf-ful"], "from": "joy", "wand": "ful"},
+        {"text": "careful", "graphemes": ["c", "are", "suf-ful"], "from": "care", "wand": "ful"},
+        {"text": "hopeful", "graphemes": ["h", "o_e", "p", "suf-ful"], "from": "hope", "wand": "ful"},
+        {"text": "painful", "graphemes": ["p", "ai", "n", "suf-ful"], "from": "pain", "wand": "ful"},
+        {"text": "restful", "graphemes": ["r", "e", "s", "t", "suf-ful"], "from": "rest", "wand": "ful"},
+        {"text": "handful", "graphemes": ["h", "a", "n", "d", "suf-ful"], "from": "hand", "wand": "ful"},
+        {"text": "careless", "graphemes": ["c", "are", "suf-less"], "from": "care", "wand": "less"},
+        {"text": "painless", "graphemes": ["p", "ai", "n", "suf-less"], "from": "pain", "wand": "less"},
+        {"text": "restless", "graphemes": ["r", "e", "s", "t", "suf-less"], "from": "rest", "wand": "less"},
+        {"text": "endless", "graphemes": ["e", "n", "d", "suf-less"], "from": "end", "wand": "less"},
+        {"text": "sleepless", "graphemes": ["s", "l", "ee", "p", "suf-less"], "from": "sleep", "wand": "less"},
+        {"text": "harmless", "graphemes": ["h", "ar", "m", "suf-less"], "from": "harm", "wand": "less"},
+        {"text": "cloudless", "graphemes": ["c", "l", "ou", "d", "suf-less"], "from": "cloud", "wand": "less"}
+      ],
+      "games": ["sorting-baskets", "magic-wand"]
+    },
+    {
+      "id": "w7-u09", "title": "Closed and open beats",
+      "focus": [],
+      "rule": "A closed beat ends with a consonant (pic-nic). An open beat ends with a vowel (ti-ger).",
+      "words": [
+        {"text": "picnic", "graphemes": ["p", "i", "c", "n", "i", "c"], "syllables": ["pic", "nic"]},
+        {"text": "napkin", "graphemes": ["n", "a", "p", "k", "i", "n"], "syllables": ["nap", "kin"]},
+        {"text": "contest", "graphemes": ["c", "o", "n", "t", "e", "s", "t"], "syllables": ["con", "test"]},
+        {"text": "kitten", "graphemes": ["k", "i", "tt", "e", "n"], "syllables": ["kit", "ten"]},
+        {"text": "muffin", "graphemes": ["m", "u", "ff", "i", "n"], "syllables": ["muf", "fin"]},
+        {"text": "magnet", "graphemes": ["m", "a", "g", "n", "e", "t"], "syllables": ["mag", "net"]},
+        {"text": "paper", "graphemes": ["p", "a-open", "p", "er"], "syllables": ["pa", "per"]},
+        {"text": "tiger", "graphemes": ["t", "i-open", "g", "er"], "picture": "🐯", "syllables": ["ti", "ger"]},
+        {"text": "tennis", "graphemes": ["t", "e", "nn", "i", "s"], "syllables": ["ten", "nis"]},
+        {"text": "pilot", "graphemes": ["p", "i-open", "l", "o", "t"], "syllables": ["pi", "lot"]},
+        {"text": "spider", "graphemes": ["s", "p", "i-open", "d", "er"], "picture": "🕷️", "syllables": ["spi", "der"]},
+        {"text": "open", "graphemes": ["o-open", "p", "e", "n"], "syllables": ["o", "pen"]},
+        {"text": "hotel", "graphemes": ["h", "o-open", "t", "e", "l"], "syllables": ["ho", "tel"]},
+        {"text": "silent", "graphemes": ["s", "i-open", "l", "e", "n", "t"], "syllables": ["si", "lent"]},
+        {"text": "pony", "graphemes": ["p", "o-open", "n", "y-ee"], "syllables": ["po", "ny"]}
+      ],
+      "nonsense": [
+        {"text": "nebbit", "graphemes": ["n", "e", "bb", "i", "t"]},
+        {"text": "zimmet", "graphemes": ["z", "i", "mm", "e", "t"]},
+        {"text": "jopkin", "graphemes": ["j", "o", "p", "k", "i", "n"]},
+        {"text": "tuppen", "graphemes": ["t", "u", "pp", "e", "n"]}
+      ],
+      "games": ["syllable-chop", "word-fishing"]
+    },
+    {
+      "id": "w7-u10", "title": "Long words",
+      "focus": [],
+      "rule": "Split long words between two consonants (rab-bit) or after a long vowel (ro-bot).",
+      "words": [
+        {"text": "rabbit", "graphemes": ["r", "a", "bb", "i", "t"], "picture": "🐰", "syllables": ["rab", "bit"]},
+        {"text": "robot", "graphemes": ["r", "o-open", "b", "o", "t"], "picture": "🤖", "syllables": ["ro", "bot"]},
+        {"text": "pumpkin", "graphemes": ["p", "u", "m", "p", "k", "i", "n"], "syllables": ["pump", "kin"]},
+        {"text": "carpet", "graphemes": ["c", "ar", "p", "e", "t"], "syllables": ["car", "pet"]},
+        {"text": "garden", "graphemes": ["g", "ar", "d", "e", "n"], "syllables": ["gar", "den"]},
+        {"text": "puppet", "graphemes": ["p", "u", "pp", "e", "t"], "syllables": ["pup", "pet"]},
+        {"text": "dentist", "graphemes": ["d", "e", "n", "t", "i", "s", "t"], "syllables": ["den", "tist"]},
+        {"text": "insect", "graphemes": ["i", "n", "s", "e", "c", "t"], "syllables": ["in", "sect"]},
+        {"text": "token", "graphemes": ["t", "o-open", "k", "e", "n"], "syllables": ["to", "ken"]},
+        {"text": "number", "graphemes": ["n", "u", "m", "b", "er"], "syllables": ["num", "ber"]},
+        {"text": "tunnel", "graphemes": ["t", "u", "nn", "e", "l"], "syllables": ["tun", "nel"]},
+        {"text": "ladder", "graphemes": ["l", "a", "dd", "er"], "picture": "🪜", "syllables": ["lad", "der"]},
+        {"text": "frozen", "graphemes": ["f", "r", "o-open", "z", "e", "n"], "syllables": ["fro", "zen"]},
+        {"text": "pencil", "graphemes": ["p", "e", "n", "c-s", "i", "l"], "picture": "✏️", "syllables": ["pen", "cil"]}
+      ],
+      "sentences": [
+        {"text": "The rabbit sat in the garden.", "gap": 1},
+        {"text": "The robot sat on the carpet.", "gap": 5},
+        {"text": "A puppet is in the tunnel.", "gap": 1},
+        {"text": "We can see the insect.", "gap": 4},
+        {"text": "The pumpkin is in the garden.", "gap": 5},
+        {"text": "I see a token and a pencil.", "gap": 3}
+      ],
+      "games": ["syllable-chop", "sentence-train"]
+    }
+  ],
+  "storybook": {
+    "title": "The Robot and the Rabbit",
+    "pages": [
+      {"text": "The robot is in the garden.", "picture": "🤖"},
+      {"text": "A rabbit sat in the sandbox.", "picture": "🐰"},
+      {"text": "The robot can unlock the lunchbox.", "picture": "🤖"},
+      {"text": "It is a cupcake! Yum, yum.", "picture": "🧁"},
+      {"text": "The rabbit is playful.", "picture": "🐰"},
+      {"text": "The robot is helpful.", "picture": "🤖"},
+      {"text": "The robot and the rabbit sit in the sunset.", "picture": "🌇"},
+      {"text": "It was a good day.", "picture": "😊"}
+    ]
+  }
+}

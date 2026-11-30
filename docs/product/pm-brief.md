@@ -67,7 +67,7 @@ MVP is fully playable with no microphone.
 Progress: sounds mastered per world, "to revisit" list, time on task, 7-day activity. Settings: daily session timer with gentle wind-down (not hard cut mid-lesson), sound/music sliders, accent US/UK, daily goal, reset progress, delete all data, multiple child profiles (name and avatar only). Printable weekly summary (v2).
 
 ## 8. Prioritised scope
-**MVP (must):** Worlds 1-4 fully authored (34 units), games 1-6 and 8, recorded phoneme audio (US+UK), world map, daily goal, gentle streak with freeze, companion pet and sticker book, spaced repetition, parent gate and dashboard, timer, offline, Android build and Chrome extension (new-tab and popup "5-minute adventure", shared storage per surface).
+**MVP (must):** Worlds 1-4 fully authored (34 units), games 1-6 and 8, recorded phoneme audio (US+UK), world map, daily goal, gentle streak with freeze, companion pet and sticker book, spaced repetition, parent gate and dashboard, timer, offline, Android build and Chrome extension (new-tab and popup "5-minute adventure", shared storage per surface). Update: the extension now opens in a full browser tab on toolbar click; the popup is superseded.
 **v2:** Worlds 5-6, games 7, 9 (opt-in mic), 10, decodable storybooks, cross-device parent sync, teacher report, additional accents, placement quiz that skips known sounds.
 **Later:** Worlds 7-8 completion, Spanish/other languages, classroom mode, iOS.
 

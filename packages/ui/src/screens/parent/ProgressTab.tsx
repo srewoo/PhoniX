@@ -1,0 +1,43 @@
+import { useEffect, useState } from 'react';
+import type { Profile, ProfileProgress } from '@phonix/core';
+import { GRAPHEMES, WORLDS } from '@phonix/content';
+import { useApp, useDeps } from '../../state/AppProvider';
+
+type Row = { profile: Profile; progress: ProfileProgress };
+
+export function ProgressTab() {
+  const { repo, clock } = useDeps();
+  const profiles = useApp((s) => s.profiles);
+  const [rows, setRows] = useState<Row[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    Promise.all(profiles.map(async (profile) => ({ profile, progress: await repo.progress(profile.id) })))
+      .then((r) => { if (live) setRows(r); }).catch(() => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [profiles, repo]);
+  if (failed) return <p role="alert">Progress could not be read. Try closing and reopening the app.</p>;
+  if (!rows) return <p aria-busy="true">Loading progress</p>;
+  if (rows.length === 0) return <p>No explorers yet. Add one from the explorer screen.</p>;
+  const last7 = Array.from({ length: 7 }, (_, i) => new Date(Date.parse(`${clock.today()}T00:00:00Z`) - i * 86_400_000).toISOString().slice(0, 10));
+  return (
+    <div className="parent__grid">
+      {rows.map(({ profile, progress }) => {
+        const revisit = Object.values(progress.srs).filter((i) => i.box <= 2).map((i) => GRAPHEMES.get(i.itemId.slice(2))?.display ?? i.itemId);
+        return (
+          <article key={profile.id} className="parent__card">
+            <h2>{profile.name || `${profile.owlColour} owl`} ({profile.level})</h2>
+            <ul>
+              {WORLDS.map((w) => {
+                const done = w.units.filter((u) => progress.unitResults[u.id]).length;
+                return done > 0 ? <li key={w.id}>{w.title}: {done} of {w.units.length} units</li> : null;
+              })}
+            </ul>
+            <p>Sounds to revisit: {revisit.length ? revisit.join(', ') : 'none right now'}</p>
+            <p>Minutes in the last 7 days: {last7.reduce((sum, d) => sum + (progress.minutesByDay[d] ?? 0), 0)}</p>
+          </article>
+        );
+      })}
+    </div>
+  );
+}

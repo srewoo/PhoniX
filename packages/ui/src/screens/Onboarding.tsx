@@ -1,0 +1,56 @@
+import { useEffect, useState } from 'react';
+import { OWL_COLOURS, type Level } from '@phonix/core';
+import { Button } from '../components/Button';
+import { Owl } from '../components/Owl';
+import { useApp, useDeps } from '../state/AppProvider';
+import './Onboarding.css';
+
+const LEVEL_TEXT: Record<Level, string> = {
+  basic: 'Basic: letter sounds and first words',
+  intermediate: 'Intermediate: magic e and vowel teams',
+  advanced: 'Advanced: long words and stories',
+};
+
+export function Onboarding() {
+  const { audio } = useDeps();
+  const createProfile = useApp((s) => s.createProfile);
+  const go = useApp((s) => s.go);
+  const [colour, setColour] = useState<(typeof OWL_COLOURS)[number]>('peach');
+  const suggested = useApp((s) => s.suggestedLevel);
+  const [level, setLevel] = useState<Level>(suggested ?? 'basic');
+  const [name, setName] = useState('');
+
+  useEffect(() => { void audio.play('instruction.welcome'); }, [audio]);
+
+  return (
+    <main className="screen onboarding">
+      <Owl colour={colour} mood="happy" size={160} label="Your owl friend" />
+      <h1>Hello! Let us meet your owl</h1>
+      <fieldset>
+        <legend>Pick your owl</legend>
+        <div className="onboarding__row">
+          {OWL_COLOURS.map((c) => (
+            <label key={c} className={`chip ${colour === c ? 'chip--on' : ''}`}>
+              <input type="radio" name="owl" value={c} checked={colour === c} onChange={() => setColour(c)} className="visually-hidden" />
+              <Owl colour={c} mood="idle" size={56} label="" /> <span>{c} owl</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Where do you want to start?</legend>
+        {(Object.keys(LEVEL_TEXT) as Level[]).map((l) => (
+          <label key={l} className={`chip chip--wide ${level === l ? 'chip--on' : ''}`}>
+            <input type="radio" name="level" value={l} checked={level === l} onChange={() => setLevel(l)} className="visually-hidden" />
+            {LEVEL_TEXT[l]}
+          </label>
+        ))}
+        <Button variant="quiet" size="md" onClick={() => go({ name: 'placement' })}>Not sure? Try a two minute sound check</Button>
+      </fieldset>
+      <label className="onboarding__name">Your name (you can skip this)
+        <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} autoComplete="off" />
+      </label>
+      <Button variant="primary" onClick={() => void createProfile({ name, owlColour: colour, level })}>Start my adventure</Button>
+    </main>
+  );
+}

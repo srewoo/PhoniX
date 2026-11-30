@@ -1,0 +1,16 @@
+.lesson { max-width: 900px; margin: 0 auto; width: 100%; }
+.lesson__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.lesson__title { font-size: var(--text-title); margin: 0; }
+.lesson__steps { display: flex; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+.lesson__steps li { width: 28px; height: 8px; border-radius: 4px; background: #fff; border: 2px solid var(--cocoa); }
+.lesson__steps li.is-done { background: var(--cocoa); }
+.lesson__steps li.is-now { background: var(--butter); }
+.meet { display: grid; gap: var(--space-8); justify-items: center; }
+.meet__rule { font-size: var(--text-title); text-align: center; max-width: 28ch; }
+.meet__cards { display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: center; }
+.meet__card { background: var(--peach); border-radius: var(--radius-card); padding: var(--space-6); display: grid; gap: var(--space-3); justify-items: center; }
+.meet__grapheme { font: inherit; color: var(--cocoa); font-size: var(--text-taught); font-weight: 700; min-width: 160px; border: 0; background: var(--cream); border-radius: var(--radius-card); cursor: pointer; }
+.meet__example { border: 0; background: transparent; color: var(--cocoa); font: inherit; font-size: 1.5rem; text-decoration: underline; cursor: pointer; min-height: var(--tap-min); }
+.star { font-size: 3rem; color: var(--peach); }
+.star--on { color: var(--cocoa); }
+.stars { margin: 0; }

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PhoniX</string>
+    <string name="title_activity_main">PhoniX</string>
+    <string name="package_name">app.phonix.learn</string>
+    <string name="custom_url_scheme">app.phonix.learn</string>
+</resources>

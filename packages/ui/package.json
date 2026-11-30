@@ -1,0 +1,8 @@
+{
+  "name": "@phonix/ui", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.ts",
+  "dependencies": {
+    "@fontsource/andika": "^5.1.0", "@phonix/audio": "0.1.0", "@phonix/content": "0.1.0", "@phonix/core": "0.1.0",
+    "dexie": "^4.0.10", "react": "^18.3.1", "react-dom": "^18.3.1", "zustand": "^4.5.5"
+  },
+  "devDependencies": { "vite": "^5.4.11" }
+}

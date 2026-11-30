@@ -121,11 +121,11 @@ packages/
                AudioEngine, owl SVG, screens (profile picker, map, lesson, garden, sticker book, parent area)
 apps/
   android/     Capacitor shell; assets bundled in APK; hardware back button mapped to app navigation
-  extension/   Chrome MV3: action popup (quick adventure) + full-tab app page; zero permissions
+  extension/   Chrome MV3: toolbar click opens PhoniX in a full browser tab (focuses it if already open); optional full-screen toggle; zero permissions
 ```
 
 - **Tooling:** pnpm workspaces, TypeScript strict, Vite, Vitest, React Testing Library, Playwright. State with Zustand. Storage with Dexie (IndexedDB).
-- **Storage:** IndexedDB works in Capacitor WebView and in extension pages (popup and tab share the extension origin, so they share progress). `core` depends only on a `ProgressStore` interface; the Dexie adapter lives in `ui`.
+- **Storage:** IndexedDB works in Capacitor WebView and in extension pages (all extension tabs share the extension origin, so they share progress). `core` depends only on a `ProgressStore` interface; the Dexie adapter lives in `ui`.
 - **Data model:**
   - `Household { accent: 'us'|'uk', dailyGoal: 1|2|3, sessionMinutes: number|null, musicVolume, sfxVolume, parentGateSeed }`
   - `Profile { id, name, owlColour, level: 'basic'|'intermediate'|'advanced', createdAt }`
@@ -156,7 +156,7 @@ apps/
 - `core`: unit tests for lesson engine, SRS, streak (including freezes and week boundaries), rewards, migrations. Target >= 90% line coverage.
 - `content`: schema validation, decodability check (each word only uses graphemes taught up to that unit plus heart words), audio key presence per accent.
 - `ui`: RTL tests per game module (round generation, correct/incorrect paths, keyboard operation), screen state tests (empty/loading/error).
-- E2E: Playwright on web build (first launch to unit 1 complete), Playwright with the unpacked extension (popup and tab share progress).
+- E2E: Playwright on web build (first launch to unit 1 complete), Playwright with the unpacked extension (two app tabs share progress).
 - Accessibility: axe checks in E2E, keyboard-only lesson completion, contrast checks for palette tokens.
 - Android: manual smoke on emulator once the Android SDK is installed.
 

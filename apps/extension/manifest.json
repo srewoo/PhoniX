@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "PhoniX",
+  "version": "0.1.0",
+  "description": "Gentle phonics adventures for children aged 4 to 12. Works offline. No accounts, no ads.",
+  "action": { "default_title": "PhoniX" },
+  "background": { "service_worker": "sw.js", "type": "module" },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+  }
+}

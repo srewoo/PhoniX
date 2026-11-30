@@ -1,0 +1,27 @@
+.tiles { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+.tile { min-width: 80px; min-height: 80px; padding: var(--space-2) var(--space-4); border: 3px solid var(--cocoa); border-radius: var(--radius-control);
+  background: #fff; font-size: 2rem; font-weight: 700; cursor: pointer; }
+.tile--on { background: var(--butter); }
+.tile:disabled { opacity: 0.45; cursor: not-allowed; }
+.stones { display: flex; gap: var(--space-3); list-style: none; padding: 0; margin: 0; flex-wrap: wrap; justify-content: center; }
+.stone { width: 72px; height: 48px; border-radius: 50%; background: #d9cbb8; display: grid; place-items: center; font-size: 1.5rem; font-weight: 700; }
+.stone--on { background: var(--mint); transform: translateY(-4px); transition: transform 160ms var(--ease-pop); }
+.word-card { font-size: var(--text-taught); font-weight: 700; background: #fff; border-radius: var(--radius-card); padding: var(--space-4) var(--space-8); border: 0; cursor: pointer; }
+.slots { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; gap: var(--space-2); }
+.slot { width: 52px; height: 88px; border-bottom: 6px solid var(--cocoa); display: grid; place-items: center; font-size: clamp(1.5rem, 8vw, 2.5rem); font-weight: 700; }
+@media (min-width: 600px) { .slot { width: 80px; } }  /* six 80px slots overflow a 400px phone */
+@media (prefers-reduced-motion: reduce) { .stone--on { transition: none; } }
+.pads { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; }
+.pad { display: grid; gap: var(--space-2); justify-items: center; background: var(--mint); border-radius: 50% 50% 46% 54%; padding: var(--space-4); }
+.pad__hear { min-height: max(44px, var(--tap-min)); min-width: 44px; border: 0; background: transparent; text-decoration: underline; cursor: pointer; }
+.baskets { display: flex; gap: var(--space-4); flex-wrap: wrap; justify-content: center; }
+.basket { min-width: 120px; min-height: 100px; border: 3px solid var(--cocoa); border-radius: 12px 12px 40px 40px; background: var(--butter); font-size: 2rem; font-weight: 700; cursor: pointer; }
+.chop__gap::before { content: ''; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 4px; margin-left: -2px; border-left: 4px dotted rgb(61 44 46 / 0.25); }  /* faint idle line so children can see where to chop */
+.chop__gap--on::before { border-left-color: var(--coral); }
+.train { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; }
+.car { padding: var(--space-3) var(--space-4); border-radius: 12px; background: var(--peach); font-size: 1.75rem; font-weight: 700; }
+.car--gap { background: #fff; border: 3px dashed var(--cocoa); min-width: 96px; text-align: center; }
+.car--lit { outline: 3px solid var(--coral); }
+.chop { display: flex; align-items: center; font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 700; flex-wrap: nowrap; justify-content: center; }
+.chop__gap { position: relative; flex: none; width: 12px; min-height: 64px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.chop__gap::after { content: ''; position: absolute; inset: -8px -16px; }

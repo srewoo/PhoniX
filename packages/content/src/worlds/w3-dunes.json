@@ -1,0 +1,260 @@
+{
+  "id": 3,
+  "slug": "dunes",
+  "title": "Digraph Dunes",
+  "level": "basic",
+  "units": [
+    {
+      "id": "w3-u01",
+      "title": "sh",
+      "focus": ["sh"],
+      "words": [
+        { "text": "ship", "graphemes": ["sh", "i", "p"],
+          "picture": "🚢" },
+        { "text": "shop", "graphemes": ["sh", "o", "p"] },
+        { "text": "shed", "graphemes": ["sh", "e", "d"] },
+        { "text": "shell", "graphemes": ["sh", "e", "ll"],
+          "picture": "🐚" },
+        { "text": "shin", "graphemes": ["sh", "i", "n"] },
+        { "text": "shut", "graphemes": ["sh", "u", "t"] },
+        { "text": "fish", "graphemes": ["f", "i", "sh"],
+          "picture": "🐟" },
+        { "text": "dish", "graphemes": ["d", "i", "sh"],
+          "picture": "🍽️" },
+        { "text": "wish", "graphemes": ["w", "i", "sh"] },
+        { "text": "rush", "graphemes": ["r", "u", "sh"] },
+        { "text": "hush", "graphemes": ["h", "u", "sh"] },
+        { "text": "brush", "graphemes": ["b", "r", "u", "sh"],
+          "picture": "🪥" }
+      ],
+      "games": ["sound-pop", "build-a-word"]
+    },
+    {
+      "id": "w3-u02",
+      "title": "ch",
+      "focus": ["ch"],
+      "words": [
+        { "text": "chop", "graphemes": ["ch", "o", "p"] },
+        { "text": "chip", "graphemes": ["ch", "i", "p"],
+          "picture": "🍟" },
+        { "text": "chin", "graphemes": ["ch", "i", "n"] },
+        { "text": "chat", "graphemes": ["ch", "a", "t"] },
+        { "text": "check", "graphemes": ["ch", "e", "ck"] },
+        { "text": "chick", "graphemes": ["ch", "i", "ck"],
+          "picture": "🐥" },
+        { "text": "chest", "graphemes": ["ch", "e", "s", "t"] },
+        { "text": "much", "graphemes": ["m", "u", "ch"] },
+        { "text": "rich", "graphemes": ["r", "i", "ch"] },
+        { "text": "lunch", "graphemes": ["l", "u", "n", "ch"] },
+        { "text": "bench", "graphemes": ["b", "e", "n", "ch"] },
+        { "text": "munch", "graphemes": ["m", "u", "n", "ch"] }
+      ],
+      "games": ["sound-pop", "sound-slide"]
+    },
+    {
+      "id": "w3-u03",
+      "title": "th (thin)",
+      "focus": ["th"],
+      "words": [
+        { "text": "thin", "graphemes": ["th", "i", "n"] },
+        { "text": "thick", "graphemes": ["th", "i", "ck"] },
+        { "text": "thump", "graphemes": ["th", "u", "m", "p"] },
+        { "text": "thud", "graphemes": ["th", "u", "d"] },
+        { "text": "bath", "graphemes": ["b", "a", "th"],
+          "picture": "🛁" },
+        { "text": "math", "graphemes": ["m", "a", "th"] },
+        { "text": "moth", "graphemes": ["m", "o", "th"] },
+        { "text": "path", "graphemes": ["p", "a", "th"] },
+        { "text": "cloth", "graphemes": ["c", "l", "o", "th"] },
+        { "text": "sloth", "graphemes": ["s", "l", "o", "th"] }
+      ],
+      "games": ["sound-pop", "stepping-stones"]
+    },
+    {
+      "id": "w3-u04",
+      "title": "th (this)",
+      "focus": ["th-v"],
+      "words": [
+        { "text": "this", "graphemes": ["th-v", "i", "s"] },
+        { "text": "that", "graphemes": ["th-v", "a", "t"] },
+        { "text": "them", "graphemes": ["th-v", "e", "m"] },
+        { "text": "then", "graphemes": ["th-v", "e", "n"] },
+        { "text": "than", "graphemes": ["th-v", "a", "n"] },
+        { "text": "thus", "graphemes": ["th-v", "u", "s"] },
+        { "text": "with", "graphemes": ["w", "i", "th-v"] },
+        { "text": "within", "graphemes": ["w", "i", "th-v", "i", "n"] }
+      ],
+      "nonsense": [
+        { "text": "thab", "graphemes": ["th-v", "a", "b"] },
+        { "text": "thep", "graphemes": ["th-v", "e", "p"] },
+        { "text": "thub", "graphemes": ["th-v", "u", "b"] },
+        { "text": "thim", "graphemes": ["th-v", "i", "m"] },
+        { "text": "thup", "graphemes": ["th-v", "u", "p"] }
+      ],
+      "games": ["sound-pop", "word-fishing"]
+    },
+    {
+      "id": "w3-u05",
+      "title": "ng",
+      "focus": ["ng"],
+      "words": [
+        { "text": "ring", "graphemes": ["r", "i", "ng"],
+          "picture": "💍" },
+        { "text": "sing", "graphemes": ["s", "i", "ng"] },
+        { "text": "king", "graphemes": ["k", "i", "ng"],
+          "picture": "👑" },
+        { "text": "wing", "graphemes": ["w", "i", "ng"] },
+        { "text": "thing", "graphemes": ["th", "i", "ng"] },
+        { "text": "song", "graphemes": ["s", "o", "ng"],
+          "picture": "🎵" },
+        { "text": "long", "graphemes": ["l", "o", "ng"] },
+        { "text": "hang", "graphemes": ["h", "a", "ng"] },
+        { "text": "bang", "graphemes": ["b", "a", "ng"] },
+        { "text": "hung", "graphemes": ["h", "u", "ng"] },
+        { "text": "bring", "graphemes": ["b", "r", "i", "ng"] },
+        { "text": "sting", "graphemes": ["s", "t", "i", "ng"] }
+      ],
+      "games": ["sound-pop", "rhyme-pond"]
+    },
+    {
+      "id": "w3-u06",
+      "title": "Starting blends",
+      "focus": ["s", "t", "l", "r"],
+      "words": [
+        { "text": "step", "graphemes": ["s", "t", "e", "p"] },
+        { "text": "stick", "graphemes": ["s", "t", "i", "ck"] },
+        { "text": "slip", "graphemes": ["s", "l", "i", "p"] },
+        { "text": "sled", "graphemes": ["s", "l", "e", "d"],
+          "picture": "🛷" },
+        { "text": "flip", "graphemes": ["f", "l", "i", "p"] },
+        { "text": "frog", "graphemes": ["f", "r", "o", "g"],
+          "picture": "🐸" },
+        { "text": "trip", "graphemes": ["t", "r", "i", "p"] },
+        { "text": "truck", "graphemes": ["t", "r", "u", "ck"],
+          "picture": "🚚" },
+        { "text": "grab", "graphemes": ["g", "r", "a", "b"] },
+        { "text": "plum", "graphemes": ["p", "l", "u", "m"] },
+        { "text": "brick", "graphemes": ["b", "r", "i", "ck"] },
+        { "text": "swim", "graphemes": ["s", "w", "i", "m"] },
+        { "text": "blob", "graphemes": ["b", "l", "o", "b"] }
+      ],
+      "rule": "Two sounds hold hands at the start: st, bl, fr. Say both.",
+      "games": ["sound-slide", "stepping-stones"]
+    },
+    {
+      "id": "w3-u07",
+      "title": "Ending blends",
+      "focus": ["n", "d", "m", "p"],
+      "words": [
+        { "text": "sand", "graphemes": ["s", "a", "n", "d"] },
+        { "text": "hand", "graphemes": ["h", "a", "n", "d"],
+          "picture": "✋" },
+        { "text": "bend", "graphemes": ["b", "e", "n", "d"] },
+        { "text": "lamp", "graphemes": ["l", "a", "m", "p"] },
+        { "text": "camp", "graphemes": ["c", "a", "m", "p"] },
+        { "text": "jump", "graphemes": ["j", "u", "m", "p"] },
+        { "text": "bump", "graphemes": ["b", "u", "m", "p"] },
+        { "text": "nest", "graphemes": ["n", "e", "s", "t"],
+          "picture": "🪺" },
+        { "text": "best", "graphemes": ["b", "e", "s", "t"] },
+        { "text": "vest", "graphemes": ["v", "e", "s", "t"],
+          "picture": "🦺" },
+        { "text": "tent", "graphemes": ["t", "e", "n", "t"],
+          "picture": "⛺" },
+        { "text": "mint", "graphemes": ["m", "i", "n", "t"] }
+      ],
+      "rule": "Two sounds hold hands at the end: nd, mp, st. Say both.",
+      "games": ["stepping-stones", "build-a-word"]
+    },
+    {
+      "id": "w3-u08",
+      "title": "More heart words",
+      "focus": ["sh"],
+      "words": [
+        { "text": "fish", "graphemes": ["f", "i", "sh"] },
+        { "text": "dish", "graphemes": ["d", "i", "sh"] },
+        { "text": "wish", "graphemes": ["w", "i", "sh"] },
+        { "text": "ship", "graphemes": ["sh", "i", "p"] },
+        { "text": "chip", "graphemes": ["ch", "i", "p"] },
+        { "text": "shop", "graphemes": ["sh", "o", "p"] },
+        { "text": "chop", "graphemes": ["ch", "o", "p"] },
+        { "text": "rush", "graphemes": ["r", "u", "sh"] },
+        { "text": "hush", "graphemes": ["h", "u", "sh"] },
+        { "text": "brush", "graphemes": ["b", "r", "u", "sh"] }
+      ],
+      "nonsense": [
+        { "text": "shup", "graphemes": ["sh", "u", "p"] },
+        { "text": "shib", "graphemes": ["sh", "i", "b"] },
+        { "text": "sheb", "graphemes": ["sh", "e", "b"] },
+        { "text": "chib", "graphemes": ["ch", "i", "b"] },
+        { "text": "shom", "graphemes": ["sh", "o", "m"] }
+      ],
+      "heartWords": ["he", "she", "we", "me", "be", "was", "my", "you"],
+      "sentences": [
+        {
+          "text": "She can go to the shop."
+        },
+        {
+          "text": "My dog was in the mud."
+        },
+        {
+          "text": "You can sit with me."
+        },
+        {
+          "text": "We go to the ship."
+        }
+      ],
+      "games": ["word-fishing", "rhyme-pond"]
+    },
+    {
+      "id": "w3-u09",
+      "title": "Dunes review",
+      "focus": ["sh", "ch", "th", "ng"],
+      "words": [
+        { "text": "ship", "graphemes": ["sh", "i", "p"],
+          "picture": "🚢" },
+        { "text": "shell", "graphemes": ["sh", "e", "ll"],
+          "picture": "🐚" },
+        { "text": "fish", "graphemes": ["f", "i", "sh"],
+          "picture": "🐟" },
+        { "text": "chick", "graphemes": ["ch", "i", "ck"],
+          "picture": "🐥" },
+        { "text": "chip", "graphemes": ["ch", "i", "p"],
+          "picture": "🍟" },
+        { "text": "lunch", "graphemes": ["l", "u", "n", "ch"],
+          "picture": "🍱" },
+        { "text": "bath", "graphemes": ["b", "a", "th"],
+          "picture": "🛁" },
+        { "text": "thin", "graphemes": ["th", "i", "n"] },
+        { "text": "this", "graphemes": ["th-v", "i", "s"] },
+        { "text": "ring", "graphemes": ["r", "i", "ng"],
+          "picture": "💍" },
+        { "text": "king", "graphemes": ["k", "i", "ng"],
+          "picture": "👑" },
+        { "text": "song", "graphemes": ["s", "o", "ng"],
+          "picture": "🎵" }
+      ],
+      "nonsense": [
+        { "text": "chab", "graphemes": ["ch", "a", "b"] },
+        { "text": "shep", "graphemes": ["sh", "e", "p"] },
+        { "text": "vung", "graphemes": ["v", "u", "ng"] },
+        { "text": "thob", "graphemes": ["th", "o", "b"] },
+        { "text": "jing", "graphemes": ["j", "i", "ng"] }
+      ],
+      "games": ["build-a-word", "word-fishing"]
+    }
+  ],
+  "storybook": {
+    "title": "Chip and Fish",
+    "pages": [
+      { "text": "Chip the chick sat on the bench.", "picture": "🐥" },
+      { "text": "He can sing and sing.", "picture": "🎵" },
+      { "text": "Then he got to the pond.", "picture": "🏞️" },
+      { "text": "Fish was in the pond.", "picture": "🐟" },
+      { "text": "Fish can sing with Chip.", "picture": "🐠" },
+      { "text": "Chip and Fish sing and sing.", "picture": "🎤" },
+      { "text": "The sun is big and hot.", "picture": "☀️" },
+      { "text": "Chip and Fish nap in the sun.", "picture": "😴" }
+    ]
+  }
+}

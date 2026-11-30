@@ -1,0 +1,6 @@
+.options { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+.options__item { min-width: 96px; min-height: 96px; padding: var(--space-3) var(--space-4); border: 3px solid var(--cocoa);
+  background: #fff; color: var(--cocoa); font: inherit; font-size: clamp(1.75rem, 7vw, 2.75rem); font-weight: 700; cursor: pointer; border-radius: var(--radius-card); }
+.options--bubble .options__item { font-size: clamp(2.5rem, 10vw, 3.5rem); border-radius: 50%; background: var(--mint); aspect-ratio: 1; }
+.options__item:active { transform: scale(0.95); }
+@media (prefers-reduced-motion: reduce) { .options__item:active { transform: none; } }

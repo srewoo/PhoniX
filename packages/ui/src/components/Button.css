@@ -1,0 +1,9 @@
+.btn { min-height: var(--tap-min); min-width: var(--tap-min); border: 0; border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-6); cursor: pointer; font-weight: 700; transition: transform 120ms var(--ease-pop); }
+.btn:active { transform: scale(0.96); }
+.btn:disabled { cursor: not-allowed; opacity: 0.55; }
+.btn--lg { font-size: 1.375rem; }  /* >= 18.66px bold: large text, so cocoa on coral meets AA */
+.btn--md { font-size: 1.125rem; }
+.btn--primary { font-size: 1.375rem; font-weight: 700; background: var(--coral); color: var(--cocoa); box-shadow: 0 4px 0 #b9604a; } /* large bold text always: 4.45:1 passes AA only as large text */ /* elevation marks the one main action */
+.btn--soft { background: var(--mint); color: var(--cocoa); }
+.btn--quiet { background: transparent; color: var(--cocoa); text-decoration: underline; text-underline-offset: 4px; }

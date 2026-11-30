@@ -1,0 +1,169 @@
+{
+  "id": 4,
+  "slug": "magic-e",
+  "title": "Magic E Meadow",
+  "level": "intermediate",
+  "units": [
+    {
+      "id": "w4-u01", "title": "a_e",
+      "focus": ["a_e"],
+      "rule": "Magic e makes a say its name: cap becomes cape.",
+      "words": [
+        {"text": "cake", "graphemes": ["c", "a_e", "k"], "picture": "🍰"},
+        {"text": "make", "graphemes": ["m", "a_e", "k"]}, {"text": "take", "graphemes": ["t", "a_e", "k"]},
+        {"text": "lake", "graphemes": ["l", "a_e", "k"]}, {"text": "name", "graphemes": ["n", "a_e", "m"]},
+        {"text": "game", "graphemes": ["g", "a_e", "m"]}, {"text": "same", "graphemes": ["s", "a_e", "m"]},
+        {"text": "gate", "graphemes": ["g", "a_e", "t"]}, {"text": "late", "graphemes": ["l", "a_e", "t"]},
+        {"text": "wave", "graphemes": ["w", "a_e", "v"]},
+        {"text": "snake", "graphemes": ["s", "n", "a_e", "k"], "picture": "🐍"},
+        {"text": "plate", "graphemes": ["p", "l", "a_e", "t"]},
+        {"text": "came", "graphemes": ["c", "a_e", "m"]}, {"text": "gave", "graphemes": ["g", "a_e", "v"]},
+        {"text": "cape", "graphemes": ["c", "a_e", "p"], "from": "cap", "wand": "e"},
+        {"text": "tape", "graphemes": ["t", "a_e", "p"], "from": "tap", "wand": "e"},
+        {"text": "plane", "graphemes": ["p", "l", "a_e", "n"], "from": "plan", "wand": "e"},
+        {"text": "made", "graphemes": ["m", "a_e", "d"], "from": "mad", "wand": "e"},
+        {"text": "ate", "graphemes": ["a_e", "t"], "from": "at", "wand": "e"}
+      ],
+      "heartWords": ["a"],
+      "games": ["magic-wand", "sound-pop"]
+    },
+    {
+      "id": "w4-u02", "title": "i_e",
+      "focus": ["i_e"],
+      "rule": "Magic e makes i say its name: kit becomes kite.",
+      "words": [
+        {"text": "bike", "graphemes": ["b", "i_e", "k"], "picture": "🚲"},
+        {"text": "kite", "graphemes": ["k", "i_e", "t"], "picture": "🪁"},
+        {"text": "time", "graphemes": ["t", "i_e", "m"]}, {"text": "five", "graphemes": ["f", "i_e", "v"]},
+        {"text": "nine", "graphemes": ["n", "i_e", "n"]}, {"text": "line", "graphemes": ["l", "i_e", "n"]},
+        {"text": "fine", "graphemes": ["f", "i_e", "n"]},
+        {"text": "hide", "graphemes": ["h", "i_e", "d"], "from": "hid", "wand": "e"},
+        {"text": "ride", "graphemes": ["r", "i_e", "d"], "from": "rid", "wand": "e"},
+        {"text": "slide", "graphemes": ["s", "l", "i_e", "d"]},
+        {"text": "smile", "graphemes": ["s", "m", "i_e", "l"]},
+        {"text": "like", "graphemes": ["l", "i_e", "k"]}, {"text": "hike", "graphemes": ["h", "i_e", "k"]},
+        {"text": "bite", "graphemes": ["b", "i_e", "t"], "from": "bit", "wand": "e"},
+        {"text": "pipe", "graphemes": ["p", "i_e", "p"]}, {"text": "wide", "graphemes": ["w", "i_e", "d"]},
+        {"text": "drive", "graphemes": ["d", "r", "i_e", "v"]},
+        {"text": "pine", "graphemes": ["p", "i_e", "n"], "from": "pin", "wand": "e"}
+      ],
+      "games": ["magic-wand", "build-a-word"]
+    },
+    {
+      "id": "w4-u03", "title": "o_e",
+      "focus": ["o_e"],
+      "rule": "Magic e makes o say its name: hop becomes hope.",
+      "words": [
+        {"text": "bone", "graphemes": ["b", "o_e", "n"], "picture": "🦴"},
+        {"text": "home", "graphemes": ["h", "o_e", "m"]},
+        {"text": "hope", "graphemes": ["h", "o_e", "p"], "from": "hop", "wand": "e"},
+        {"text": "note", "graphemes": ["n", "o_e", "t"], "from": "not", "wand": "e"},
+        {"text": "joke", "graphemes": ["j", "o_e", "k"]}, {"text": "rope", "graphemes": ["r", "o_e", "p"]},
+        {"text": "stone", "graphemes": ["s", "t", "o_e", "n"]},
+        {"text": "globe", "graphemes": ["g", "l", "o_e", "b"]},
+        {"text": "code", "graphemes": ["c", "o_e", "d"], "from": "cod", "wand": "e"},
+        {"text": "rode", "graphemes": ["r", "o_e", "d"], "from": "rod", "wand": "e"},
+        {"text": "hole", "graphemes": ["h", "o_e", "l"]}, {"text": "woke", "graphemes": ["w", "o_e", "k"]}
+      ],
+      "nonsense": [
+        {"text": "yome", "graphemes": ["y", "o_e", "m"]}, {"text": "fobe", "graphemes": ["f", "o_e", "b"]},
+        {"text": "jofe", "graphemes": ["j", "o_e", "f"]}, {"text": "wobe", "graphemes": ["w", "o_e", "b"]}
+      ],
+      "games": ["magic-wand", "word-fishing"]
+    },
+    {
+      "id": "w4-u04", "title": "u_e",
+      "focus": ["u_e", "u_e-oo"],
+      "rule": "Magic e makes u say yoo (cube, cute) or oo (tube, rule).",
+      "words": [
+        {"text": "cube", "graphemes": ["c", "u_e", "b"], "from": "cub", "wand": "e"},
+        {"text": "cute", "graphemes": ["c", "u_e", "t"], "from": "cut", "wand": "e"},
+        {"text": "mule", "graphemes": ["m", "u_e", "l"]}, {"text": "mute", "graphemes": ["m", "u_e", "t"]},
+        {"text": "fume", "graphemes": ["f", "u_e", "m"]},
+        {"text": "tube", "graphemes": ["t", "u_e-oo", "b"], "from": "tub", "wand": "e"},
+        {"text": "tune", "graphemes": ["t", "u_e-oo", "n"]},
+        {"text": "rule", "graphemes": ["r", "u_e-oo", "l"]},
+        {"text": "flute", "graphemes": ["f", "l", "u_e-oo", "t"]},
+        {"text": "plume", "graphemes": ["p", "l", "u_e-oo", "m"], "from": "plum", "wand": "e"}
+      ],
+      "games": ["magic-wand", "sound-slide"]
+    },
+    {
+      "id": "w4-u05", "title": "e_e and open e",
+      "focus": ["e_e", "e-open"],
+      "rule": "A lone e at the end can say its name: he, she, we, me, be.",
+      "words": [
+        {"text": "he", "graphemes": ["h", "e-open"]}, {"text": "she", "graphemes": ["sh", "e-open"]},
+        {"text": "we", "graphemes": ["w", "e-open"]}, {"text": "me", "graphemes": ["m", "e-open"]},
+        {"text": "be", "graphemes": ["b", "e-open"]}, {"text": "theme", "graphemes": ["th", "e_e", "m"]},
+        {"text": "eve", "graphemes": ["e_e", "v"]},
+        {"text": "female", "graphemes": ["f", "e-open", "m", "a_e", "l"]}
+      ],
+      "games": ["sound-pop", "build-a-word"]
+    },
+    {
+      "id": "w4-u06", "title": "Open o and i",
+      "focus": ["o-open", "i-open"],
+      "rule": "A lone o or i at the end of a beat says its name: go, hi.",
+      "words": [
+        {"text": "so", "graphemes": ["s", "o-open"]}, {"text": "go", "graphemes": ["g", "o-open"]},
+        {"text": "no", "graphemes": ["n", "o-open"]}, {"text": "hi", "graphemes": ["h", "i-open"]},
+        {"text": "hello", "graphemes": ["h", "e", "ll", "o-open"]},
+        {"text": "robot", "graphemes": ["r", "o-open", "b", "o", "t"]},
+        {"text": "solo", "graphemes": ["s", "o-open", "l", "o-open"]},
+        {"text": "dino", "graphemes": ["d", "i-open", "n", "o-open"]},
+        {"text": "silo", "graphemes": ["s", "i-open", "l", "o-open"]},
+        {"text": "polo", "graphemes": ["p", "o-open", "l", "o-open"]}
+      ],
+      "nonsense": [
+        {"text": "zomo", "graphemes": ["z", "o-open", "m", "o-open"]},
+        {"text": "nilo", "graphemes": ["n", "i-open", "l", "o-open"]},
+        {"text": "vido", "graphemes": ["v", "i-open", "d", "o-open"]},
+        {"text": "kivo", "graphemes": ["k", "i-open", "v", "o-open"]}
+      ],
+      "games": ["sound-slide", "word-fishing"]
+    },
+    {
+      "id": "w4-u07", "title": "Magic E review",
+      "focus": ["a_e", "i_e", "o_e", "u_e"],
+      "rule": "Sort by the magic e: a_e, i_e, o_e or u_e.",
+      "words": [
+        {"text": "wave", "graphemes": ["w", "a_e", "v"]},
+        {"text": "plate", "graphemes": ["p", "l", "a_e", "t"]},
+        {"text": "grape", "graphemes": ["g", "r", "a_e", "p"]},
+        {"text": "shade", "graphemes": ["sh", "a_e", "d"]},
+        {"text": "cane", "graphemes": ["c", "a_e", "n"], "from": "can", "wand": "e"},
+        {"text": "slide", "graphemes": ["s", "l", "i_e", "d"], "from": "slid", "wand": "e"},
+        {"text": "smile", "graphemes": ["s", "m", "i_e", "l"]},
+        {"text": "pipe", "graphemes": ["p", "i_e", "p"]},
+        {"text": "drive", "graphemes": ["d", "r", "i_e", "v"]},
+        {"text": "stone", "graphemes": ["s", "t", "o_e", "n"]},
+        {"text": "globe", "graphemes": ["g", "l", "o_e", "b"]},
+        {"text": "hope", "graphemes": ["h", "o_e", "p"], "from": "hop", "wand": "e"},
+        {"text": "spoke", "graphemes": ["s", "p", "o_e", "k"]},
+        {"text": "cute", "graphemes": ["c", "u_e", "t"], "from": "cut", "wand": "e"},
+        {"text": "cube", "graphemes": ["c", "u_e", "b"]}, {"text": "mule", "graphemes": ["m", "u_e", "l"]},
+        {"text": "mute", "graphemes": ["m", "u_e", "t"]}
+      ],
+      "sentences": [
+        {"text": "The cat sat on the gate.", "gap": 5},
+        {"text": "I like to ride a bike.", "gap": 3},
+        {"text": "The note is on the cake.", "gap": 1}
+      ],
+      "games": ["sorting-baskets", "magic-wand"]
+    }
+  ],
+  "storybook": {
+    "title": "Kite at the Lake",
+    "pages": [
+      {"text": "Dad and I go to the lake.", "picture": "🏞️"},
+      {"text": "I make a kite.", "picture": "🪁"},
+      {"text": "The kite is big and fine.", "picture": "🪁"},
+      {"text": "Run, run, run! Up, up, up!", "picture": "🪁"},
+      {"text": "Then the kite hit the gate!", "picture": "🚪"},
+      {"text": "Dad can get the kite.", "picture": "👨"},
+      {"text": "Dad and I hug. We like the kite.", "picture": "👨"},
+      {"text": "Home we go, Dad and I.", "picture": "🏠"}
+    ]
+  }
+}

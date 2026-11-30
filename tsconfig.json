@@ -12,7 +12,7 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": [],
+    "types": ["vite/client", "chrome"],
     "baseUrl": ".",
     "paths": {
       "@phonix/core": ["packages/core/src/index.ts"],
@@ -21,5 +21,5 @@
       "@phonix/ui": ["packages/ui/src/index.ts"]
     }
   },
-  "include": ["packages/*/src", "packages/*/scripts", "apps/*/src", "apps/*/e2e", "apps/*/*.ts", "*.ts"]
+  "include": ["packages/*/src", "packages/*/scripts", "apps/*/src", "apps/*/e2e", "apps/*/test", "apps/*/*.ts", "*.ts"]
 }

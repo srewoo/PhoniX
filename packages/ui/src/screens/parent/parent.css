@@ -1,0 +1,11 @@
+.parent { max-width: 900px; margin: 0 auto; width: 100%; }
+.parent__tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.parent__tabs [role='tab'] { min-height: var(--tap-min); padding: 0 var(--space-4); border: 2px solid var(--cocoa); border-radius: 12px; background: #fff; color: var(--cocoa); cursor: pointer; }
+.parent__tabs [aria-selected='true'] { background: var(--butter); font-weight: 700; }
+.parent__grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.parent__card { background: #fff; border-radius: var(--radius-card); padding: var(--space-4); }
+.parent__form { display: grid; gap: var(--space-6); max-width: 480px; }
+.parent__form fieldset { border: 0; padding: 0; display: grid; gap: var(--space-2); }
+.parent__form label { display: flex; gap: var(--space-2); align-items: center; min-height: var(--tap-min); }
+.parent__list { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
+.parent__prose { max-width: 60ch; }

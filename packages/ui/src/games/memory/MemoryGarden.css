@@ -1,0 +1,6 @@
+.memory__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--space-3); max-width: 640px; margin: 0 auto; width: 100%; }
+.memory__card { aspect-ratio: 3 / 4; min-width: var(--tap-min); min-height: var(--tap-min); padding: var(--space-1); border: 3px solid var(--cocoa); border-radius: var(--radius-card); background: var(--peach); color: var(--cocoa); font: inherit; font-size: clamp(1.1rem, 5.5vw, 2rem); font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; hyphens: auto; cursor: pointer; }
+.memory__card.is-up { background: var(--cream); }
+.memory__card:disabled { cursor: default; opacity: 1; }
+.memory__card.is-matched { background: var(--mint); border-style: double; border-width: 6px; }
+.memory__tick { font-size: 1.1rem; }

@@ -1,0 +1,251 @@
+{
+  "id": 8,
+  "slug": "skyline",
+  "title": "Story Skyline",
+  "level": "advanced",
+  "units": [
+    {
+      "id": "w8-u01", "title": "At the pond",
+      "focus": [],
+      "rule": "Read the sentences and enjoy the story.",
+      "words": [
+        {"text": "reed", "graphemes": ["r", "ee", "d"]},
+        {"text": "lily", "graphemes": ["l", "i", "l", "y-ee"]},
+        {"text": "pebble", "graphemes": ["p", "e", "bb", "le"]},
+        {"text": "splash", "graphemes": ["s", "p", "l", "a", "sh"]},
+        {"text": "ripple", "graphemes": ["r", "i", "pp", "le"]},
+        {"text": "tadpole", "graphemes": ["t", "a", "d", "p", "o_e", "l"]},
+        {"text": "minnow", "graphemes": ["m", "i", "nn", "ow-o"]},
+        {"text": "newt", "graphemes": ["n", "ew", "t"]},
+        {"text": "pondweed", "graphemes": ["p", "o", "n", "d", "w", "ee", "d"]}
+      ],
+      "nonsense": [
+        {"text": "splim", "graphemes": ["s", "p", "l", "i", "m"]},
+        {"text": "plesh", "graphemes": ["p", "l", "e", "sh"]},
+        {"text": "dreb", "graphemes": ["d", "r", "e", "b"]},
+        {"text": "frup", "graphemes": ["f", "r", "u", "p"]}
+      ],
+      "sentences": [
+        {"text": "The tadpole is in the pond.", "gap": 1},
+        {"text": "A frog sat on a lily.", "gap": 5},
+        {"text": "We see a duck and a newt.", "gap": 6},
+        {"text": "A minnow can swim in the pond.", "gap": 1},
+        {"text": "I can toss a pebble into the pond.", "gap": 4},
+        {"text": "Splash! The frog is in the pond!", "gap": 0}
+      ],
+      "games": ["sentence-train", "word-fishing"]
+    },
+    {
+      "id": "w8-u02", "title": "On the farm",
+      "focus": [],
+      "rule": "Read the sentences and enjoy the story.",
+      "words": [
+        {"text": "cornfield", "graphemes": ["c", "or", "n", "f", "ie-ee", "l", "d"]},
+        {"text": "hay", "graphemes": ["h", "ay"]},
+        {"text": "chicken", "graphemes": ["ch", "i", "ck", "e", "n"], "picture": "🐔"},
+        {"text": "piglet", "graphemes": ["p", "i", "g", "l", "e", "t"]},
+        {"text": "duckling", "graphemes": ["d", "u", "ck", "l", "i", "ng"]},
+        {"text": "rooster", "graphemes": ["r", "oo", "s", "t", "er"], "picture": "🐓"},
+        {"text": "scarecrow", "graphemes": ["s", "c", "are", "c", "r", "ow-o"]},
+        {"text": "farmer", "graphemes": ["f", "ar", "m", "er"]},
+        {"text": "haystack", "graphemes": ["h", "ay", "s", "t", "a", "ck"]},
+        {"text": "harvest", "graphemes": ["h", "ar", "v", "e", "s", "t"]},
+        {"text": "puddle", "graphemes": ["p", "u", "dd", "le"]}
+      ],
+      "sentences": [
+        {"text": "The farmer is in the cornfield.", "gap": 5},
+        {"text": "The hen sat in the hay.", "gap": 1},
+        {"text": "The piglet and the duckling play in the puddle.", "gap": 4},
+        {"text": "We can see the scarecrow in the field.", "gap": 4},
+        {"text": "The chicken can run to the barn.", "gap": 1}
+      ],
+      "games": ["sentence-train", "build-a-word"]
+    },
+    {
+      "id": "w8-u03", "title": "Into space",
+      "focus": [],
+      "rule": "Read the sentences and enjoy the story.",
+      "words": [
+        {"text": "rocket", "graphemes": ["r", "o", "ck", "e", "t"]},
+        {"text": "comet", "graphemes": ["c", "o", "m", "e", "t"]},
+        {"text": "orbit", "graphemes": ["or", "b", "i", "t"]},
+        {"text": "crater", "graphemes": ["c", "r", "a-open", "t", "er"]},
+        {"text": "helmet", "graphemes": ["h", "e", "l", "m", "e", "t"]},
+        {"text": "countdown", "graphemes": ["c", "ou", "n", "t", "d", "ow", "n"]},
+        {"text": "shuttle", "graphemes": ["sh", "u", "tt", "le"]},
+        {"text": "rover", "graphemes": ["r", "o-open", "v", "er"]},
+        {"text": "stardust", "graphemes": ["s", "t", "ar", "d", "u", "s", "t"]}
+      ],
+      "nonsense": [
+        {"text": "glimp", "graphemes": ["g", "l", "i", "m", "p"]},
+        {"text": "drosh", "graphemes": ["d", "r", "o", "sh"]},
+        {"text": "skret", "graphemes": ["s", "k", "r", "e", "t"]},
+        {"text": "trunf", "graphemes": ["t", "r", "u", "n", "f"]}
+      ],
+      "sentences": [
+        {"text": "We zoom into space in a rocket.", "gap": 1},
+        {"text": "The countdown is ten, nine, eight.", "gap": 1},
+        {"text": "The robot is in the rover on the moon.", "gap": 5},
+        {"text": "A comet is bright in the sky.", "gap": 1},
+        {"text": "I see a crater and a star.", "gap": 3},
+        {"text": "The helmet is on the robot.", "gap": 1}
+      ],
+      "games": ["sentence-train", "word-fishing"]
+    },
+    {
+      "id": "w8-u04", "title": "A day at the beach",
+      "focus": [],
+      "rule": "Read the sentences and enjoy the story.",
+      "words": [
+        {"text": "bucket", "graphemes": ["b", "u", "ck", "e", "t"]},
+        {"text": "pail", "graphemes": ["p", "ai", "l"]},
+        {"text": "towel", "graphemes": ["t", "ow", "e", "l"]},
+        {"text": "sunscreen", "graphemes": ["s", "u", "n", "s", "c", "r", "ee", "n"]},
+        {"text": "seagull", "graphemes": ["s", "ea", "g", "u", "ll"]},
+        {"text": "jellyfish", "graphemes": ["j", "e", "ll", "y-ee", "f", "i", "sh"]},
+        {"text": "seaweed", "graphemes": ["s", "ea", "w", "ee", "d"]},
+        {"text": "tide", "graphemes": ["t", "i_e", "d"]},
+        {"text": "sunny", "graphemes": ["s", "u", "nn", "y-ee"]},
+        {"text": "sunhat", "graphemes": ["s", "u", "n", "h", "a", "t"]}
+      ],
+      "sentences": [
+        {"text": "It is a sunny day at the beach.", "gap": 3},
+        {"text": "We can dig in the sand with a bucket.", "gap": 8},
+        {"text": "A seagull sat on the pail.", "gap": 1},
+        {"text": "The tide came in.", "gap": 1},
+        {"text": "The seaweed is wet.", "gap": 1},
+        {"text": "Get the towel and the sunhat.", "gap": 2}
+      ],
+      "games": ["sentence-train", "build-a-word"]
+    },
+    {
+      "id": "w8-u05", "title": "Camp in the forest",
+      "focus": [],
+      "rule": "Read the sentences and enjoy the story.",
+      "words": [
+        {"text": "lantern", "graphemes": ["l", "a", "n", "t", "er", "n"]},
+        {"text": "acorn", "graphemes": ["a-open", "c", "or", "n"]},
+        {"text": "twig", "graphemes": ["t", "w", "i", "g"]},
+        {"text": "stream", "graphemes": ["s", "t", "r", "ea", "m"]},
+        {"text": "mushroom", "graphemes": ["m", "u", "sh", "r", "oo", "m"]},
+        {"text": "campsite", "graphemes": ["c", "a", "m", "p", "s", "i_e", "t"]},
+        {"text": "sleeping", "graphemes": ["s", "l", "ee", "p", "suf-ing"]},
+        {"text": "roasting", "graphemes": ["r", "oa", "s", "t", "suf-ing"]},
+        {"text": "flashlight", "graphemes": ["f", "l", "a", "sh", "l", "igh", "t"]}
+      ],
+      "nonsense": [
+        {"text": "brimp", "graphemes": ["b", "r", "i", "m", "p"]},
+        {"text": "plosh", "graphemes": ["p", "l", "o", "sh"]},
+        {"text": "frast", "graphemes": ["f", "r", "a", "s", "t"]},
+        {"text": "quelp", "graphemes": ["qu", "e", "l", "p"]}
+      ],
+      "sentences": [
+        {"text": "We set up the tent at the campsite.", "gap": 7},
+        {"text": "The flashlight is bright.", "gap": 1},
+        {"text": "A fox sat by the tree."},
+        {"text": "I see a twig and a mushroom.", "gap": 3},
+        {"text": "The lantern is on the log.", "gap": 1},
+        {"text": "We like roasting corn.", "gap": 2}
+      ],
+      "games": ["sentence-train", "word-fishing"]
+    },
+    {
+      "id": "w8-u06", "title": "The market",
+      "focus": [],
+      "rule": "Read the sentences and enjoy the story.",
+      "words": [
+        {"text": "market", "graphemes": ["m", "ar", "k", "e", "t"]},
+        {"text": "apple", "graphemes": ["a", "pp", "le"], "picture": "🍎"},
+        {"text": "pepper", "graphemes": ["p", "e", "pp", "er"]},
+        {"text": "peach", "graphemes": ["p", "ea", "ch"], "picture": "🍑"},
+        {"text": "coins", "graphemes": ["c", "oi", "n", "suf-s"]},
+        {"text": "sell", "graphemes": ["s", "e", "ll"]},
+        {"text": "price", "graphemes": ["p", "r", "i_e", "c-s"]},
+        {"text": "fresh", "graphemes": ["f", "r", "e", "sh"]},
+        {"text": "crowd", "graphemes": ["c", "r", "ow", "d"]},
+        {"text": "stand", "graphemes": ["s", "t", "a", "n", "d"]},
+        {"text": "peas", "graphemes": ["p", "ea", "suf-s"]}
+      ],
+      "sentences": [
+        {"text": "We go to the market.", "gap": 4},
+        {"text": "I get a red apple and a peach.", "gap": 4},
+        {"text": "The price is ten coins.", "gap": 1},
+        {"text": "A crowd is at the stand.", "gap": 1},
+        {"text": "We sell fresh peas.", "gap": 1}
+      ],
+      "games": ["sentence-train", "build-a-word"]
+    },
+    {
+      "id": "w8-u07", "title": "A rainy day",
+      "focus": [],
+      "rule": "Read the sentences and enjoy the story.",
+      "words": [
+        {"text": "drip", "graphemes": ["d", "r", "i", "p"]},
+        {"text": "thunder", "graphemes": ["th", "u", "n", "d", "er"]},
+        {"text": "drizzle", "graphemes": ["d", "r", "i", "zz", "le"]},
+        {"text": "soggy", "graphemes": ["s", "o", "gg", "y-ee"]},
+        {"text": "gloomy", "graphemes": ["g", "l", "oo", "m", "y-ee"]},
+        {"text": "shower", "graphemes": ["sh", "ow", "er"]},
+        {"text": "cozy", "graphemes": ["c", "o-open", "z", "y-ee"]},
+        {"text": "drops", "graphemes": ["d", "r", "o", "p", "suf-s"]},
+        {"text": "stormy", "graphemes": ["s", "t", "or", "m", "y-ee"]},
+        {"text": "snug", "graphemes": ["s", "n", "u", "g"]},
+        {"text": "reading", "graphemes": ["r", "ea", "d", "suf-ing"]}
+      ],
+      "nonsense": [
+        {"text": "stobb", "graphemes": ["s", "t", "o", "bb"]},
+        {"text": "gleb", "graphemes": ["g", "l", "e", "b"]},
+        {"text": "snelt", "graphemes": ["s", "n", "e", "l", "t"]},
+        {"text": "plimm", "graphemes": ["p", "l", "i", "mm"]}
+      ],
+      "sentences": [
+        {"text": "It is a gloomy day.", "gap": 3},
+        {"text": "We stay in and play a game.", "gap": 6},
+        {"text": "The thunder is loud.", "gap": 1},
+        {"text": "Get a coat and a hat.", "gap": 2},
+        {"text": "I stay snug in my bed.", "gap": 2},
+        {"text": "Then the sun is out."},
+        {"text": "Then the rainbow is in the sky.", "gap": 2}
+      ],
+      "games": ["sentence-train", "word-fishing"]
+    },
+    {
+      "id": "w8-u08", "title": "The big parade",
+      "focus": [],
+      "rule": "Read the sentences and enjoy the story.",
+      "words": [
+        {"text": "banner", "graphemes": ["b", "a", "nn", "er"]},
+        {"text": "trumpet", "graphemes": ["t", "r", "u", "m", "p", "e", "t"]},
+        {"text": "march", "graphemes": ["m", "ar", "ch"]},
+        {"text": "clown", "graphemes": ["c", "l", "ow", "n"]},
+        {"text": "band", "graphemes": ["b", "a", "n", "d"]},
+        {"text": "marching", "graphemes": ["m", "ar", "ch", "suf-ing"]},
+        {"text": "drummer", "graphemes": ["d", "r", "u", "mm", "er"]},
+        {"text": "streamer", "graphemes": ["s", "t", "r", "ea", "m", "er"]},
+        {"text": "singer", "graphemes": ["s", "i", "ng", "er"]},
+        {"text": "shiny", "graphemes": ["sh", "i-open", "n", "y-ee"]}
+      ],
+      "sentences": [
+        {"text": "The band is in the city.", "gap": 1},
+        {"text": "The drummer is marching in the street.", "gap": 1},
+        {"text": "The clown got a big balloon.", "gap": 5},
+        {"text": "We clap for the band.", "gap": 1},
+        {"text": "I see a shiny trumpet.", "gap": 3},
+        {"text": "The banner is red and blue.", "gap": 1}
+      ],
+      "games": ["sentence-train", "build-a-word"]
+    }
+  ],
+  "storybook": {
+    "title": "Duck Day",
+    "pages": [
+      {"text": "The sun is up. It is dawn.", "picture": "🌅"},
+      {"text": "The duck is at the pond.", "picture": "🦆"},
+      {"text": "The duck got a peach at the market.", "picture": "🍑"},
+      {"text": "Then the rain came. Drip, drip, drip!", "picture": "🌧️"},
+      {"text": "The duck sat in the puddle. Splash, splash!", "picture": "🦆"},
+      {"text": "A rainbow is in the sky.", "picture": "🌈"},
+      {"text": "The duck is not sad. It was a good day!", "picture": "🦆"}
+    ]
+  }
+}

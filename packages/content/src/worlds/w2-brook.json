@@ -1,0 +1,261 @@
+{
+  "id": 2,
+  "slug": "brook",
+  "title": "Blend Brook",
+  "level": "basic",
+  "units": [
+    {
+      "id": "w2-u01",
+      "title": "Short a words",
+      "focus": ["a"],
+      "words": [
+        { "text": "cat", "graphemes": ["c", "a", "t"],
+          "picture": "🐱" },
+        { "text": "hat", "graphemes": ["h", "a", "t"],
+          "picture": "🎩" },
+        { "text": "rat", "graphemes": ["r", "a", "t"],
+          "picture": "🐀" },
+        { "text": "bag", "graphemes": ["b", "a", "g"],
+          "picture": "👜" },
+        { "text": "ham", "graphemes": ["h", "a", "m"] },
+        { "text": "hand", "graphemes": ["h", "a", "n", "d"],
+          "picture": "✋" },
+        { "text": "flag", "graphemes": ["f", "l", "a", "g"],
+          "picture": "🏁" },
+        { "text": "clap", "graphemes": ["c", "l", "a", "p"],
+          "picture": "👏" },
+        { "text": "crab", "graphemes": ["c", "r", "a", "b"],
+          "picture": "🦀" },
+        { "text": "snap", "graphemes": ["s", "n", "a", "p"] },
+        { "text": "lamp", "graphemes": ["l", "a", "m", "p"] },
+        { "text": "back", "graphemes": ["b", "a", "ck"] }
+      ],
+      "games": ["sound-slide", "build-a-word"]
+    },
+    {
+      "id": "w2-u02",
+      "title": "Short i words",
+      "focus": ["i"],
+      "words": [
+        { "text": "pig", "graphemes": ["p", "i", "g"],
+          "picture": "🐷" },
+        { "text": "big", "graphemes": ["b", "i", "g"] },
+        { "text": "dig", "graphemes": ["d", "i", "g"] },
+        { "text": "sit", "graphemes": ["s", "i", "t"] },
+        { "text": "hit", "graphemes": ["h", "i", "t"] },
+        { "text": "pin", "graphemes": ["p", "i", "n"] },
+        { "text": "tin", "graphemes": ["t", "i", "n"] },
+        { "text": "kid", "graphemes": ["k", "i", "d"] },
+        { "text": "lid", "graphemes": ["l", "i", "d"] },
+        { "text": "lip", "graphemes": ["l", "i", "p"],
+          "picture": "👄" },
+        { "text": "pick", "graphemes": ["p", "i", "ck"] },
+        { "text": "milk", "graphemes": ["m", "i", "l", "k"],
+          "picture": "🥛" }
+      ],
+      "games": ["sound-slide", "rhyme-pond"]
+    },
+    {
+      "id": "w2-u03",
+      "title": "Short o words",
+      "focus": ["o"],
+      "words": [
+        { "text": "dog", "graphemes": ["d", "o", "g"],
+          "picture": "🐶" },
+        { "text": "log", "graphemes": ["l", "o", "g"],
+          "picture": "🪵" },
+        { "text": "fog", "graphemes": ["f", "o", "g"] },
+        { "text": "pot", "graphemes": ["p", "o", "t"] },
+        { "text": "hot", "graphemes": ["h", "o", "t"] },
+        { "text": "top", "graphemes": ["t", "o", "p"] },
+        { "text": "hop", "graphemes": ["h", "o", "p"] },
+        { "text": "mop", "graphemes": ["m", "o", "p"] },
+        { "text": "rock", "graphemes": ["r", "o", "ck"],
+          "picture": "🪨" },
+        { "text": "sock", "graphemes": ["s", "o", "ck"],
+          "picture": "🧦" },
+        { "text": "frog", "graphemes": ["f", "r", "o", "g"],
+          "picture": "🐸" },
+        { "text": "clock", "graphemes": ["c", "l", "o", "ck"],
+          "picture": "🕐" }
+      ],
+      "nonsense": [
+        { "text": "dop", "graphemes": ["d", "o", "p"] },
+        { "text": "tob", "graphemes": ["t", "o", "b"] },
+        { "text": "fod", "graphemes": ["f", "o", "d"] },
+        { "text": "rop", "graphemes": ["r", "o", "p"] },
+        { "text": "lom", "graphemes": ["l", "o", "m"] }
+      ],
+      "games": ["stepping-stones", "word-fishing"]
+    },
+    {
+      "id": "w2-u04",
+      "title": "Short e words",
+      "focus": ["e"],
+      "words": [
+        { "text": "bed", "graphemes": ["b", "e", "d"],
+          "picture": "🛏️" },
+        { "text": "red", "graphemes": ["r", "e", "d"] },
+        { "text": "hen", "graphemes": ["h", "e", "n"],
+          "picture": "🐔" },
+        { "text": "ten", "graphemes": ["t", "e", "n"] },
+        { "text": "pen", "graphemes": ["p", "e", "n"],
+          "picture": "🖊️" },
+        { "text": "net", "graphemes": ["n", "e", "t"] },
+        { "text": "leg", "graphemes": ["l", "e", "g"],
+          "picture": "🦵" },
+        { "text": "nest", "graphemes": ["n", "e", "s", "t"],
+          "picture": "🪺" },
+        { "text": "tent", "graphemes": ["t", "e", "n", "t"],
+          "picture": "⛺" },
+        { "text": "belt", "graphemes": ["b", "e", "l", "t"] },
+        { "text": "neck", "graphemes": ["n", "e", "ck"] },
+        { "text": "dress", "graphemes": ["d", "r", "e", "ss"],
+          "picture": "👗" }
+      ],
+      "games": ["sound-slide", "build-a-word"]
+    },
+    {
+      "id": "w2-u05",
+      "title": "Short u words",
+      "focus": ["u"],
+      "words": [
+        { "text": "sun", "graphemes": ["s", "u", "n"],
+          "picture": "☀️" },
+        { "text": "bun", "graphemes": ["b", "u", "n"] },
+        { "text": "run", "graphemes": ["r", "u", "n"] },
+        { "text": "bug", "graphemes": ["b", "u", "g"],
+          "picture": "🐛" },
+        { "text": "rug", "graphemes": ["r", "u", "g"] },
+        { "text": "hug", "graphemes": ["h", "u", "g"] },
+        { "text": "cup", "graphemes": ["c", "u", "p"] },
+        { "text": "nut", "graphemes": ["n", "u", "t"],
+          "picture": "🥜" },
+        { "text": "bus", "graphemes": ["b", "u", "s"],
+          "picture": "🚌" },
+        { "text": "mud", "graphemes": ["m", "u", "d"] },
+        { "text": "drum", "graphemes": ["d", "r", "u", "m"],
+          "picture": "🥁" },
+        { "text": "duck", "graphemes": ["d", "u", "ck"],
+          "picture": "🦆" }
+      ],
+      "games": ["stepping-stones", "rhyme-pond"]
+    },
+    {
+      "id": "w2-u06",
+      "title": "j v w x",
+      "focus": ["j", "v", "w", "x"],
+      "words": [
+        { "text": "jam", "graphemes": ["j", "a", "m"] },
+        { "text": "jet", "graphemes": ["j", "e", "t"],
+          "picture": "✈️" },
+        { "text": "jog", "graphemes": ["j", "o", "g"] },
+        { "text": "jump", "graphemes": ["j", "u", "m", "p"] },
+        { "text": "van", "graphemes": ["v", "a", "n"],
+          "picture": "🚐" },
+        { "text": "vet", "graphemes": ["v", "e", "t"] },
+        { "text": "web", "graphemes": ["w", "e", "b"],
+          "picture": "🕸️" },
+        { "text": "wet", "graphemes": ["w", "e", "t"] },
+        { "text": "wig", "graphemes": ["w", "i", "g"] },
+        { "text": "box", "graphemes": ["b", "o", "x"],
+          "picture": "📦" },
+        { "text": "fox", "graphemes": ["f", "o", "x"],
+          "picture": "🦊" },
+        { "text": "six", "graphemes": ["s", "i", "x"] },
+        { "text": "wax", "graphemes": ["w", "a", "x"] }
+      ],
+      "games": ["sound-pop", "build-a-word"]
+    },
+    {
+      "id": "w2-u07",
+      "title": "y z zz qu",
+      "focus": ["y", "z", "zz", "qu"],
+      "words": [
+        { "text": "yes", "graphemes": ["y", "e", "s"] },
+        { "text": "yum", "graphemes": ["y", "u", "m"] },
+        { "text": "yet", "graphemes": ["y", "e", "t"] },
+        { "text": "zip", "graphemes": ["z", "i", "p"] },
+        { "text": "zap", "graphemes": ["z", "a", "p"] },
+        { "text": "fizz", "graphemes": ["f", "i", "zz"] },
+        { "text": "buzz", "graphemes": ["b", "u", "zz"] },
+        { "text": "quit", "graphemes": ["qu", "i", "t"] },
+        { "text": "quiz", "graphemes": ["qu", "i", "z"] },
+        { "text": "quick", "graphemes": ["qu", "i", "ck"] },
+        { "text": "quack", "graphemes": ["qu", "a", "ck"] },
+        { "text": "quilt", "graphemes": ["qu", "i", "l", "t"] }
+      ],
+      "nonsense": [
+        { "text": "yib", "graphemes": ["y", "i", "b"] },
+        { "text": "zep", "graphemes": ["z", "e", "p"] },
+        { "text": "quob", "graphemes": ["qu", "o", "b"] },
+        { "text": "zud", "graphemes": ["z", "u", "d"] },
+        { "text": "yop", "graphemes": ["y", "o", "p"] }
+      ],
+      "games": ["sound-pop", "word-fishing"]
+    },
+    {
+      "id": "w2-u08",
+      "title": "Heart words",
+      "focus": ["a", "e", "i", "o", "u"],
+      "words": [
+        { "text": "cat", "graphemes": ["c", "a", "t"],
+          "picture": "🐱" },
+        { "text": "dog", "graphemes": ["d", "o", "g"],
+          "picture": "🐶" },
+        { "text": "pig", "graphemes": ["p", "i", "g"],
+          "picture": "🐷" },
+        { "text": "hen", "graphemes": ["h", "e", "n"],
+          "picture": "🐔" },
+        { "text": "sun", "graphemes": ["s", "u", "n"],
+          "picture": "☀️" },
+        { "text": "bus", "graphemes": ["b", "u", "s"],
+          "picture": "🚌" },
+        { "text": "bed", "graphemes": ["b", "e", "d"],
+          "picture": "🛏️" },
+        { "text": "hat", "graphemes": ["h", "a", "t"],
+          "picture": "🎩" },
+        { "text": "frog", "graphemes": ["f", "r", "o", "g"],
+          "picture": "🐸" },
+        { "text": "duck", "graphemes": ["d", "u", "ck"],
+          "picture": "🦆" }
+      ],
+      "nonsense": [
+        { "text": "vib", "graphemes": ["v", "i", "b"] },
+        { "text": "mep", "graphemes": ["m", "e", "p"] },
+        { "text": "lun", "graphemes": ["l", "u", "n"] },
+        { "text": "dut", "graphemes": ["d", "u", "t"] },
+        { "text": "jop", "graphemes": ["j", "o", "p"] }
+      ],
+      "heartWords": ["the", "to", "i", "no", "go", "into"],
+      "sentences": [
+        {
+          "text": "The cat sat on the mat."
+        },
+        {
+          "text": "I can go to the bus."
+        },
+        {
+          "text": "The pig is in the mud."
+        },
+        {
+          "text": "The dog got into the bed."
+        }
+      ],
+      "games": ["word-fishing", "build-a-word"]
+    }
+  ],
+  "storybook": {
+    "title": "The Duck and the Frog",
+    "pages": [
+      { "text": "The duck sat on the rock.", "picture": "🦆" },
+      { "text": "The frog sat in the mud.", "picture": "🐸" },
+      { "text": "The duck can zip!", "picture": "💨" },
+      { "text": "The frog can jump.", "picture": "🐸" },
+      { "text": "The duck and the frog jump.", "picture": "🎉" },
+      { "text": "Zip! Zap! Into the mud!", "picture": "💦" },
+      { "text": "The mud is wet.", "picture": "🌧️" },
+      { "text": "The duck and the frog go to bed.", "picture": "😴" }
+    ]
+  }
+}

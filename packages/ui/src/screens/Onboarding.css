@@ -1,0 +1,13 @@
+.screen { min-height: 100%; padding: var(--space-6) max(var(--space-4), 4vw); display: flex; flex-direction: column; gap: var(--space-6); }
+.screen--centre { align-items: center; justify-content: center; text-align: center; }
+.onboarding { align-items: center; max-width: 640px; margin: 0 auto; }
+.onboarding fieldset { border: 0; padding: 0; width: 100%; display: grid; gap: var(--space-3); }
+.onboarding legend { font-weight: 700; margin-bottom: var(--space-3); }
+.onboarding__row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control); background: #fff; border: 3px solid transparent; cursor: pointer; text-transform: capitalize; }
+.chip--wide { width: 100%; text-transform: none; }
+.chip--on { border-color: var(--cocoa); background: var(--butter); }
+.chip:has(input:focus-visible) { outline: 4px solid var(--focus); outline-offset: 3px; }
+.onboarding__name { display: grid; gap: var(--space-2); width: 100%; }
+.onboarding__name input { min-height: var(--tap-min); border-radius: var(--radius-control); border: 2px solid var(--cocoa); padding: 0 var(--space-4); font: inherit; }

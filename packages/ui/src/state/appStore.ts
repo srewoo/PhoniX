@@ -1,0 +1,154 @@
+import { createStore, type StoreApi } from 'zustand/vanilla';
+import {
+  defaultHousehold, parseMemoryBoard, type ApplyResult, type Household, type LessonState, type Level, type MemoryBoard,
+  type Profile, type ProfileProgress,
+} from '@phonix/core';
+import type { AppDeps } from './deps';
+import { lessonSlice, type LessonActions } from './lessonSlice';
+import { memorySlice, type MemoryActions } from './memorySlice';
+import { safeRecord } from './safeRecord';
+
+export type Screen =
+  | { name: 'loading' } | { name: 'lesson-loading' } | { name: 'failed' } | { name: 'onboarding' } | { name: 'profiles' } | { name: 'map' } | { name: 'lesson' }
+  | { name: 'reward' } | { name: 'garden' } | { name: 'wardrobe' } | { name: 'stickers' }
+  | { name: 'story'; worldId: number } | { name: 'parent' } | { name: 'rest' } | { name: 'placement' } | { name: 'memory' };
+
+export interface CoreState {
+  screen: Screen;
+  household: Household;
+  profiles: Profile[];
+  profile: Profile | null;
+  progress: ProfileProgress | null;
+  sessionStartedAt: number;
+  persistent: boolean;
+  storageNoticeDismissed: boolean;
+  memory: MemoryBoard | null;
+  suggestedLevel: Level | null;
+  lesson: LessonState | null;
+  lastResult: (ApplyResult & { unitId: string }) | null;
+  go(screen: Screen): void;
+  setSuggestedLevel(level: Level | null): void;
+  init(): Promise<void>;
+  createProfile(input: { name: string; owlColour: Profile['owlColour']; level: Level }): Promise<void>;
+  selectProfile(id: string): Promise<void>;
+  switchProfile(): void;
+  extendSession(): void;
+  setLevel(level: Level): Promise<void>;
+  updateHousehold(patch: Partial<Household>): Promise<void>;
+  equip(itemIds: string[]): Promise<void>;
+  deleteProfile(id: string): Promise<void>;
+  deleteAllData(): Promise<void>;
+  /** Storage stopped working: keep playing in memory and show the grown-up notice (spec section 12). */
+  storageLost(error: unknown): Promise<void>;
+  dismissStorageNotice(): void;
+  back(): 'handled' | 'exit';
+}
+
+export type AppState = CoreState & LessonActions & MemoryActions;
+
+type Set = StoreApi<AppState>['setState'];
+type Get = StoreApi<AppState>['getState'];
+
+export function coreSlice(deps: AppDeps, set: Set, get: Get): CoreState {
+  const { repo, audio, clock } = deps;
+  return {
+    screen: { name: 'loading' }, household: defaultHousehold(), profiles: [], profile: null, progress: null,
+    sessionStartedAt: clock.now(), persistent: deps.persistent, storageNoticeDismissed: false, memory: null,
+    suggestedLevel: null, lesson: null, lastResult: null,
+    go: (screen) => set({ screen }),
+    setSuggestedLevel: (level) => set({ suggestedLevel: level }),
+    async init() {
+      try {
+        const [household, profiles] = await Promise.all([repo.household(), repo.profiles()]);
+        audio.setAccent(household.accent);
+        audio.setVolumes({ music: household.musicVolume, sfx: household.sfxVolume });
+        set({ household, profiles, screen: { name: profiles.length ? 'profiles' : 'onboarding' } });
+      } catch (e) {
+        await safeRecord(deps, 'startup-failed', e);
+        set({ screen: { name: 'failed' } });
+      }
+    },
+    async createProfile({ name, owlColour, level }) {
+      try {
+        const profile: Profile = { id: deps.newId(), name: name.trim().slice(0, 20), owlColour, level, createdAt: clock.today() };
+        await repo.saveProfile(profile);
+        set({ profiles: await repo.profiles() });
+        await get().selectProfile(profile.id);
+        set({ suggestedLevel: null });
+      } catch (e) {
+        await safeRecord(deps, 'create-profile-failed', e);
+      }
+    },
+    async selectProfile(id) {
+      const profile = get().profiles.find((p) => p.id === id) ?? null;
+      if (!profile) return;
+      try {
+        const [progress, memory] = await Promise.all([repo.progress(id), repo.memoryBoard(id)]);
+        document.documentElement.dataset.level = profile.level;
+        set({ profile, progress, memory: parseMemoryBoard(memory), screen: { name: 'map' } });
+      } catch (e) {
+        await safeRecord(deps, 'select-profile-failed', e);
+      }
+    },
+    switchProfile: () => { audio.stopMusic(); set({ profile: null, progress: null, memory: null, lesson: null, screen: { name: 'profiles' } }); },
+    back() {
+      const s = get();
+      switch (s.screen.name) {
+        case 'profiles': case 'onboarding': case 'loading': case 'failed': return 'exit';
+        case 'lesson': case 'lesson-loading': s.leaveLesson(); return 'handled';
+        case 'wardrobe': set({ screen: { name: 'garden' } }); return 'handled';
+        case 'story': set({ screen: { name: 'stickers' } }); return 'handled';
+        case 'placement': set({ screen: { name: 'onboarding' } }); return 'handled';
+        case 'parent': set({ screen: { name: 'profiles' } }); return 'handled';
+        case 'map': s.switchProfile(); return 'handled';
+        case 'reward': case 'garden': case 'stickers': case 'memory': case 'rest': set({ screen: { name: 'map' } }); return 'handled';
+      }
+    },
+    extendSession: () => set({ sessionStartedAt: clock.now() }),
+    async setLevel(level) {
+      const profile = get().profile;
+      if (!profile) return;
+      const next = { ...profile, level };
+      await repo.saveProfile(next);
+      document.documentElement.dataset.level = level;
+      set({ profile: next, profiles: await repo.profiles() });
+    },
+    async updateHousehold(patch) {
+      const household = { ...get().household, ...patch };
+      await repo.saveHousehold(household);
+      audio.setAccent(household.accent);
+      audio.setVolumes({ music: household.musicVolume, sfx: household.sfxVolume });
+      set({ household });
+    },
+    async equip(itemIds) {
+      const profile = get().profile;
+      if (!profile) return;
+      const next = await repo.updateProgress(profile.id, (p) => ({ ...p, equipped: itemIds.filter((id) => p.owlItems.includes(id)) }));
+      set({ progress: next });
+    },
+    async deleteProfile(id) {
+      await repo.deleteProfile(id);
+      const profiles = await repo.profiles();
+      if (get().profile?.id !== id) { set({ profiles }); return; }
+      audio.stopMusic();
+      set({ profiles, profile: null, progress: null, memory: null, lesson: null, screen: { name: profiles.length ? 'profiles' : 'onboarding' } });
+    },
+    async deleteAllData() {
+      await repo.clearAll();
+      audio.stopMusic();
+      set({ profiles: [], profile: null, progress: null, memory: null, lesson: null, household: defaultHousehold(), screen: { name: 'onboarding' } });
+    },
+    async storageLost(error) {
+      console.error('PhoniX storage failed; continuing in memory for this session', error);
+      set({ persistent: false });
+      await safeRecord(deps, 'storage-failed', error);
+    },
+    dismissStorageNotice: () => set({ storageNoticeDismissed: true }),
+  };
+}
+
+export function createAppStore(deps: AppDeps): StoreApi<AppState> {
+  return createStore<AppState>()((set, get) => ({
+    ...coreSlice(deps, set, get), ...lessonSlice(deps, set, get), ...memorySlice(deps, set, get),
+  }));
+}

@@ -1,0 +1,15 @@
+.map__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.map__nav { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.map__levels { display: flex; gap: var(--space-2); background: #fff; padding: var(--space-1); border-radius: var(--radius-control); align-self: flex-start; max-width: 100%; }
+.map__tab { min-height: var(--tap-min); flex: 1 1 auto; min-width: 0; padding: 0 var(--space-2); white-space: nowrap; font-size: 1rem; border: 0; border-radius: 12px; background: transparent; font-weight: 700; cursor: pointer; }
+.map__tab[aria-selected='true'] { background: var(--butter); }
+.map__done { background: var(--mint); border-radius: var(--radius-card); padding: var(--space-4) var(--space-6); }
+.map__world { border-radius: var(--radius-card); padding: var(--space-6); }
+.map__world:nth-of-type(3n + 1) { background: var(--peach); }
+.map__world:nth-of-type(3n + 2) { background: var(--mint); }
+.map__world:nth-of-type(3n) { background: var(--butter); }
+.map__path { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+.node:nth-child(odd) { transform: translateY(6px); }
+.node__dot { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--cocoa); background: var(--cream); font-size: 0.9rem; cursor: pointer; }
+.node--locked .node__dot { border-style: dashed; background: transparent; }
+.map__panel { display: flex; flex-direction: column; gap: var(--space-6); }

@@ -1,0 +1,20 @@
+.collection { align-items: center; text-align: center; }
+.garden { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; max-width: 560px; }
+.plant { width: 40px; height: 56px; border-radius: 50% 50% 8px 8px; }
+.plant--1 { background: var(--mint); } .plant--2 { background: var(--peach); } .plant--3 { background: var(--butter); }
+.wardrobe, .stickers { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+.chip--locked { cursor: default; opacity: 0.8; border: 2px dashed var(--cocoa); }
+.sticker-page { width: 100%; max-width: 720px; background: #fff; border-radius: var(--radius-card); padding: var(--space-4); }
+.sticker { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; padding: var(--space-2); }
+.sticker--w1, .sticker--w4, .sticker--w7 { background: var(--peach); }
+.sticker--w2, .sticker--w5, .sticker--w8 { background: var(--mint); }
+.sticker--w3, .sticker--w6 { background: var(--butter); }
+.sticker--empty { border: 2px dashed var(--cocoa); font-weight: 400; }
+.badge { padding: var(--space-2) var(--space-4); border-radius: var(--radius-control); border: 2px dashed var(--cocoa); }
+.badge--on { border-style: solid; background: var(--butter); }
+.story { align-items: center; max-width: 760px; margin: 0 auto; }
+.story__picture { font-size: 5rem; margin: 0; }
+.story__text { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: center; font-size: 2rem; }
+.story__word { border: 0; background: transparent; font: inherit; font-weight: 700; cursor: pointer; border-bottom: 3px dotted var(--cocoa); color: var(--cocoa); min-height: var(--tap-min); }
+
+.badges { list-style: none; padding: 0; margin: 0; }

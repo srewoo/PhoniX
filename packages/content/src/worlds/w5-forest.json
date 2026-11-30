@@ -1,0 +1,283 @@
+{
+  "id": 5,
+  "slug": "forest",
+  "title": "Vowel Team Forest",
+  "level": "intermediate",
+  "units": [
+    {
+      "id": "w5-u01", "title": "ai ay",
+      "focus": ["ai", "ay"],
+      "rule": "ai goes in the middle and ay goes at the end: rain, day.",
+      "words": [
+        {"text": "rain", "graphemes": ["r", "ai", "n"], "picture": "🌧️"},
+        {"text": "tail", "graphemes": ["t", "ai", "l"]}, {"text": "nail", "graphemes": ["n", "ai", "l"]},
+        {"text": "mail", "graphemes": ["m", "ai", "l"]},
+        {"text": "snail", "graphemes": ["s", "n", "ai", "l"], "picture": "🐌"},
+        {"text": "paint", "graphemes": ["p", "ai", "n", "t"]}, {"text": "wait", "graphemes": ["w", "ai", "t"]},
+        {"text": "chain", "graphemes": ["ch", "ai", "n"]}, {"text": "sail", "graphemes": ["s", "ai", "l"]},
+        {"text": "day", "graphemes": ["d", "ay"]}, {"text": "say", "graphemes": ["s", "ay"]},
+        {"text": "play", "graphemes": ["p", "l", "ay"]}, {"text": "stay", "graphemes": ["s", "t", "ay"]},
+        {"text": "may", "graphemes": ["m", "ay"]}, {"text": "tray", "graphemes": ["t", "r", "ay"]}
+      ],
+      "games": ["sorting-baskets", "sound-pop"]
+    },
+    {
+      "id": "w5-u02", "title": "ee ea",
+      "focus": ["ee", "ea"],
+      "rule": "ee and ea both say ee: tree, leaf.",
+      "words": [
+        {"text": "see", "graphemes": ["s", "ee"]}, {"text": "bee", "graphemes": ["b", "ee"], "picture": "🐝"},
+        {"text": "tree", "graphemes": ["t", "r", "ee"], "picture": "🌳"},
+        {"text": "feet", "graphemes": ["f", "ee", "t"]}, {"text": "seed", "graphemes": ["s", "ee", "d"]},
+        {"text": "keep", "graphemes": ["k", "ee", "p"]}, {"text": "week", "graphemes": ["w", "ee", "k"]},
+        {"text": "sheep", "graphemes": ["sh", "ee", "p"], "picture": "🐑"},
+        {"text": "green", "graphemes": ["g", "r", "ee", "n"]}, {"text": "meat", "graphemes": ["m", "ea", "t"]},
+        {"text": "tea", "graphemes": ["t", "ea"]}, {"text": "eat", "graphemes": ["ea", "t"]},
+        {"text": "team", "graphemes": ["t", "ea", "m"]}, {"text": "bean", "graphemes": ["b", "ea", "n"]},
+        {"text": "leaf", "graphemes": ["l", "ea", "f"]}, {"text": "beach", "graphemes": ["b", "ea", "ch"]},
+        {"text": "dream", "graphemes": ["d", "r", "ea", "m"]}
+      ],
+      "games": ["sorting-baskets", "build-a-word"]
+    },
+    {
+      "id": "w5-u03", "title": "oa ow",
+      "focus": ["oa", "ow-o"],
+      "rule": "oa and ow can say o: boat, snow.",
+      "words": [
+        {"text": "boat", "graphemes": ["b", "oa", "t"], "picture": "⛵"},
+        {"text": "coat", "graphemes": ["c", "oa", "t"], "picture": "🧥"},
+        {"text": "road", "graphemes": ["r", "oa", "d"]},
+        {"text": "goat", "graphemes": ["g", "oa", "t"], "picture": "🐐"},
+        {"text": "soap", "graphemes": ["s", "oa", "p"]}, {"text": "float", "graphemes": ["f", "l", "oa", "t"]},
+        {"text": "toast", "graphemes": ["t", "oa", "s", "t"]},
+        {"text": "coach", "graphemes": ["c", "oa", "ch"]}, {"text": "snow", "graphemes": ["s", "n", "ow-o"]},
+        {"text": "show", "graphemes": ["sh", "ow-o"]}, {"text": "slow", "graphemes": ["s", "l", "ow-o"]},
+        {"text": "grow", "graphemes": ["g", "r", "ow-o"]}, {"text": "blow", "graphemes": ["b", "l", "ow-o"]},
+        {"text": "glow", "graphemes": ["g", "l", "ow-o"]},
+        {"text": "window", "graphemes": ["w", "i", "n", "d", "ow-o"]}
+      ],
+      "games": ["sorting-baskets", "sound-slide"]
+    },
+    {
+      "id": "w5-u04", "title": "igh ie y",
+      "focus": ["igh", "ie", "y-igh"],
+      "rule": "igh, ie and y can all say i, as in night, pie, fly.",
+      "words": [
+        {"text": "night", "graphemes": ["n", "igh", "t"]}, {"text": "light", "graphemes": ["l", "igh", "t"]},
+        {"text": "right", "graphemes": ["r", "igh", "t"]}, {"text": "high", "graphemes": ["h", "igh"]},
+        {"text": "bright", "graphemes": ["b", "r", "igh", "t"]},
+        {"text": "pie", "graphemes": ["p", "ie"], "picture": "🥧"}, {"text": "tie", "graphemes": ["t", "ie"]},
+        {"text": "lie", "graphemes": ["l", "ie"]}, {"text": "my", "graphemes": ["m", "y-igh"]},
+        {"text": "by", "graphemes": ["b", "y-igh"]}, {"text": "fly", "graphemes": ["f", "l", "y-igh"]},
+        {"text": "sky", "graphemes": ["s", "k", "y-igh"]}, {"text": "try", "graphemes": ["t", "r", "y-igh"]},
+        {"text": "dry", "graphemes": ["d", "r", "y-igh"]}
+      ],
+      "nonsense": [
+        {"text": "zight", "graphemes": ["z", "igh", "t"]}, {"text": "jigh", "graphemes": ["j", "igh"]},
+        {"text": "sny", "graphemes": ["s", "n", "y-igh"]}, {"text": "gry", "graphemes": ["g", "r", "y-igh"]}
+      ],
+      "games": ["sorting-baskets", "word-fishing"]
+    },
+    {
+      "id": "w5-u05", "title": "Long oo",
+      "focus": ["oo"],
+      "rule": "Long oo makes the sound in moon.",
+      "words": [
+        {"text": "moon", "graphemes": ["m", "oo", "n"], "picture": "🌙"},
+        {"text": "soon", "graphemes": ["s", "oo", "n"]}, {"text": "food", "graphemes": ["f", "oo", "d"]},
+        {"text": "pool", "graphemes": ["p", "oo", "l"]}, {"text": "zoo", "graphemes": ["z", "oo"]},
+        {"text": "boot", "graphemes": ["b", "oo", "t"]}, {"text": "tooth", "graphemes": ["t", "oo", "th"]},
+        {"text": "spoon", "graphemes": ["s", "p", "oo", "n"], "picture": "🥄"},
+        {"text": "cool", "graphemes": ["c", "oo", "l"]}, {"text": "hoop", "graphemes": ["h", "oo", "p"]},
+        {"text": "zoom", "graphemes": ["z", "oo", "m"]}, {"text": "loop", "graphemes": ["l", "oo", "p"]},
+        {"text": "stool", "graphemes": ["s", "t", "oo", "l"]}
+      ],
+      "games": ["sound-pop", "build-a-word"]
+    },
+    {
+      "id": "w5-u06", "title": "Short oo",
+      "focus": ["oo-s"],
+      "rule": "Short oo makes the sound in book.",
+      "words": [
+        {"text": "book", "graphemes": ["b", "oo-s", "k"], "picture": "📖"},
+        {"text": "look", "graphemes": ["l", "oo-s", "k"]}, {"text": "good", "graphemes": ["g", "oo-s", "d"]},
+        {"text": "foot", "graphemes": ["f", "oo-s", "t"], "picture": "🦶"},
+        {"text": "hook", "graphemes": ["h", "oo-s", "k"]}, {"text": "cook", "graphemes": ["c", "oo-s", "k"]},
+        {"text": "wood", "graphemes": ["w", "oo-s", "d"]}, {"text": "wool", "graphemes": ["w", "oo-s", "l"]},
+        {"text": "took", "graphemes": ["t", "oo-s", "k"]},
+        {"text": "stood", "graphemes": ["s", "t", "oo-s", "d"]},
+        {"text": "shook", "graphemes": ["sh", "oo-s", "k"]}
+      ],
+      "nonsense": [
+        {"text": "blook", "graphemes": ["b", "l", "oo-s", "k"]},
+        {"text": "frook", "graphemes": ["f", "r", "oo-s", "k"]},
+        {"text": "drook", "graphemes": ["d", "r", "oo-s", "k"]},
+        {"text": "glook", "graphemes": ["g", "l", "oo-s", "k"]}
+      ],
+      "games": ["sound-pop", "word-fishing"]
+    },
+    {
+      "id": "w5-u07", "title": "ew ue",
+      "focus": ["ew", "ue"],
+      "rule": "ew and ue both say oo: grew, blue.",
+      "words": [
+        {"text": "chew", "graphemes": ["ch", "ew"]}, {"text": "grew", "graphemes": ["g", "r", "ew"]},
+        {"text": "flew", "graphemes": ["f", "l", "ew"]}, {"text": "drew", "graphemes": ["d", "r", "ew"]},
+        {"text": "crew", "graphemes": ["c", "r", "ew"]}, {"text": "threw", "graphemes": ["th", "r", "ew"]},
+        {"text": "blue", "graphemes": ["b", "l", "ue"]}, {"text": "glue", "graphemes": ["g", "l", "ue"]},
+        {"text": "clue", "graphemes": ["c", "l", "ue"]}, {"text": "true", "graphemes": ["t", "r", "ue"]}
+      ],
+      "games": ["sorting-baskets", "sound-slide"]
+    },
+    {
+      "id": "w5-u08", "title": "ar",
+      "focus": ["ar"],
+      "rule": "ar says ar as in car and star.",
+      "words": [
+        {"text": "car", "graphemes": ["c", "ar"], "picture": "🚗"},
+        {"text": "star", "graphemes": ["s", "t", "ar"], "picture": "⭐"},
+        {"text": "farm", "graphemes": ["f", "ar", "m"]}, {"text": "barn", "graphemes": ["b", "ar", "n"]},
+        {"text": "park", "graphemes": ["p", "ar", "k"]}, {"text": "dark", "graphemes": ["d", "ar", "k"]},
+        {"text": "arm", "graphemes": ["ar", "m"]}, {"text": "art", "graphemes": ["ar", "t"]},
+        {"text": "card", "graphemes": ["c", "ar", "d"]}, {"text": "yard", "graphemes": ["y", "ar", "d"]},
+        {"text": "hard", "graphemes": ["h", "ar", "d"]}, {"text": "start", "graphemes": ["s", "t", "ar", "t"]},
+        {"text": "cart", "graphemes": ["c", "ar", "t"]}
+      ],
+      "games": ["sound-pop", "build-a-word"]
+    },
+    {
+      "id": "w5-u09", "title": "or",
+      "focus": ["or"],
+      "rule": "or says or as in corn and horn.",
+      "words": [
+        {"text": "corn", "graphemes": ["c", "or", "n"], "picture": "🌽"},
+        {"text": "horn", "graphemes": ["h", "or", "n"]}, {"text": "short", "graphemes": ["sh", "or", "t"]},
+        {"text": "sort", "graphemes": ["s", "or", "t"]}, {"text": "born", "graphemes": ["b", "or", "n"]},
+        {"text": "torn", "graphemes": ["t", "or", "n"]}, {"text": "sport", "graphemes": ["s", "p", "or", "t"]},
+        {"text": "north", "graphemes": ["n", "or", "th"]},
+        {"text": "storm", "graphemes": ["s", "t", "or", "m"]}, {"text": "fort", "graphemes": ["f", "or", "t"]},
+        {"text": "for", "graphemes": ["f", "or"]}, {"text": "or", "graphemes": ["or"]},
+        {"text": "morning", "graphemes": ["m", "or", "n", "i", "ng"]}
+      ],
+      "nonsense": [
+        {"text": "jorf", "graphemes": ["j", "or", "f"]}, {"text": "vorn", "graphemes": ["v", "or", "n"]},
+        {"text": "torb", "graphemes": ["t", "or", "b"]}, {"text": "blorf", "graphemes": ["b", "l", "or", "f"]}
+      ],
+      "games": ["stepping-stones", "word-fishing"]
+    },
+    {
+      "id": "w5-u10", "title": "ur er ir",
+      "focus": ["ur", "er", "ir"],
+      "rule": "ur, er and ir all say er, as in fur, her, bird.",
+      "words": [
+        {"text": "fur", "graphemes": ["f", "ur"]}, {"text": "turn", "graphemes": ["t", "ur", "n"]},
+        {"text": "curl", "graphemes": ["c", "ur", "l"]}, {"text": "surf", "graphemes": ["s", "ur", "f"]},
+        {"text": "her", "graphemes": ["h", "er"]}, {"text": "fern", "graphemes": ["f", "er", "n"]},
+        {"text": "herd", "graphemes": ["h", "er", "d"]}, {"text": "perch", "graphemes": ["p", "er", "ch"]},
+        {"text": "bird", "graphemes": ["b", "ir", "d"], "picture": "🐦"},
+        {"text": "girl", "graphemes": ["g", "ir", "l"]}, {"text": "shirt", "graphemes": ["sh", "ir", "t"]},
+        {"text": "first", "graphemes": ["f", "ir", "s", "t"]},
+        {"text": "third", "graphemes": ["th", "ir", "d"]}, {"text": "stir", "graphemes": ["s", "t", "ir"]}
+      ],
+      "games": ["sorting-baskets", "build-a-word"]
+    },
+    {
+      "id": "w5-u11", "title": "ou ow",
+      "focus": ["ou", "ow"],
+      "rule": "ou and ow can both say ow, as in cloud and cow.",
+      "words": [
+        {"text": "out", "graphemes": ["ou", "t"]},
+        {"text": "cloud", "graphemes": ["c", "l", "ou", "d"], "picture": "☁️"},
+        {"text": "loud", "graphemes": ["l", "ou", "d"]}, {"text": "round", "graphemes": ["r", "ou", "n", "d"]},
+        {"text": "sound", "graphemes": ["s", "ou", "n", "d"]},
+        {"text": "mouth", "graphemes": ["m", "ou", "th"]},
+        {"text": "count", "graphemes": ["c", "ou", "n", "t"]},
+        {"text": "proud", "graphemes": ["p", "r", "ou", "d"]},
+        {"text": "cow", "graphemes": ["c", "ow"], "picture": "🐄"}, {"text": "now", "graphemes": ["n", "ow"]},
+        {"text": "how", "graphemes": ["h", "ow"]}, {"text": "down", "graphemes": ["d", "ow", "n"]},
+        {"text": "town", "graphemes": ["t", "ow", "n"]}, {"text": "brown", "graphemes": ["b", "r", "ow", "n"]},
+        {"text": "owl", "graphemes": ["ow", "l"], "picture": "🦉"},
+        {"text": "crown", "graphemes": ["c", "r", "ow", "n"], "picture": "👑"}
+      ],
+      "games": ["sorting-baskets", "sound-slide"]
+    },
+    {
+      "id": "w5-u12", "title": "oi oy",
+      "focus": ["oi", "oy"],
+      "rule": "oi is in the middle and oy is at the end: coin, boy.",
+      "words": [
+        {"text": "coin", "graphemes": ["c", "oi", "n"], "picture": "🪙"},
+        {"text": "join", "graphemes": ["j", "oi", "n"]}, {"text": "point", "graphemes": ["p", "oi", "n", "t"]},
+        {"text": "soil", "graphemes": ["s", "oi", "l"]}, {"text": "oil", "graphemes": ["oi", "l"]},
+        {"text": "spoil", "graphemes": ["s", "p", "oi", "l"]},
+        {"text": "boy", "graphemes": ["b", "oy"], "picture": "👦"}, {"text": "toy", "graphemes": ["t", "oy"]},
+        {"text": "joy", "graphemes": ["j", "oy"]}, {"text": "soy", "graphemes": ["s", "oy"]}
+      ],
+      "nonsense": [
+        {"text": "floy", "graphemes": ["f", "l", "oy"]}, {"text": "snoy", "graphemes": ["s", "n", "oy"]},
+        {"text": "troid", "graphemes": ["t", "r", "oi", "d"]},
+        {"text": "gloit", "graphemes": ["g", "l", "oi", "t"]}
+      ],
+      "games": ["sorting-baskets", "word-fishing"]
+    },
+    {
+      "id": "w5-u13", "title": "air are ear",
+      "focus": ["air", "are", "ear"],
+      "rule": "air and are say air as in chair. ear says ear as in hear.",
+      "words": [
+        {"text": "air", "graphemes": ["air"]}, {"text": "hair", "graphemes": ["h", "air"]},
+        {"text": "chair", "graphemes": ["ch", "air"], "picture": "🪑"},
+        {"text": "fair", "graphemes": ["f", "air"]}, {"text": "pair", "graphemes": ["p", "air"]},
+        {"text": "care", "graphemes": ["c", "are"]}, {"text": "share", "graphemes": ["sh", "are"]},
+        {"text": "dare", "graphemes": ["d", "are"]}, {"text": "rare", "graphemes": ["r", "are"]},
+        {"text": "square", "graphemes": ["s", "qu", "are"]},
+        {"text": "ear", "graphemes": ["ear"], "picture": "👂"}, {"text": "hear", "graphemes": ["h", "ear"]},
+        {"text": "near", "graphemes": ["n", "ear"]}, {"text": "dear", "graphemes": ["d", "ear"]},
+        {"text": "year", "graphemes": ["y", "ear"]}, {"text": "clear", "graphemes": ["c", "l", "ear"]},
+        {"text": "beard", "graphemes": ["b", "ear", "d"]}
+      ],
+      "games": ["sorting-baskets", "build-a-word"]
+    },
+    {
+      "id": "w5-u14", "title": "Forest review",
+      "focus": ["ai", "ee", "oa", "igh"],
+      "rule": "Vowel teams: ai, ee, oa and igh make long vowel sounds.",
+      "words": [
+        {"text": "trail", "graphemes": ["t", "r", "ai", "l"]},
+        {"text": "brain", "graphemes": ["b", "r", "ai", "n"]},
+        {"text": "sweet", "graphemes": ["s", "w", "ee", "t"]},
+        {"text": "street", "graphemes": ["s", "t", "r", "ee", "t"]},
+        {"text": "queen", "graphemes": ["qu", "ee", "n"]},
+        {"text": "treat", "graphemes": ["t", "r", "ea", "t"]},
+        {"text": "speak", "graphemes": ["s", "p", "ea", "k"]}, {"text": "soak", "graphemes": ["s", "oa", "k"]},
+        {"text": "foam", "graphemes": ["f", "oa", "m"]},
+        {"text": "flight", "graphemes": ["f", "l", "igh", "t"]},
+        {"text": "tight", "graphemes": ["t", "igh", "t"]}, {"text": "sight", "graphemes": ["s", "igh", "t"]}
+      ],
+      "nonsense": [
+        {"text": "taip", "graphemes": ["t", "ai", "p"]}, {"text": "zeeb", "graphemes": ["z", "ee", "b"]},
+        {"text": "voam", "graphemes": ["v", "oa", "m"]}, {"text": "vight", "graphemes": ["v", "igh", "t"]}
+      ],
+      "sentences": [
+        {"text": "The goat is in the boat.", "gap": 1},
+        {"text": "The snail sat in the rain.", "gap": 1},
+        {"text": "I see a bee in the tree.", "gap": 3},
+        {"text": "The kite is high in the sky.", "gap": 3}
+      ],
+      "games": ["sentence-train", "word-fishing"]
+    }
+  ],
+  "storybook": {
+    "title": "The Goat and the Snail",
+    "pages": [
+      {"text": "The goat sat by a tree.", "picture": "🐐"},
+      {"text": "Rain, rain, rain! The goat is wet.", "picture": "🌧️"},
+      {"text": "The snail came by.", "picture": "🐌"},
+      {"text": "The snail sat on a big leaf.", "picture": "🍃"},
+      {"text": "The leaf is a boat! Get on!", "picture": "⛵"},
+      {"text": "The goat and the snail sail.", "picture": "🌊"},
+      {"text": "The sun is up. The goat is dry.", "picture": "☀️"},
+      {"text": "The goat and the snail go home.", "picture": "🏠"}
+    ]
+  }
+}

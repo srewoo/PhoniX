@@ -1,0 +1,15 @@
+.storage-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-3) var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--butter);
+  color: var(--cocoa);
+  border-radius: var(--radius-card);
+  font-size: 1rem;
+}
+.storage-notice p { margin: 0; flex: 1 1 18rem; }
+.storage-notice__who { font-weight: 700; }
