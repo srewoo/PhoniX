@@ -1,0 +1,72 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>PhoniX store images</title>
+<!-- Chrome Web Store artwork. Rendered by render.mjs; one template per #hash. Colours and font are the app's own. -->
+<style>
+  @font-face { font-family: Andika; src: url(andika-400.woff2) format('woff2'); font-weight: 400; }
+  @font-face { font-family: Andika; src: url(andika-700.woff2) format('woff2'); font-weight: 700; }
+  :root { --cream: #FFF8EE; --peach: #F6C9A8; --butter: #F7E3A1; --mint: #BFE3CF; --coral: #E07A5F; --cocoa: #3D2C2E; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; font-family: Andika, 'Trebuchet MS', sans-serif; color: var(--cocoa); }
+  .canvas { position: relative; overflow: hidden; background: var(--cream); }
+  .owl { display: block; flex: none; }
+  .owl svg { display: block; width: 100%; height: 100%; }
+
+  /* Screenshot: headline left, the app at phone size right. 1280x800. */
+  .shot { width: 1280px; height: 800px; display: grid; grid-template-columns: 1fr 380px; align-items: center; gap: 72px; padding: 0 112px; }
+  .shot__brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 26px; margin-bottom: 40px; }
+  .shot__brand .owl { width: 52px; height: 52px; }
+  .shot h1 { font-size: 56px; line-height: 1.08; margin: 0 0 24px; letter-spacing: -0.5px; }
+  .shot p { font-size: 26px; line-height: 1.4; margin: 0; max-width: 560px; }
+  .shot__band { position: absolute; right: 0; top: 0; bottom: 0; width: 520px; background: var(--peach); z-index: 0; }
+  .shot > *:not(.shot__band) { position: relative; z-index: 1; }
+  .phone { width: 360px; height: 738px; border-radius: 46px; border: 10px solid var(--cocoa); overflow: hidden; background: var(--cream); }
+  .phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  /* Small promo tile 440x280 and marquee 1400x560: brand, few words, real pictures from the app. */
+  .tile { width: 440px; height: 280px; display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 18px; padding: 0 30px; }
+  .tile .owl { width: 150px; height: 150px; }
+  .tile h1 { font-size: 52px; margin: 0; line-height: 1; }
+  .tile p { font-size: 21px; margin: 10px 0 0; line-height: 1.25; }
+  .marquee { width: 1400px; height: 560px; display: grid; grid-template-columns: 1fr 560px; align-items: center; padding: 0 100px; gap: 40px; }
+  .marquee h1 { font-size: 104px; margin: 0; line-height: 1; display: flex; align-items: center; gap: 20px; }
+  .marquee h1 .owl { width: 120px; height: 120px; }
+  .marquee p { font-size: 34px; line-height: 1.35; margin: 22px 0 0; max-width: 620px; }
+  .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .pics div { aspect-ratio: 1; border-radius: 28px; display: grid; place-items: center; }
+  .pics img { width: 70%; }
+  .pics div:nth-child(3n+1) { background: var(--peach); } .pics div:nth-child(3n+2) { background: var(--mint); } .pics div:nth-child(3n) { background: var(--butter); }
+
+  /* Icons: the owl on transparent, inside Chrome's recommended padding (96 of 128). */
+  /* Icons: the owl on a mint rounded square, inside Chrome's recommended padding (96 of 128; tighter at 16 and 32). */
+  .icon { background: transparent; display: grid; place-items: center; }
+  .icon__tile { width: 75%; height: 75%; border-radius: 24%; background: var(--mint); display: grid; place-items: center; }
+  .icon--small .icon__tile { width: 100%; height: 100%; }
+  .icon .owl { width: 96%; height: 96%; margin-top: -6%; }
+</style>
+<body>
+<div id="root"></div>
+<script>
+  const owl = (cls = 'owl') => `<span class="${cls}">${OWL}</span>`;
+  const brand = `<div class="shot__brand">${owl()}PhoniX</div>`;
+  const SHOTS = {
+    'shot-1': ['Phonics for ages 4 to 12', 'Every sound and instruction is spoken, so children can play before they can read.', 'welcome'],
+    'shot-2': ['Meet each sound', 'Sound buttons under every word, how-to-say-it tips and letter tracing.', 'meet'],
+    'shot-3': ['Listening comes first', 'Rhymes, beats and first sounds, all by ear, before any letters.', 'listening-rhyme'],
+    'shot-4': ['Short, playful lessons', 'About four minutes a day: hear it, play a game, then a quick check.', 'hunt'],
+    'shot-5': ['Made with grown-ups', 'Progress, tips for helping at home, and no ads, accounts or tracking.', 'grownups-help'],
+  };
+  const PICS = ['1f34e', '1f41d', '1f98a', '1f308', '1f422', '26f5'].map((s) => `<div><img src="../../../packages/audio/public/pictures/${s}.png" alt=""></div>`).join('');
+  const views = {
+    tile: () => `<div class="canvas tile">${owl()}<div><h1>PhoniX</h1><p>Gentle phonics for ages 4 to 12</p></div></div>`,
+    marquee: () => `<div class="canvas marquee"><div><h1>${owl()}PhoniX</h1><p>Learn to read with phonics. Spoken, gentle, offline, with no ads.</p></div><div class="pics">${PICS}</div></div>`,
+    icon: () => `<div class="icon ${ICON <= 32 ? 'icon--small' : ''}" style="width:${ICON}px;height:${ICON}px"><div class="icon__tile">${owl()}</div></div>`,
+  };
+  const key = location.hash.slice(1);
+  let html;
+  if (SHOTS[key]) {
+    const [title, text, img] = SHOTS[key];
+    html = `<div class="canvas shot"><div class="shot__band"></div><div>${brand}<h1>${title}</h1><p>${text}</p></div><div class="phone"><img src="../screenshots/${img}.png" alt=""></div></div>`;
+  } else html = views[key]();
+  document.getElementById('root').innerHTML = html;
+</script>

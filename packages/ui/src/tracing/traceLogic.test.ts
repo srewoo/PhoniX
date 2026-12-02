@@ -1,3 +1,4 @@
+import { staticHint } from './TracePanel';
 import { describe, expect, it } from 'vitest';
 import { GRAPHEMES, strokesFor, type LetterStroke, type Point } from '@phonix/content';
 import { densify, evaluateStroke, pathLength, pointAlong, START_TRACE, submitTrail, TRACE, traceLetter } from './traceLogic';
@@ -119,5 +120,12 @@ describe('helpers', () => {
     expect(pointAlong(line, 1).at).toEqual([10, 10]);
     expect(pointAlong(line, 0.75).angle).toBeCloseTo(Math.PI / 2);
     expect(pointAlong([[5, 5]], 0.5).at).toEqual([5, 5]);
+  });
+});
+
+describe('reduced-motion Show me caption', () => {
+  it('lists stroke order only for letters with more than one stroke', () => {
+    expect(staticHint(1)).toBe('Start at the green dot and follow the arrow.');
+    expect(staticHint(2)).toBe('Write the strokes in order: 1, 2.');
   });
 });

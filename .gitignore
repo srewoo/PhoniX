@@ -7,3 +7,5 @@ apps/android/android/app/build/
 *.aiff
 .env*
 .superpowers/
+*.zip
+brag-output/

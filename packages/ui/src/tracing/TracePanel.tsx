@@ -80,7 +80,7 @@ export function TracePanel({ grapheme, letter, onClose }: Props) {
       <TraceCanvas glyph={glyph} progress={progress} demo={demo} label={label} trail={trail} setTrail={setTrail} onGesture={gesture}
         onBegin={() => { clearTimeout(reset.current); setHint(''); demo.stop(); audio.stopVoice(); }} />
       <p className="trace__msg" role="status" aria-live="polite">
-        {progress.done ? 'You wrote it! Lovely writing.' : demo.mode === 'static' ? `Write the strokes in order: ${glyph.strokes.map((_, i) => i + 1).join(', ')}.` : hint}
+        {progress.done ? 'You wrote it! Lovely writing.' : demo.mode === 'static' ? staticHint(glyph.strokes.length) : hint}
       </p>
       <div className="trace__actions">
         {progress.done
@@ -90,4 +90,9 @@ export function TracePanel({ grapheme, letter, onClose }: Props) {
       </div>
     </section>
   );
+}
+
+/** The reduced-motion "Show me" caption: stroke order only means something when there is more than one stroke. */
+export function staticHint(strokes: number): string {
+  return strokes > 1 ? `Write the strokes in order: ${Array.from({ length: strokes }, (_, i) => i + 1).join(', ')}.` : 'Start at the green dot and follow the arrow.';
 }
