@@ -1,7 +1,8 @@
 import { GAME_IDS, type GameId } from '../model/games';
 import { garden } from '../learning/streak';
 import { earnedBadges, starsFor, unlockedOwlItems } from '../learning/rewards';
-import { review, type SrsItem } from '../learning/srs';
+import { INTERVAL_DAYS, review, type SrsItem } from '../learning/srs';
+import { addDays } from '../util/dates';
 import type { ProfileProgress } from './schema';
 
 export interface LessonOutcome {
@@ -12,6 +13,10 @@ export interface LessonOutcome {
   readonly answers: readonly { readonly itemId: string; readonly correct: boolean }[];
   readonly games: readonly GameId[];
   readonly minutes: number;
+  /** Items met in the lesson (every focus sound, heart words) that enter review even if no round asked them. */
+  readonly seedItemIds?: readonly string[];
+  /** A redo of just the check: it updates stars and review, but is not another lesson towards the daily goal. */
+  readonly checkOnly?: boolean;
 }
 
 export interface ApplyResult {
@@ -22,13 +27,19 @@ export interface ApplyResult {
   readonly newBadges: readonly string[];
 }
 
-function reviewAnswers(srs: ProfileProgress['srs'], answers: LessonOutcome['answers'], today: string) {
+/** Sounds (g:), real words (w:) and heart words (h:) are reviewed; nonsense words and sentences are not. */
+const REVIEWED = /^[gwh]:/;
+
+function reviewAnswers(srs: ProfileProgress['srs'], outcome: LessonOutcome, today: string) {
   const next: Record<string, SrsItem> = { ...srs };
   const seen = new Set<string>();
-  for (const { itemId, correct } of answers) {
-    if (!itemId.startsWith('g:') || seen.has(itemId)) continue; // first attempt per grapheme only
+  for (const { itemId, correct } of outcome.answers) {
+    if (!REVIEWED.test(itemId) || seen.has(itemId)) continue; // first attempt per item only
     seen.add(itemId);
     next[itemId] = review(next[itemId], itemId, correct, today);
+  }
+  for (const itemId of outcome.seedItemIds ?? []) {
+    if (REVIEWED.test(itemId) && !next[itemId]) next[itemId] = { itemId, box: 1, dueOn: addDays(today, INTERVAL_DAYS[0]) };
   }
   return next;
 }
@@ -69,9 +80,9 @@ export function applyLessonResult(
   const next: ProfileProgress = {
     ...progress, unitResults, playDays, gamesPlayed, wordsRead, owlItems,
     badges: [...new Set([...progress.badges, ...badges])],
-    srs: reviewAnswers(progress.srs, outcome.answers, today),
+    srs: reviewAnswers(progress.srs, outcome, today),
     stickers: newSticker ? [...progress.stickers, outcome.unitId] : progress.stickers,
-    lessonsByDay: { ...progress.lessonsByDay, [today]: (progress.lessonsByDay[today] ?? 0) + 1 },
+    lessonsByDay: { ...progress.lessonsByDay, [today]: (progress.lessonsByDay[today] ?? 0) + (outcome.checkOnly ? 0 : 1) },
     minutesByDay: { ...progress.minutesByDay, [today]: (progress.minutesByDay[today] ?? 0) + outcome.minutes },
   };
   return {

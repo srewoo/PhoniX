@@ -14,3 +14,15 @@
 .star { font-size: 3rem; color: var(--peach); }
 .star--on { color: var(--cocoa); }
 .stars { margin: 0; }
+.meet__card--now { outline: 6px solid var(--cocoa); outline-offset: 4px; }
+.meet__example { display: grid; justify-items: center; gap: var(--space-1); min-width: 100%; min-height: var(--tap-min); text-decoration: none; }
+.meet__picture { font-size: 3rem; line-height: 1; }
+/* Heart words: the tricky letters wear a heart. */
+.heart { background: var(--butter); }
+.heart__word { display: inline-flex; align-items: flex-end; padding: var(--space-4) var(--space-6); }
+.heart__tricky { position: relative; display: inline-block; text-decoration: underline wavy; text-underline-offset: 10px; }
+.heart__mark { position: absolute; top: -0.2em; left: 50%; transform: translateX(-50%); font-size: 0.35em; color: var(--cocoa); }
+/* Start the check again: below the choices, quiet so it is not mistaken for an answer. */
+.pick__restart { margin-top: var(--space-4); }
+.pick__restart-ask { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: center; }
+.pick__restart-ask p { flex-basis: 100%; margin: 0; text-align: center; }

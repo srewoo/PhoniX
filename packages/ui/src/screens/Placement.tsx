@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { GRAPHEMES } from '@phonix/content';
 import { Button } from '../components/Button';
+import { Grapheme, graphemeLabel } from '../components/GraphemeLabel';
 import { OptionGrid } from '../components/OptionGrid';
 import { useApp, useDeps } from '../state/AppProvider';
 import { placementRounds, suggestLevel } from './placementLogic';
@@ -33,7 +33,7 @@ export function Placement() {
       <h1>Sound check</h1>
       <button className="big-listen" onClick={() => void audio.play(round.prompt)}>Hear the sound</button>
       <OptionGrid
-        options={round.options.map((id) => ({ id, label: GRAPHEMES.get(id)?.display ?? id }))}
+        options={round.options.map((id) => ({ id, label: <Grapheme id={id} />, ariaLabel: graphemeLabel(id) }))}
         onPick={(id) => setResults([...results, id === round.answer])}
       />
     </main>

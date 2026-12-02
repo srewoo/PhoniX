@@ -4,3 +4,9 @@
 .options--bubble .options__item { font-size: clamp(2.5rem, 10vw, 3.5rem); border-radius: 50%; background: var(--mint); aspect-ratio: 1; }
 .options__item:active { transform: scale(0.95); }
 @media (prefers-reduced-motion: reduce) { .options__item:active { transform: none; } }
+.options__item { position: relative; }
+/* Shape cues, not only colour: a missed pick goes dashed and faint, the answer gets a thick ring and a tick badge. */
+.options__item--wrong { border-style: dashed; opacity: 0.4; }
+.options__item--answer { outline: 6px solid var(--cocoa); outline-offset: 3px; }
+.options__tick { position: absolute; top: -12px; right: -12px; width: 36px; height: 36px; border-radius: 50%; background: var(--cocoa); color: var(--cream);
+  font-size: 1.25rem; line-height: 36px; text-align: center; }

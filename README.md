@@ -17,12 +17,12 @@ The 76 units are split over 8 worlds: Basic (worlds 1 to 3), Intermediate (world
 - The app makes no network requests of its own. Sounds are audio files packaged with the app and loaded from the same origin. The e2e tests fail if any request leaves the origin.
 - If a clip is missing, the app may fall back to the browser's text-to-speech, but only with a voice marked `localService` (on-device). It never picks a network voice. If there is no local voice, it stays silent.
 - The microphone is never used.
-- On Android, `allowBackup` is `false`, so progress is not copied to cloud backups. The Android project has not been built in this environment (see below).
+- On Android, `allowBackup` is `false`, so progress is not copied to cloud backups.
 - The grown-ups area has "Delete all data" and per-explorer delete, each with a confirmation step.
 
 ## Placeholders you should know about
 
-- **Draft audio.** Every sound and word is currently machine-generated (macOS `say`). 94 phoneme clips are marked `draft` and should be re-recorded first, because they matter most for teaching. See `packages/audio/DRAFT_AUDIO.md`.
+- **Draft audio.** Every word, sentence, story page and instruction is made with ElevenLabs (Matilda for US, Alice for UK) and was checked with Whisper; the 1,008 word clips were also checked by ear. They were made on the ElevenLabs free plan, which does not allow commercial use, so re-render them on a paid plan before a release (`packages/audio/README.md`). The 94 phoneme clips use the same voices: held sounds, long vowels and most stops are spoken by ElevenLabs; k, b, ch, dh, ng, ks and the short vowels are cut from the word clips (see `packages/audio/README.md`). All are `draft`; have the phonemes checked by a phonics teacher first, because they matter most for teaching. Check them by ear with `packages/audio/listen.html`.
 - **Placeholder icons.** The extension icons in `apps/extension/icons/` are placeholders until a logo is commissioned.
 - **Emoji pictures.** Word pictures are emoji, used as interim pictures until illustrations exist.
 - **The owl** is a simple original SVG drawn in the palette from `DESIGN.md`.
@@ -84,23 +84,25 @@ Then open `chrome://extensions`, turn on Developer mode, choose "Load unpacked" 
 
 ## Android
 
-The Android shell is a Capacitor project. It needs Android Studio or the command-line tools with SDK 34 and Java 17. It has not been built in this environment, so treat the steps as untested here. The full steps are in [`apps/android/README.md`](apps/android/README.md). In short:
+The Android shell is a Capacitor project. It needs Android Studio or the command-line tools with SDK 34 and Java 17. The debug build was built and run on an emulator (see below). The full steps are in [`apps/android/README.md`](apps/android/README.md). In short:
 
 ```bash
 npm run sync -w @phonix/android
 cd apps/android/android && ./gradlew assembleDebug
 ```
 
+The verified build ran a locally installed Gradle 8.9 (`gradle assembleDebug`) because the wrapper's Gradle 8.2.1 download timed out on this network. If `./gradlew` cannot download its distribution, a local Gradle 8.x works the same way.
+
 Privacy settings in `AndroidManifest.xml`: `allowBackup="false"`, `fullBackupContent="false"`, and `dataExtractionRules` pointing at `res/xml/data_extraction_rules.xml`, which excludes every storage domain from both cloud backup and device-to-device transfer (Android 12 and later). There is no INTERNET permission.
 
-Not verified on device: the APK has not been built or run on a device or emulator here, so the WebView loading with no INTERNET permission, audio playback, saved progress and the backup and transfer exclusions are all untested. Run the emulator smoke test from spec section 13 before release.
+Verified on an Android 14 (API 34, google_apis, arm64-v8a) emulator on 1 Dec 2026, using JDK 17 (Homebrew openjdk@17), Android SDK platform 34, build-tools 34.0.0, AGP 8.2.1 and Gradle 8.9. The debug APK (about 31 MB) installed and launched, showed onboarding, finished onboarding, opened the first Basic lesson, moved through the teaching step and answered a game question, and kept the explorer profile after a force-stop and relaunch. `dumpsys package` lists no INTERNET permission, and logcat showed no Capacitor, CSP or asset-load errors. Not verified: actual sound output (the emulator ran with `-no-audio`), the backup and device-transfer exclusions, release builds, and physical devices. Mid-lesson game progress restarts at the first question after a relaunch.
 
 ## Regenerate audio and swap in studio recordings
 
 The generator uses macOS `say` and `afconvert`, so it only runs on a Mac.
 
 ```bash
-npm run audio:generate           # renders missing clips, never overwrites a "studio" clip
+npm run audio:generate           # macOS `say` fallback for new clips only; never touches phonemes, "studio" clips or ElevenLabs clips
 npm run audio:generate -- --force   # re-renders draft clips
 npm run audio:report             # rewrites packages/audio/DRAFT_AUDIO.md
 ```

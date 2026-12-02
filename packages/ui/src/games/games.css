@@ -13,7 +13,7 @@
 @media (prefers-reduced-motion: reduce) { .stone--on { transition: none; } }
 .pads { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; }
 .pad { display: grid; gap: var(--space-2); justify-items: center; background: var(--mint); border-radius: 50% 50% 46% 54%; padding: var(--space-4); }
-.pad__hear { min-height: max(44px, var(--tap-min)); min-width: 44px; border: 0; background: transparent; text-decoration: underline; cursor: pointer; }
+.pad__hear { min-height: max(44px, var(--tap-min)); min-width: max(44px, var(--tap-min)); border: 0; background: transparent; text-decoration: underline; cursor: pointer; font-size: 1.5rem; }
 .baskets { display: flex; gap: var(--space-4); flex-wrap: wrap; justify-content: center; }
 .basket { min-width: 120px; min-height: 100px; border: 3px solid var(--cocoa); border-radius: 12px 12px 40px 40px; background: var(--butter); font-size: 2rem; font-weight: 700; cursor: pointer; }
 .chop__gap::before { content: ''; position: absolute; left: 50%; top: 8px; bottom: 8px; width: 4px; margin-left: -2px; border-left: 4px dotted rgb(61 44 46 / 0.25); }  /* faint idle line so children can see where to chop */
@@ -23,5 +23,31 @@
 .car--gap { background: #fff; border: 3px dashed var(--cocoa); min-width: 96px; text-align: center; }
 .car--lit { outline: 3px solid var(--coral); }
 .chop { display: flex; align-items: center; font-size: clamp(2rem, 9vw, 4.5rem); font-weight: 700; flex-wrap: nowrap; justify-content: center; }
-.chop__gap { position: relative; flex: none; width: 12px; min-height: 64px; border: 0; padding: 0; background: transparent; cursor: pointer; }
-.chop__gap::after { content: ''; position: absolute; inset: -8px -16px; }
+.chop__gap { position: relative; flex: none; width: 20px; min-height: 64px; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.chop__gap::after { content: ''; position: absolute; inset: -8px -8px; }
+/* Feedback marks on game controls (shape cues, not only colour). */
+.is-wrong { border-style: dashed !important; opacity: 0.4; }
+.is-answer { outline: 6px solid var(--cocoa); outline-offset: 3px; }
+/* Sound Slide: tiles close the gap as they join, the next sound to join is ringed. */
+.slide { column-gap: var(--space-3); }
+.slide .letter-row__cell:has(.slide__tile--joined) { margin-inline: calc(var(--space-2) * -1); transition: margin 200ms var(--ease-pop); }
+.slide__tile--next { outline: 4px dashed var(--cocoa); outline-offset: 4px; }
+.slide__tail { display: grid; place-items: center; cursor: default; }
+.tile:disabled:not(.tile--on) { opacity: 0.45; }
+.tile--on:disabled { opacity: 1; cursor: default; }
+.slot--wrong { border-bottom-style: dashed; background: rgb(61 44 46 / 0.08); }
+.slot--answer { border-bottom-width: 10px; }
+.slots.letter-row { display: grid; }
+.stone { border: 2px solid var(--cocoa); }  /* review m7: stones need a 3:1 outline on cream */
+/* A visible scissor mark on a chosen cut, not only a colour change (review m7). */
+.chop__scissor { position: absolute; top: -1.75rem; left: 50%; transform: translateX(-50%); font-size: 1.25rem; pointer-events: none; }
+/* Spoken options (polish C4): the selected shape lifts with a thick ring and a dot; the owl looks at it. */
+.spoken { display: grid; justify-items: center; gap: var(--space-4); }
+.shape--on { outline: 6px solid var(--cocoa); outline-offset: 3px; background: var(--butter); transform: translateY(-4px); }
+.shape--on::after { content: ''; position: absolute; bottom: -18px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--cocoa); }
+.spoken__check { min-width: 160px; font-size: 1.75rem; }
+@media (prefers-reduced-motion: reduce) { .shape--on { transform: none; } }
+/* Meaning round (polish C3): phrases are short sentences, so the tiles wrap text and stay large. */
+.meaning { display: grid; justify-items: center; gap: var(--space-4); }
+.meaning__phrase { font-size: clamp(1.25rem, 5vw, 1.75rem); max-width: 16ch; }
+.meaning__pad { border-radius: var(--radius-card); }

@@ -129,10 +129,10 @@
         {"text": "bundle", "graphemes": ["b", "u", "n", "d", "le"]}
       ],
       "sentences": [
-        {"text": "The turtle sat by the candle.", "gap": 1},
-        {"text": "A puzzle is on the table.", "gap": 1},
-        {"text": "The poodle can run to the table.", "gap": 1},
-        {"text": "I see a purple circle.", "gap": 3}
+        {"text": "The turtle sat by the candle.", "gap": 1, "distractors": ["flew", "them"]},
+        {"text": "A puzzle is on the table.", "gap": 1, "distractors": ["drew", "with"]},
+        {"text": "The poodle can run to the table.", "gap": 1, "distractors": ["stood", "then"]},
+        {"text": "I see a purple circle.", "gap": 3, "distractors": ["came", "that"]}
       ],
       "games": ["build-a-word", "sentence-train"]
     },
@@ -155,10 +155,10 @@
         {"text": "sofa", "graphemes": ["s", "o-open", "f", "a-schwa"]}
       ],
       "sentences": [
-        {"text": "The panda is asleep on the sofa.", "gap": 1},
-        {"text": "The balloon is up in the sky.", "gap": 1},
-        {"text": "She was alone.", "gap": 2},
-        {"text": "The dog got away.", "gap": 3}
+        {"text": "The panda is asleep on the sofa.", "gap": 1, "distractors": ["agree", "then"]},
+        {"text": "The balloon is up in the sky.", "gap": 1, "distractors": ["gave", "with"]},
+        {"text": "She was alone.", "gap": 2, "distractors": ["sofa", "agree"]},
+        {"text": "The dog got away.", "gap": 3, "distractors": ["panda", "took"]}
       ],
       "games": ["sound-pop", "sentence-train"]
     },
@@ -204,10 +204,10 @@
         {"text": "seal", "graphemes": ["s", "ea", "l"]}
       ],
       "sentences": [
-        {"text": "The baby is in the city.", "gap": 1},
-        {"text": "The lady got a lucky cookie.", "gap": 1},
-        {"text": "We can reach the field.", "gap": 2},
-        {"text": "The tiny seal is silly.", "gap": 2}
+        {"text": "The baby is in the city.", "gap": 1, "distractors": ["shook", "them"]},
+        {"text": "The lady got a lucky cookie.", "gap": 1, "distractors": ["came", "with"]},
+        {"text": "We can reach the field.", "gap": 2, "distractors": ["tiny", "them"]},
+        {"text": "The tiny seal is silly.", "gap": 2, "distractors": ["drew", "than"]}
       ],
       "games": ["sorting-baskets", "sentence-train"]
     }

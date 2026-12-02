@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { answerUntilRight, onboard } from './helpers';
+import { playLesson } from './lessonBot';
 
 const ORIGIN = 'http://localhost:4173';
 
 test('a new explorer completes the first lesson and earns a sticker', async ({ page }) => {
+  test.setTimeout(180_000); // real-speed audio: each right answer waits for its sounds
   const external: string[] = [];
   page.on('request', (r) => { if (!r.url().startsWith(ORIGIN)) external.push(r.url()); });
   const errors: string[] = [];
@@ -15,20 +17,19 @@ test('a new explorer completes the first lesson and earns a sticker', async ({ p
 
   // Game 1: Sound Pop
   await page.locator('.options--bubble').first().waitFor();
-  while (await page.locator('.options--bubble').isVisible()) {
+  while (await page.locator('.shell .options--bubble').isVisible() && !(await page.locator('.stones').isVisible())) {
     await answerUntilRight(page);
+    if (await page.locator('.stones').isVisible()) break;
   }
-  // Game 2: Sound Slide
-  await page.getByRole('button', { name: /slide the sounds together/i }).waitFor();
-  while (await page.getByRole('button', { name: /slide the sounds together/i }).isVisible()) {
-    for (const tile of await page.locator('.tile').all()) await tile.click();
-    await page.getByRole('button', { name: /slide the sounds together/i }).click();
-    await answerUntilRight(page);
-  }
-  // Check
-  for (let i = 0; i < 5; i++) await answerUntilRight(page);
-
+  // Game 2: Stepping Stones (unit 1 words have no pictures, so the Basic blending game starts at unit 4)
+  await page.locator('.stones').waitFor();
+  await playLesson(page);
   await expect(page.getByRole('heading', { name: /you finished s a t p/i })).toBeVisible();
+  // Do just the check again: one step, with a control to start it over from the first question.
+  await page.getByRole('button', { name: /do the check again/i }).click();
+  await expect(page.getByRole('list', { name: 'Step 1 of 1' })).toBeVisible();
+  await page.getByRole('button', { name: /start the check again/i }).click();
+  await expect(page.locator('.shell__dots li').first()).toHaveClass(/is-now/);
   await page.getByRole('button', { name: /back to the map/i }).click();
   await expect(page.getByRole('button', { name: /play i n/i })).toBeVisible();
   expect(external).toEqual([]);

@@ -1,0 +1,56 @@
+[
+  {
+    "key": "instruction.check",
+    "accent": "us",
+    "text": "Show the owl what you know.",
+    "heard": "Show the L what you know."
+  },
+  {
+    "key": "instruction.label-hop",
+    "accent": "uk",
+    "text": "Hop",
+    "heard": "Hope."
+  },
+  {
+    "key": "instruction.reveal",
+    "accent": "us",
+    "text": "Here is the answer. Listen.",
+    "heard": "Here's the answer. Listen."
+  },
+  {
+    "key": "sentence.w8-u03.1",
+    "accent": "us",
+    "text": "The countdown is ten, nine, eight.",
+    "heard": "The countdown is 10, 9, 8."
+  },
+  {
+    "key": "sentence.w8-u03.1",
+    "accent": "uk",
+    "text": "The countdown is ten, nine, eight.",
+    "heard": "The countdown is 10, 9, 8."
+  },
+  {
+    "key": "sentence.w8-u04.2",
+    "accent": "uk",
+    "text": "A seagull sat on the pail.",
+    "heard": "A seagull sat on the pale."
+  },
+  {
+    "key": "sentence.w8-u04.5",
+    "accent": "us",
+    "text": "Get the towel and the sunhat.",
+    "heard": "Get the towel and the sun hat."
+  },
+  {
+    "key": "sentence.w8-u04.5",
+    "accent": "uk",
+    "text": "Get the towel and the sunhat.",
+    "heard": "Get the towel and the sun hat."
+  },
+  {
+    "key": "story.w1.p7",
+    "accent": "us",
+    "text": "Tip and Hen nap in bed.",
+    "heard": "Tip and hand nap in bed."
+  }
+]

@@ -61,7 +61,11 @@ function checkSorting(unit: Unit): string | null {
 
 const GAME_RULES: Readonly<Record<GameId, GameRule>> = {
   'sound-pop': (u) => (u.focus.length > 0 ? null : 'sound-pop needs focus graphemes'),
-  'sound-slide': (u) => (sized(u.words, 2, 4).length >= 4 ? null : 'sound-slide needs 4 words with 2-4 graphemes'),
+  'sound-slide': (u, level) => {
+    // Basic answers are pictures (the child blends by ear), so Basic needs 4 pictured words to pick from.
+    const pool = sized(u.words, 2, 4).filter((w) => level !== 'basic' || w.picture);
+    return pool.length >= 4 ? null : 'sound-slide needs 4 words with 2-4 graphemes (with pictures in basic worlds)';
+  },
   'stepping-stones': (u) => (sized(u.words, 2, 5).length >= 4 ? null : 'stepping-stones needs 4 words with 2-5 graphemes'),
   'build-a-word': (u, level) => {
     const pool = sized(u.words, 2, 6).filter((w) => level !== 'basic' || w.picture);

@@ -32,3 +32,23 @@ describe('Sentence Train', () => {
     expect(audio.played).not.toContain('word.boat');
   });
 });
+
+describe('Sentence Train display and distractors', () => {
+  it('keeps capitals and punctuation on screen', () => {
+    const shown = { ...round, shown: ['The', 'goat', 'is', 'in', 'the', 'boat.'] };
+    render(<sentenceTrain.Component rounds={[shown]} audio={new FakeAudio()} level="intermediate" onAnswer={() => {}} onDone={() => {}} />);
+    expect(screen.getByText('The')).toBeInTheDocument();
+    expect(screen.getByText('boat.')).toBeInTheDocument();
+  });
+  it('uses the authored distractors from content', async () => {
+    const { buildTrainRounds } = await import('./logic');
+    const { findUnit, GRAPHEMES } = await import('@phonix/content');
+    const { createRng } = await import('@phonix/core');
+    const unit = findUnit('w7-u10')!.unit;
+    const rounds = buildTrainRounds(unit, { unitId: unit.id, catalog: GRAPHEMES, rng: createRng(1), taughtGraphemes: [], knownWords: [], level: 'advanced' });
+    const rabbit = rounds.find((r) => r.tokens[r.gap] === 'rabbit')!;
+    expect(rabbit.options).not.toContain('robot');
+    expect([...rabbit.options].sort()).toEqual(['jumped', 'rabbit', 'slowly']);
+    expect(rabbit.shown?.[0]).toBe('The');
+  });
+});

@@ -49,7 +49,7 @@
         { "text": "bench", "graphemes": ["b", "e", "n", "ch"] },
         { "text": "munch", "graphemes": ["m", "u", "n", "ch"] }
       ],
-      "games": ["sound-pop", "sound-slide"]
+      "games": ["sound-pop", "stepping-stones"]
     },
     {
       "id": "w3-u03",
@@ -134,8 +134,10 @@
           "picture": "🚚" },
         { "text": "grab", "graphemes": ["g", "r", "a", "b"] },
         { "text": "plum", "graphemes": ["p", "l", "u", "m"] },
-        { "text": "brick", "graphemes": ["b", "r", "i", "ck"] },
-        { "text": "swim", "graphemes": ["s", "w", "i", "m"] },
+        { "text": "brick", "graphemes": ["b", "r", "i", "ck"],
+          "picture": "🧱" },
+        { "text": "swim", "graphemes": ["s", "w", "i", "m"],
+          "picture": "🏊" },
         { "text": "blob", "graphemes": ["b", "l", "o", "b"] }
       ],
       "rule": "Two sounds hold hands at the start: st, bl, fr. Say both.",
@@ -221,8 +223,7 @@
           "picture": "🐥" },
         { "text": "chip", "graphemes": ["ch", "i", "p"],
           "picture": "🍟" },
-        { "text": "lunch", "graphemes": ["l", "u", "n", "ch"],
-          "picture": "🍱" },
+        { "text": "lunch", "graphemes": ["l", "u", "n", "ch"] },
         { "text": "bath", "graphemes": ["b", "a", "th"],
           "picture": "🛁" },
         { "text": "thin", "graphemes": ["th", "i", "n"] },

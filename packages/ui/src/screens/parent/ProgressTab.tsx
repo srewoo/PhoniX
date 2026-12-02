@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Profile, ProfileProgress } from '@phonix/core';
-import { GRAPHEMES, WORLDS } from '@phonix/content';
+import { WORLDS } from '@phonix/content';
+import { Grapheme } from '../../components/GraphemeLabel';
 import { useApp, useDeps } from '../../state/AppProvider';
 
 type Row = { profile: Profile; progress: ProfileProgress };
@@ -23,7 +24,9 @@ export function ProgressTab() {
   return (
     <div className="parent__grid">
       {rows.map(({ profile, progress }) => {
-        const revisit = Object.values(progress.srs).filter((i) => i.box <= 2).map((i) => GRAPHEMES.get(i.itemId.slice(2))?.display ?? i.itemId);
+        const weak = Object.values(progress.srs).filter((i) => i.box <= 2).map((i) => i.itemId);
+        const revisit = weak.filter((id) => id.startsWith('g:')).map((id) => id.slice(2));
+        const words = weak.filter((id) => id.startsWith('w:') || id.startsWith('h:')).map((id) => id.slice(2));
         return (
           <article key={profile.id} className="parent__card">
             <h2>{profile.name || `${profile.owlColour} owl`} ({profile.level})</h2>
@@ -33,7 +36,8 @@ export function ProgressTab() {
                 return done > 0 ? <li key={w.id}>{w.title}: {done} of {w.units.length} units</li> : null;
               })}
             </ul>
-            <p>Sounds to revisit: {revisit.length ? revisit.join(', ') : 'none right now'}</p>
+            <p>Sounds to revisit: {revisit.length ? revisit.map((id, i) => <span key={id}>{i > 0 && ', '}<Grapheme id={id} /></span>) : 'none right now'}</p>
+            {words.length > 0 && <p>Words to revisit: {words.join(', ')}</p>}
             <p>Minutes in the last 7 days: {last7.reduce((sum, d) => sum + (progress.minutesByDay[d] ?? 0), 0)}</p>
           </article>
         );

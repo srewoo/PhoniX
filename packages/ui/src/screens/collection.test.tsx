@@ -42,6 +42,15 @@ describe('collection screens', () => {
     await user.click(word);
     expect(audio.played.some((k) => k.startsWith('word.'))).toBe(true);
   });
+  it('storybook keeps capital letters and full stops on the page but plays the plain word', async () => {
+    const { user, store, audio } = await withProgress({});
+    store.getState().go({ name: 'story', worldId: 1 });
+    const tip = await screen.findByRole('button', { name: 'Tip' });
+    expect(tip).toHaveTextContent('Tip');
+    expect(screen.getByRole('button', { name: 'big' })).toHaveTextContent('big.');
+    await user.click(tip);
+    expect(audio.played.at(-1)).toBe('word.tip');
+  });
   it('placement ends after two misses and onboarding starts at the suggested level', async () => {
     const { user, store } = await renderApp();
     await user.click(await screen.findByRole('button', { name: /sound check/i }));

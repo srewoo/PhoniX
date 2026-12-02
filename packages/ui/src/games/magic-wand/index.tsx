@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { wordAudioKey } from '@phonix/core';
 import { GameShell } from '../../components/GameShell';
+import { sayAnswer } from '../reveal';
 import type { GameModule, GameProps } from '../types';
 import { useRoundFlow } from '../useRoundFlow';
 import { buildWandRounds, isWandCorrect, type WandRound } from './logic';
@@ -14,7 +15,9 @@ interface RoundProps { readonly round: WandRound; readonly flow: Flow; readonly 
 function WandRoundView({ round, flow, props }: RoundProps) {
   const [applied, setApplied] = useState(false);
   const targetKey = wordAudioKey(round.target === 'to' ? round.to : round.from);
-  const locked = flow.feedback === 'right';
+  const locked = flow.feedback === 'right' || flow.feedback === 'reveal';
+  // Second miss: the card shows the word the child heard.
+  const shown = flow.feedback === 'reveal' ? round.target === 'to' : applied;
 
   const toggle = () => {
     const next = !applied;
@@ -25,7 +28,7 @@ function WandRoundView({ round, flow, props }: RoundProps) {
   return (
     <>
       <button className="big-listen" disabled={locked} onClick={() => void props.audio.play(targetKey)}>Hear the word</button>
-      <p className="word-card" aria-live="polite">{applied ? round.to : round.from}</p>
+      <p className={`word-card ${flow.feedback === 'reveal' ? 'is-answer' : ''}`} aria-live="polite">{shown ? round.to : round.from}</p>
       <div className="row">
         <button className="tile" disabled={locked} onClick={toggle} aria-label={applied ? `Take back the ${round.wand}` : `Wave the wand: add ${round.wand}`}>
           {applied ? `Undo ${round.wand}` : `Wand + ${round.wand}`}
@@ -36,8 +39,13 @@ function WandRoundView({ round, flow, props }: RoundProps) {
   );
 }
 
+const targetWord = (r: WandRound): string => (r.target === 'to' ? r.to : r.from);
+
 function MagicWand(props: GameProps<WandRound>) {
-  const flow = useRoundFlow(props);
+  const { audio } = props;
+  const onWrong = useCallback((r: WandRound) => void audio.play(wordAudioKey(targetWord(r))), [audio]);
+  const onReveal = useCallback((r: WandRound) => sayAnswer(audio, { word: targetWord(r) }), [audio]);
+  const flow = useRoundFlow(props, { onWrong, onReveal });
   if (!flow.round) return null;
   const { round } = flow;
   return (

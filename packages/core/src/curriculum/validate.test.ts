@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import type { Unit, World } from '../model/schema';
 import { TEST_CATALOG } from './testCatalog';
+import { MEANINGS } from '../learning/meaningFixture';
 import { validateCurriculum } from './validate';
 
 const w = (text: string, graphemes: string[], extra = {}) => ({ text, graphemes, ...extra });
-const sixWords = [w('at', ['a', 't']), w('pat', ['p', 'a', 't']), w('tap', ['t', 'a', 'p']),
-  w('sat', ['s', 'a', 't']), w('sap', ['s', 'a', 'p']), w('spat', ['s', 'p', 'a', 't'])];
+const sixWords = [w('at', ['a', 't']), w('pat', ['p', 'a', 't'], { picture: '🫳' }), w('tap', ['t', 'a', 'p'], { picture: '🚰' }),
+  w('sat', ['s', 'a', 't'], { picture: '🪑' }), w('sap', ['s', 'a', 'p'], { picture: '🌳' }), w('spat', ['s', 'p', 'a', 't'])];
 
 function world(overrides: Partial<World['units'][number]> = {}): World {
   return {
@@ -19,6 +20,12 @@ function world(overrides: Partial<World['units'][number]> = {}): World {
 const run = (worlds: World[]) => validateCurriculum(worlds, TEST_CATALOG, { requireAllWorlds: false });
 
 describe('validateCurriculum', () => {
+  it('checks meaning round words when an affix meaning table is given (polish C3)', () => {
+    const unit = { focus: ['s', 'a', 't', 'p', 'un'] };
+    expect(validateCurriculum([world(unit)], TEST_CATALOG, { requireAllWorlds: false, affixMeanings: MEANINGS }))
+      .toContain('w1-u01: teaches affixes with a meaning (un), so it needs at least 3 meaning words');
+    expect(run([world(unit)])).toEqual([]);
+  });
   it('accepts a valid world', () => {
     expect(run([world()])).toEqual([]);
   });
@@ -131,8 +138,20 @@ describe('sentence-train rule', () => {
   const trainUnit = (sentences: Unit['sentences']) =>
     sortUnit({ games: ['sentence-train', 'sound-pop'], sentences });
   it('accepts three sentences with a valid gap', () => {
-    const sentences = [{ text: 'Pat sat.', gap: 1 }, { text: 'Tap sat.', gap: 0 }, { text: 'Cap sap.', gap: 1 }];
+    const sentences = [{ text: 'Pat sat.', gap: 1, distractors: ['kit', 'tip'] }, { text: 'Tap sat.', gap: 0, distractors: ['kit', 'sip'] },
+      { text: 'Cap sap.', gap: 1, distractors: ['tip', 'sip'] }];
     expect(run([midWorld([baseUnit, trainUnit(sentences)])])).toEqual([]);
+  });
+  it('rejects a distractor that could fill the gap', () => {
+    const sentences = [{ text: 'Pat sat.', gap: 1, distractors: ['kit', 'tip'] }, { text: 'Tap sat.', gap: 0, distractors: ['pat', 'sip'] },
+      { text: 'Cap sap.', gap: 1, distractors: ['tip', 'sip'] }];
+    expect(run([midWorld([baseUnit, trainUnit(sentences)])])).toEqual([
+      'w4-u02: sentence 1 distractor "pat" could fit the gap ("pat sat" appears elsewhere)',
+    ]);
+  });
+  it('needs pictured words for sound-slide in basic worlds', () => {
+    const bare = sixWords.map(({ text, graphemes }) => ({ text, graphemes }));
+    expect(run([world({ words: bare })])).toContain('w1-u01: sound-slide needs 4 words with 2-4 graphemes (with pictures in basic worlds)');
   });
   it('fails when fewer than three sentences have a valid gap', () => {
     const sentences = [{ text: 'Pat sat.' }, { text: 'Tap sat.', gap: 2 }, { text: 'Cap sap.', gap: 5 }];

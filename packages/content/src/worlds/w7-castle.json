@@ -47,7 +47,8 @@
         {"text": "recount", "graphemes": ["re", "c", "ou", "n", "t"], "from": "count", "wand": "re"},
         {"text": "rerun", "graphemes": ["re", "r", "u", "n"], "from": "run", "wand": "re"}
       ],
-      "games": ["magic-wand", "sorting-baskets"]
+      "games": ["magic-wand", "sorting-baskets"],
+      "meanings": ["unfair", "unkind", "unsafe", "replay", "retell", "refill", "reheat", "repaint"]
     },
     {
       "id": "w7-u03", "title": "pre dis",
@@ -62,7 +63,8 @@
         {"text": "distrust", "graphemes": ["dis", "t", "r", "u", "s", "t"], "from": "trust", "wand": "dis"},
         {"text": "dismount", "graphemes": ["dis", "m", "ou", "n", "t"], "from": "mount", "wand": "dis"}
       ],
-      "games": ["magic-wand", "sorting-baskets"]
+      "games": ["magic-wand", "sorting-baskets"],
+      "meanings": ["precut", "preplan", "prewrite", "dislike", "disagree", "distrust"]
     },
     {
       "id": "w7-u04", "title": "s and es",
@@ -86,7 +88,8 @@
         {"text": "brushes", "graphemes": ["b", "r", "u", "sh", "suf-es"], "from": "brush", "wand": "es"},
         {"text": "peaches", "graphemes": ["p", "ea", "ch", "suf-es"], "from": "peach", "wand": "es"}
       ],
-      "games": ["sorting-baskets", "magic-wand"]
+      "games": ["sorting-baskets", "magic-wand"],
+      "meanings": ["cats", "dogs", "hats", "cups", "books", "cakes", "boxes", "foxes", "dishes", "buses", "benches"]
     },
     {
       "id": "w7-u05", "title": "ing",
@@ -161,7 +164,8 @@
         {"text": "smartest", "graphemes": ["s", "m", "ar", "t", "suf-est"], "from": "smart", "wand": "est"},
         {"text": "kindest", "graphemes": ["k", "i-open", "n", "d", "suf-est"], "from": "kind", "wand": "est"}
       ],
-      "games": ["sorting-baskets", "magic-wand"]
+      "games": ["sorting-baskets", "magic-wand"],
+      "meanings": ["slower", "colder", "darker", "louder", "sweeter", "kinder", "darkest", "coolest", "loudest", "sweetest", "brightest", "kindest"]
     },
     {
       "id": "w7-u08", "title": "ly ful less",
@@ -190,7 +194,8 @@
         {"text": "harmless", "graphemes": ["h", "ar", "m", "suf-less"], "from": "harm", "wand": "less"},
         {"text": "cloudless", "graphemes": ["c", "l", "ou", "d", "suf-less"], "from": "cloud", "wand": "less"}
       ],
-      "games": ["sorting-baskets", "magic-wand"]
+      "games": ["sorting-baskets", "magic-wand"],
+      "meanings": ["slowly", "quickly", "sadly", "loudly", "kindly", "helpful", "playful", "joyful", "careful", "hopeful", "careless", "painless", "endless", "sleepless", "harmless"]
     },
     {
       "id": "w7-u09", "title": "Closed and open beats",
@@ -242,12 +247,12 @@
         {"text": "pencil", "graphemes": ["p", "e", "n", "c-s", "i", "l"], "picture": "✏️", "syllables": ["pen", "cil"]}
       ],
       "sentences": [
-        {"text": "The rabbit sat in the garden.", "gap": 1},
-        {"text": "The robot sat on the carpet.", "gap": 5},
-        {"text": "A puppet is in the tunnel.", "gap": 1},
-        {"text": "We can see the insect.", "gap": 4},
-        {"text": "The pumpkin is in the garden.", "gap": 5},
-        {"text": "I see a token and a pencil.", "gap": 3}
+        {"text": "The rabbit sat in the garden.", "gap": 1, "distractors": ["slowly", "jumped"]},
+        {"text": "The robot sat on the carpet.", "gap": 5, "distractors": ["quickly", "hopped"]},
+        {"text": "A puppet is in the tunnel.", "gap": 1, "distractors": ["sadly", "played"]},
+        {"text": "We can see the insect.", "gap": 4, "distractors": ["kindly", "looked"]},
+        {"text": "The pumpkin is in the garden.", "gap": 5, "distractors": ["gladly", "cooked"]},
+        {"text": "I see a token and a pencil.", "gap": 3, "distractors": ["loudly", "filled"]}
       ],
       "games": ["syllable-chop", "sentence-train"]
     }

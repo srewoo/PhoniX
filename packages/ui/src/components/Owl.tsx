@@ -12,6 +12,8 @@ interface Props {
   readonly items?: readonly string[];
   readonly size?: number;
   readonly label: string;
+  /** Where the owl looks: -1 left, 0 ahead, 1 right (it watches the choice the child selected). */
+  readonly gaze?: number;
 }
 
 function Items({ items }: { readonly items: readonly string[] }) {
@@ -30,16 +32,17 @@ function Items({ items }: { readonly items: readonly string[] }) {
   );
 }
 
-export function Owl({ colour, mood, items = [], size = 120, label }: Props) {
+export function Owl({ colour, mood, items = [], size = 120, label, gaze = 0 }: Props) {
   const eyeLid = mood === 'thinking' ? 4 : 0;
+  const look = Math.max(-1, Math.min(1, gaze)) * 4;
   return (
-    <svg className={`owl owl--${mood}`} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} width={size} height={size} viewBox="0 0 120 120">
+    <svg className={`owl owl--${mood}`} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} width={size} height={size} viewBox="0 0 120 120" data-gaze={gaze}>
       <ellipse cx="60" cy="70" rx="36" ry="40" fill={BODY[colour]} />
       <path d="M30 40 L38 22 L48 34 Z M90 40 L82 22 L72 34 Z" fill={BODY[colour]} />
       <ellipse cx="60" cy="82" rx="20" ry="22" fill="#FFF8EE" />
       <circle cx="47" cy="46" r="10" fill="#FFF8EE" /><circle cx="73" cy="46" r="10" fill="#FFF8EE" />
-      <circle cx="47" cy={46 + eyeLid / 2} r={5 - eyeLid / 2} fill="#3D2C2E" />
-      <circle cx="73" cy={46 + eyeLid / 2} r={5 - eyeLid / 2} fill="#3D2C2E" />
+      <circle cx={47 + look} cy={46 + eyeLid / 2} r={5 - eyeLid / 2} fill="#3D2C2E" />
+      <circle cx={73 + look} cy={46 + eyeLid / 2} r={5 - eyeLid / 2} fill="#3D2C2E" />
       <path d="M56 56 L64 56 L60 63 Z" fill="#E07A5F" />
       {mood === 'happy' && <path d="M50 66 Q60 72 70 66" stroke="#3D2C2E" strokeWidth="2" fill="none" />}
       <Items items={items} />

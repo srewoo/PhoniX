@@ -3,7 +3,7 @@
 .onboarding { align-items: center; max-width: 640px; margin: 0 auto; }
 .onboarding fieldset { border: 0; padding: 0; width: 100%; display: grid; gap: var(--space-3); }
 .onboarding legend { font-weight: 700; margin-bottom: var(--space-3); }
-.onboarding__row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.onboarding__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }  /* 2x2 keeps the page short on a phone */
 .chip { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-control); background: #fff; border: 3px solid transparent; cursor: pointer; text-transform: capitalize; }
 .chip--wide { width: 100%; text-transform: none; }

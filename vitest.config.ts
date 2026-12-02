@@ -6,6 +6,8 @@ export default defineConfig({
     environment: 'node',
     environmentMatchGlobs: [['packages/ui/**', 'jsdom']],
     setupFiles: ['./vitest.setup.ts'],
+    // Error-path tests deliberately make the app log "PhoniX ..." lines (storage full, blocked localStorage); keep the output clean.
+    onConsoleLog: (log, type) => !(type === 'stderr' && log.startsWith('PhoniX ')),
     coverage: { provider: 'v8', include: ['packages/*/src/**'], exclude: ['**/*.test.*', '**/index.ts'] },
   },
 });

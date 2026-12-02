@@ -7,4 +7,7 @@
 .shell__dots li.is-now { background: var(--butter); }
 .shell__instruction { margin: 0; text-align: center; font-size: var(--text-body); line-height: 1.4; }
 .shell__play { display: grid; justify-items: center; gap: var(--space-6); }
-.shell__feedback { min-height: 1.5em; text-align: center; font-weight: 700; }
+.shell__feedback { min-height: 72px; display: flex; align-items: center; justify-content: center; gap: var(--space-3); text-align: center; font-weight: 700; }
+.shell__mark { font-size: 2rem; line-height: 1; }
+.shell__feedback--right .shell__mark { color: var(--cocoa); }
+.shell__help-icon { margin-right: var(--space-2); }

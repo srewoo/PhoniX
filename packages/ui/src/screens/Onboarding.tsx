@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { OWL_COLOURS, type Level } from '@phonix/core';
 import { Button } from '../components/Button';
 import { Owl } from '../components/Owl';
+import { SpeakButton } from '../components/SpeakButton';
 import { useApp, useDeps } from '../state/AppProvider';
 import './Onboarding.css';
 
@@ -31,7 +32,8 @@ export function Onboarding() {
         <div className="onboarding__row">
           {OWL_COLOURS.map((c) => (
             <label key={c} className={`chip ${colour === c ? 'chip--on' : ''}`}>
-              <input type="radio" name="owl" value={c} checked={colour === c} onChange={() => setColour(c)} className="visually-hidden" />
+              <input type="radio" name="owl" value={c} checked={colour === c} className="visually-hidden"
+                onChange={() => { setColour(c); if (level === 'basic') void audio.play(`instruction.owl-${c}`); }} />
               <Owl colour={c} mood="idle" size={56} label="" /> <span>{c} owl</span>
             </label>
           ))}
@@ -50,7 +52,10 @@ export function Onboarding() {
       <label className="onboarding__name">Your name (you can skip this)
         <input value={name} maxLength={20} onChange={(e) => setName(e.target.value)} autoComplete="off" />
       </label>
-      <Button variant="primary" onClick={() => void createProfile({ name, owlColour: colour, level })}>Start my adventure</Button>
+      <div className="sticky-go">
+        <SpeakButton className="btn btn--primary btn--lg" audio={audio} level={level} icon="▶" speak="instruction.label-start"
+          onClick={() => void createProfile({ name, owlColour: colour, level })}>Start my adventure</SpeakButton>
+      </div>
     </main>
   );
 }

@@ -1,8 +1,10 @@
 import { useMemo, type KeyboardEvent } from 'react';
-import { LEVELS, type Level } from '@phonix/core';
+import { LEVELS, spokenText, type Level } from '@phonix/core';
 import { worldsForLevel } from '@phonix/content';
 import { Button } from '../components/Button';
+import { RichText } from '../components/GraphemeLabel';
 import { Owl } from '../components/Owl';
+import { SpeakButton } from '../components/SpeakButton';
 import { useApp, useDeps } from '../state/AppProvider';
 import { gardenOf, goalMet, sessionOver } from '../state/selectors';
 import { nodeStates } from './mapLogic';
@@ -11,7 +13,7 @@ import './WorldMap.css';
 const LEVEL_LABEL: Record<Level, string> = { basic: 'Basic', intermediate: 'Intermediate', advanced: 'Advanced' };
 
 export function WorldMap() {
-  const { clock } = useDeps();
+  const { clock, audio } = useDeps();
   const today = clock.today();
   const profile = useApp((s) => s.profile);
   const progress = useApp((s) => s.progress);
@@ -77,10 +79,11 @@ export function WorldMap() {
               return (
                 <li key={unit.id} className={`node node--${state}`}>
                   {state === 'next' ? (
-                    <Button variant="primary" onClick={() => play(unit.id)} aria-label={`Play ${unit.title}`}>Play {unit.title}</Button>
+                    <SpeakButton className="btn btn--primary btn--lg" audio={audio} level={level} icon="▶" speak="instruction.label-next-lesson"
+                      onClick={() => play(unit.id)}>Play <RichText text={unit.title} /></SpeakButton>
                   ) : (
                     <button className="node__dot" disabled={state === 'locked'} onClick={() => play(unit.id)}
-                      aria-label={state === 'locked' ? `${unit.title}, finish the one before first` : `${unit.title}, ${stars} ${stars === 1 ? 'star' : 'stars'}, play again`}>
+                      aria-label={state === 'locked' ? `${spokenText(unit.title)}, finish the one before first` : `${spokenText(unit.title)}, ${stars} ${stars === 1 ? 'star' : 'stars'}, play again`}>
                       <span aria-hidden="true">{state === 'done' ? '★'.repeat(Math.max(stars, 1)) : ''}</span>
                     </button>
                   )}

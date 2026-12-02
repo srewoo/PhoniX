@@ -1,6 +1,7 @@
-import { BADGES } from '@phonix/core';
+import { BADGES, spokenText } from '@phonix/core';
 import { WORLDS } from '@phonix/content';
 import { Button } from '../components/Button';
+import { RichText } from '../components/GraphemeLabel';
 import { useApp } from '../state/AppProvider';
 import { worldComplete } from './placementLogic';
 import './collection.css';
@@ -26,7 +27,7 @@ export function StickerBook() {
           <h2 id={`sb-${world.id}`}>{world.title}</h2>
           <ul className="stickers">
             {world.units.map((u) => progress.stickers.includes(u.id)
-              ? <li key={u.id} className="sticker-cell"><span role="img" aria-label={`Sticker for ${u.title}`} className={`sticker sticker--w${world.id}`}>{u.title}</span></li>
+              ? <li key={u.id} className="sticker-cell"><span role="img" aria-label={`Sticker for ${spokenText(u.title)}`} className={`sticker sticker--w${world.id}`}><RichText text={u.title} /></span></li>
               : <li key={u.id} className="sticker-cell"><span className="sticker sticker--empty">not yet</span></li>)}
           </ul>
           {worldComplete(world.id, progress) && (

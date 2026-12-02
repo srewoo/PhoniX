@@ -19,7 +19,12 @@ export const WordSchema = z
   .strict();
 
 export const SentenceSchema = z
-  .object({ text: z.string().min(2).max(120), gap: z.number().int().min(0).optional() })
+  .object({
+    text: z.string().min(2).max(120),
+    gap: z.number().int().min(0).optional(),
+    /** Sentence Train: two taught words that cannot fill the gap (checked by the validator). */
+    distractors: z.array(lowerWord).length(2).optional(),
+  })
   .strict();
 
 export const UnitSchema = z
@@ -33,6 +38,8 @@ export const UnitSchema = z
     heartWords: z.array(lowerWord).default([]),
     sentences: z.array(SentenceSchema).default([]),
     games: z.tuple([z.enum(GAME_IDS), z.enum(GAME_IDS)]),
+    /** Meaning round (prefix/suffix units): words of this unit built from a taught base + the unit's affix. */
+    meanings: z.array(lowerWord).optional(),
     uk: z.object({ words: z.array(WordSchema).min(6) }).strict().optional(),
   })
   .strict();

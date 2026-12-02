@@ -1,15 +1,21 @@
 import type { StoreApi } from 'zustand/vanilla';
 import {
-  applyLessonResult, checkScore, type ApplyResult, type ProfileProgress, createLesson, createRng, dueItems, LessonStateSchema, logAnswer, nextStep,
-  resolveUnit, type LessonState,
+  applyLessonResult, checkScore, type ApplyResult, type ProfileProgress, createCheckRedo, createLesson, createRng, dueItems, freshCheck, type ItemInput,
+  LessonStateSchema, logAnswer, nextStep, resolveUnit, restartCheck, type LessonState,
 } from '@phonix/core';
-import { findUnit, GRAPHEMES, knownWordsBefore, taughtGraphemesThrough, WORLD_UNIT_COUNT_BY_ID } from '@phonix/content';
+import {
+  AFFIX_MEANINGS, findUnit, GRAPHEMES, heartWordsThrough, knownWordsBefore, picturesThrough, taughtGraphemesThrough, wordBankThrough, WORLD_UNIT_COUNT_BY_ID,
+} from '@phonix/content';
 import type { AppState } from './appStore';
 import type { AppDeps } from './deps';
 import { lessonAudioKeys } from './lessonAudio';
 
 const RESUME_WINDOW_MS = 12 * 60 * 60 * 1000;
-const WARMUP_DUE_LIMIT = 3;
+/**
+ * Every due item is passed in: the lesson picks three it can show at this level, so items it cannot show (or many
+ * due words) never crowd out sounds and heart words.
+ */
+const WARMUP_DUE_LIMIT = Number.MAX_SAFE_INTEGER;
 /** A resumed lesson keeps its original start, so cap what one lesson can add to the parent's minutes. */
 export const MAX_LESSON_MINUTES = 30;
 
@@ -18,6 +24,10 @@ export interface LessonActions {
   answer(itemId: string, correct: boolean): void;
   advance(): Promise<void>;
   leaveLesson(): void;
+  /** On the check: start it again from the first question, with fresh rounds. */
+  restartCheck(): Promise<void>;
+  /** After a lesson: do just the check of that unit again. Saved stars never go down. */
+  redoCheck(unitId: string): Promise<void>;
 }
 
 type Set = StoreApi<AppState>['setState'];
@@ -36,7 +46,8 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
 
   async function resumable(profileId: string, unitId: string): Promise<LessonState | null> {
     const parsed = LessonStateSchema.safeParse(await repo.inflight(profileId));
-    if (!parsed.success || parsed.data.unitId !== unitId) return null;
+    // A check-only redo is never resumed as the whole lesson.
+    if (!parsed.success || parsed.data.unitId !== unitId || parsed.data.checkOnly) return null;
     return clock.now() - parsed.data.startedAt < RESUME_WINDOW_MS ? parsed.data : null;
   }
 
@@ -50,6 +61,8 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     return applyLessonResult(from, {
       unitId: lesson.unitId, worldId: ref.world.id, correct: score.correct, total: score.total,
       answers: lesson.log, games: ref.unit.games, minutes,
+      seedItemIds: [...ref.unit.focus.map((id) => `g:${id}`), ...ref.unit.heartWords.map((h) => `h:${h}`)],
+      checkOnly: lesson.checkOnly === true,
     }, clock.today(), WORLD_UNIT_COUNT_BY_ID);
   }
 
@@ -81,18 +94,27 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     set({ progress: result.progress, lesson: null, lastResult: { ...result, unitId: lesson.unitId }, screen: { name: 'reward' } });
   }
 
-  async function begin(unitId: string): Promise<void> {
-    const { profile, progress, household } = get();
+  /** What the round builders need for this unit, at the child's level, with a fresh random seed. */
+  function itemInput(unitId: string): ItemInput | null {
+    const { profile, household } = get();
     const ref = findUnit(unitId);
-    if (!profile || !progress || !ref) return;
+    if (!profile || !ref) return null;
+    return {
+      unit: resolveUnit(ref.unit, household.accent), catalog: GRAPHEMES, taughtGraphemes: taughtGraphemesThrough(unitId),
+      knownWords: knownWordsBefore(unitId), rng: createRng(clock.now()), level: profile.level,
+      pictures: picturesThrough(unitId), wordBank: wordBankThrough(unitId), heartPool: heartWordsThrough(unitId),
+      affixMeanings: AFFIX_MEANINGS,
+    };
+  }
+
+  /** Loads the sounds, then opens `lesson`; `build` makes it once the unit's round input is ready. */
+  async function open(unitId: string, build: (input: ItemInput) => Promise<LessonState>): Promise<void> {
+    const ref = findUnit(unitId);
+    const input = itemInput(unitId);
+    if (!get().progress || !ref || !input) return;
     set({ screen: { name: 'lesson-loading' } });
-    const unit = resolveUnit(ref.unit, household.accent);
-    const lesson = (await resumable(profile.id, unitId)) ?? createLesson({
-      unit, catalog: GRAPHEMES, taughtGraphemes: taughtGraphemesThrough(unitId), knownWords: knownWordsBefore(unitId),
-      dueItemIds: dueItems(progress.srs, clock.today(), WARMUP_DUE_LIMIT).map((i) => i.itemId),
-      rng: createRng(clock.now()), now: clock.now(),
-    });
-    await audio.preload(lessonAudioKeys(unit, lesson));
+    const lesson = await build(input);
+    await audio.preload(lessonAudioKeys(input.unit, lesson));
     // The child may have pressed back while the sounds were loading.
     if (get().screen.name !== 'lesson-loading') return;
     audio.startMusic(ref.world.id);
@@ -100,19 +122,42 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     set({ lesson, screen: { name: 'lesson' } });
   }
 
+  const begin = (unitId: string) => open(unitId, async (input) => {
+    const { profile, progress } = get();
+    return (profile && (await resumable(profile.id, unitId))) ?? createLesson({
+      ...input, dueItemIds: progress ? dueItems(progress.srs, clock.today(), WARMUP_DUE_LIMIT).map((i) => i.itemId) : [], now: clock.now(),
+    });
+  });
+
+  /** Runs `job` unless another start or step is in flight; a failure goes back to the map. */
+  async function guarded(kind: string, job: () => Promise<void>): Promise<void> {
+    if (busy) return;
+    busy = true;
+    try {
+      await job();
+    } catch (e) {
+      await report(kind, e);
+      set({ lesson: null, screen: { name: 'map' } });
+    } finally {
+      busy = false;
+    }
+  }
+
   return {
-    async startLesson(unitId) {
-      if (busy) return;
-      busy = true;
-      try {
-        await begin(unitId);
-      } catch (e) {
-        await report('start-lesson-failed', e);
-        set({ lesson: null, screen: { name: 'map' } });
-      } finally {
-        busy = false;
-      }
-    },
+    startLesson: (unitId) => guarded('start-lesson-failed', () => begin(unitId)),
+    redoCheck: (unitId) => guarded('redo-check-failed', () => open(unitId, async (input) => createCheckRedo({ ...input, now: clock.now() }))),
+    restartCheck: () => guarded('restart-check-failed', async () => {
+      const lesson = get().lesson;
+      const input = lesson?.step === 'check' ? itemInput(lesson.unitId) : null;
+      if (!lesson || !input) return;
+      const rounds = freshCheck(input);
+      await audio.preload(lessonAudioKeys(input.unit, { ...lesson, check: rounds }));
+      const current = get().lesson; // the child may have left while the sounds loaded
+      if (current?.step !== 'check' || current.unitId !== lesson.unitId) return;
+      const next = restartCheck(current, rounds);
+      persist(next);
+      set({ lesson: next });
+    }),
     answer(itemId, correct) {
       const lesson = get().lesson;
       if (!lesson) return;

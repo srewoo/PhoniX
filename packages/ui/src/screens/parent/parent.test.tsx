@@ -21,7 +21,7 @@ describe('ParentArea', () => {
   it('shows progress and sounds to revisit', async () => {
     await openParent();
     expect(await screen.findByText(/1 of 10 units/i)).toBeInTheDocument();
-    expect(screen.getByText(/sounds to revisit: s/i)).toBeInTheDocument();
+    expect(screen.getByText(/sounds to revisit/i)).toHaveTextContent(/sounds to revisit: s/i);
   });
   it('changes the accent', async () => {
     const { user, store } = await openParent();

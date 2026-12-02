@@ -14,3 +14,6 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+/* The primary action stays in view on a 400x850 phone (review m1). */
+.sticky-go { position: sticky; bottom: 0; z-index: 1; width: 100%; display: flex; justify-content: center;
+  padding: var(--space-3) 0 calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, var(--cream) 70%, rgb(255 248 238 / 0)); }

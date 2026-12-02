@@ -259,10 +259,10 @@
         {"text": "voam", "graphemes": ["v", "oa", "m"]}, {"text": "vight", "graphemes": ["v", "igh", "t"]}
       ],
       "sentences": [
-        {"text": "The goat is in the boat.", "gap": 1},
-        {"text": "The snail sat in the rain.", "gap": 1},
-        {"text": "I see a bee in the tree.", "gap": 3},
-        {"text": "The kite is high in the sky.", "gap": 3}
+        {"text": "The goat is in the boat.", "gap": 1, "distractors": ["rode", "then"]},
+        {"text": "The snail sat in the rain.", "gap": 1, "distractors": ["grew", "with"]},
+        {"text": "I see a bee in the tree.", "gap": 3, "distractors": ["took", "them"]},
+        {"text": "The kite is high in the sky.", "gap": 3, "distractors": ["spoke", "than"]}
       ],
       "games": ["sentence-train", "word-fishing"]
     }

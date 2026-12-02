@@ -1,0 +1,8 @@
+.speak--basic { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); min-width: var(--tap-min); min-height: var(--tap-min); }
+.speak__icon { font-size: 2rem; line-height: 1; }
+.speak--basic .speak__text { font-size: 0.875rem; font-weight: 700; }
+.speak--basic { -webkit-touch-callout: none; user-select: none; }
+/* Primary (coral) buttons keep large bold text: cocoa on coral meets AA only as large text. */
+.btn.speak--basic { flex-direction: row; gap: var(--space-2); }
+.btn.speak--basic .speak__text { font-size: inherit; }
+.btn.speak--basic .speak__icon { font-size: 1.5rem; }

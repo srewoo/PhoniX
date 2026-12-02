@@ -2,24 +2,22 @@ import { expect, type Page } from '@playwright/test';
 
 const RIGHT = '.shell__feedback--right';
 const AGAIN = '.shell__feedback--again';
+const REVEAL = '.shell__feedback--reveal';
 
 /**
- * Wrong answers are allowed and retried, so a test can try options in order until praise appears.
- * Resolves only once the round has advanced (praise cleared), so the next call sees fresh options.
+ * Wrong answers are allowed: the first miss re-offers the round (the missed option is disabled), the second shows the
+ * answer and moves on. Resolves only once the round has advanced, so the next call sees fresh options.
  */
 export async function answerUntilRight(page: Page, optionSelector = '.options__item'): Promise<void> {
-  const options = page.locator(optionSelector);
+  const options = page.locator(`${optionSelector}:enabled`);
   await options.first().waitFor();
-  const count = await options.count();
-  for (let i = 0; i < count; i++) {
-    await options.nth(i).click();
-    // Either praise, or the gentle "again" state for this wrong pick, must be showing.
-    await page.locator(`${RIGHT}, ${AGAIN}`).waitFor({ state: 'attached' });
-    if (await page.locator(RIGHT).count() > 0) {
-      await page.locator(RIGHT).waitFor({ state: 'detached' });
+  for (let i = 0; i < 3; i++) {
+    await options.first().click();
+    await page.locator(`${RIGHT}, ${AGAIN}, ${REVEAL}`).waitFor({ state: 'attached' });
+    if (await page.locator(`${RIGHT}, ${REVEAL}`).count() > 0) {
+      await page.locator(`${RIGHT}, ${REVEAL}`).waitFor({ state: 'detached', timeout: 15_000 });
       return;
     }
-    await page.locator(AGAIN).waitFor({ state: 'attached' });
   }
   throw new Error('No option produced a right answer');
 }

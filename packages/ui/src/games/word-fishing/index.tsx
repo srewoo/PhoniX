@@ -1,7 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { graphemeAudioKey } from '@phonix/core';
+import { useCallback, useEffect, useRef } from 'react';
+import { graphemeAudioKey, wordAudioKey } from '@phonix/core';
 import { GRAPHEMES } from '@phonix/content';
 import { GameShell } from '../../components/GameShell';
+import { SpeakButton } from '../../components/SpeakButton';
+import { markClass } from '../marks';
+import { sayAnswer, soundOut } from '../reveal';
 import type { GameModule, GameProps } from '../types';
 import { useRoundFlow } from '../useRoundFlow';
 import { buildFishRounds, isFishCorrect, type FishRound } from './logic';
@@ -12,6 +15,9 @@ export { buildFishRounds, isFishCorrect };
 type Flow = ReturnType<typeof useRoundFlow<FishRound>>;
 interface RoundProps { readonly round: FishRound; readonly flow: Flow; readonly props: GameProps<FishRound> }
 
+const soundKeys = (round: FishRound): string[] =>
+  round.word.graphemes.map((id) => GRAPHEMES.get(id)).filter((g) => g !== undefined).map(graphemeAudioKey);
+
 function FishRoundView({ round, flow, props }: RoundProps) {
   const generation = useRef(0);
   const playing = useRef(false);
@@ -19,37 +25,49 @@ function FishRoundView({ round, flow, props }: RoundProps) {
   useEffect(() => () => { generation.current += 1; playing.current = false; }, []);
 
   /** Sound it out: plays each grapheme, never the whole word (that would give the answer away). */
-  const soundOut = async () => {
+  const soundOutWord = async () => {
     if (playing.current) return;
     playing.current = true;
     const mine = ++generation.current;
-    for (const id of round.word.graphemes) {
-      const g = GRAPHEMES.get(id);
-      if (!g) continue;
-      await props.audio.play(graphemeAudioKey(g));
+    for (const key of soundKeys(round)) {
+      await props.audio.play(key);
       if (generation.current !== mine) return;
     }
     playing.current = false;
   };
-  const locked = flow.feedback === 'right';
+  const locked = flow.feedback === 'right' || flow.feedback === 'reveal';
+  const mark = (keep: boolean) => {
+    if (flow.wrongPicks.has(keep ? 'keep' : 'swim')) return markClass('wrong');
+    return locked && keep === round.real ? markClass('answer') : '';
+  };
+  const choose = (keep: boolean) => flow.submit(isFishCorrect(round, keep), keep ? 'keep' : 'swim');
   return (
     <>
-      <button className="word-card fish" aria-label={`${round.word.text}, tap to sound it out`} onClick={() => void soundOut()}>
-        {round.word.text}
+      <button className="word-card fish" aria-label={`${round.word.text}, tap to sound it out`} onClick={() => void soundOutWord()}>
+        <span className="fish__icon" aria-hidden="true">🐟</span> {round.word.text}
       </button>
       <div className="row">
-        <button className="tile" disabled={locked} onClick={() => flow.submit(isFishCorrect(round, true))}>Keep it, a real word</button>
-        <button className="tile" disabled={locked} onClick={() => flow.submit(isFishCorrect(round, false))}>Let it swim, a silly word</button>
+        <SpeakButton className={`tile ${mark(true)}`} audio={props.audio} level={props.level} icon="🎣" speak="instruction.label-keep"
+          disabled={locked || flow.wrongPicks.has('keep')} onClick={() => choose(true)}>Keep it, a real word</SpeakButton>
+        <SpeakButton className={`tile ${mark(false)}`} audio={props.audio} level={props.level} icon="🌊" speak="instruction.label-swim"
+          disabled={locked || flow.wrongPicks.has('swim')} onClick={() => choose(false)}>Let it swim, a silly word</SpeakButton>
       </div>
     </>
   );
 }
 
 function WordFishing(props: GameProps<FishRound>) {
-  const flow = useRoundFlow(props);
+  const { audio } = props;
+  const onWrong = useCallback((r: FishRound) => void soundOut(audio, r.word.graphemes), [audio]);
+  // After the answer, a real word is said so the child links the sounds to the word (review: it was never spoken).
+  const onRight = useCallback((r: FishRound) => { if (r.real) void audio.play(wordAudioKey(r.word.text)); }, [audio]);
+  const onReveal = useCallback((r: FishRound) => sayAnswer(audio, { sounds: r.word.graphemes, word: r.real ? r.word.text : undefined }), [audio]);
+  const flow = useRoundFlow(props, { onWrong, onRight, onReveal });
   if (!flow.round) return null;
+  // Basic children cannot read the fish yet, so its sounds play by themselves after the instruction.
+  const prompt = props.level === 'basic' ? soundKeys(flow.round) : undefined;
   return (
-    <GameShell instructionKey="instruction.word-fishing" index={flow.index} total={flow.total} feedback={flow.feedback} audio={props.audio} level={props.level}>
+    <GameShell instructionKey="instruction.word-fishing" prompt={prompt} index={flow.index} total={flow.total} feedback={flow.feedback} audio={audio} level={props.level}>
       <FishRoundView key={flow.round.itemId} round={flow.round} flow={flow} props={props} />
     </GameShell>
   );

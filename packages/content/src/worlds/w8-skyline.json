@@ -26,12 +26,12 @@
         {"text": "frup", "graphemes": ["f", "r", "u", "p"]}
       ],
       "sentences": [
-        {"text": "The tadpole is in the pond.", "gap": 1},
-        {"text": "A frog sat on a lily.", "gap": 5},
-        {"text": "We see a duck and a newt.", "gap": 6},
-        {"text": "A minnow can swim in the pond.", "gap": 1},
-        {"text": "I can toss a pebble into the pond.", "gap": 4},
-        {"text": "Splash! The frog is in the pond!", "gap": 0}
+        {"text": "The tadpole is in the pond.", "gap": 1, "distractors": ["slowly", "jumped"]},
+        {"text": "A frog sat on a lily.", "gap": 5, "distractors": ["quickly", "came"]},
+        {"text": "We see a duck and a newt.", "gap": 6, "distractors": ["sadly", "gave"]},
+        {"text": "A minnow can swim in the pond.", "gap": 1, "distractors": ["kindly", "rode"]},
+        {"text": "I can toss a pebble into the pond.", "gap": 4, "distractors": ["badly", "grew"]},
+        {"text": "Splash! The frog is in the pond!", "gap": 0, "distractors": ["played", "them"]}
       ],
       "games": ["sentence-train", "word-fishing"]
     },
@@ -53,11 +53,11 @@
         {"text": "puddle", "graphemes": ["p", "u", "dd", "le"]}
       ],
       "sentences": [
-        {"text": "The farmer is in the cornfield.", "gap": 5},
-        {"text": "The hen sat in the hay.", "gap": 1},
-        {"text": "The piglet and the duckling play in the puddle.", "gap": 4},
-        {"text": "We can see the scarecrow in the field.", "gap": 4},
-        {"text": "The chicken can run to the barn.", "gap": 1}
+        {"text": "The farmer is in the cornfield.", "gap": 5, "distractors": ["slowly", "took"]},
+        {"text": "The hen sat in the hay.", "gap": 1, "distractors": ["sadly", "flew"]},
+        {"text": "The piglet and the duckling play in the puddle.", "gap": 4, "distractors": ["kindly", "drew"]},
+        {"text": "We can see the scarecrow in the field.", "gap": 4, "distractors": ["gladly", "stood"]},
+        {"text": "The chicken can run to the barn.", "gap": 1, "distractors": ["loudly", "shook"]}
       ],
       "games": ["sentence-train", "build-a-word"]
     },
@@ -83,12 +83,12 @@
         {"text": "trunf", "graphemes": ["t", "r", "u", "n", "f"]}
       ],
       "sentences": [
-        {"text": "We zoom into space in a rocket.", "gap": 1},
-        {"text": "The countdown is ten, nine, eight.", "gap": 1},
-        {"text": "The robot is in the rover on the moon.", "gap": 5},
-        {"text": "A comet is bright in the sky.", "gap": 1},
-        {"text": "I see a crater and a star.", "gap": 3},
-        {"text": "The helmet is on the robot.", "gap": 1}
+        {"text": "We zoom into space in a rocket.", "gap": 1, "distractors": ["helpful", "slowly"]},
+        {"text": "The countdown is ten, nine, eight.", "gap": 1, "distractors": ["quickly", "came"]},
+        {"text": "The robot is in the rover on the moon.", "gap": 5, "distractors": ["gladly", "jumped"]},
+        {"text": "A comet is bright in the sky.", "gap": 1, "distractors": ["sadly", "gave"]},
+        {"text": "I see a crater and a star.", "gap": 3, "distractors": ["kindly", "hopped"]},
+        {"text": "The helmet is on the robot.", "gap": 1, "distractors": ["loudly", "took"]}
       ],
       "games": ["sentence-train", "word-fishing"]
     },
@@ -109,12 +109,12 @@
         {"text": "sunhat", "graphemes": ["s", "u", "n", "h", "a", "t"]}
       ],
       "sentences": [
-        {"text": "It is a sunny day at the beach.", "gap": 3},
-        {"text": "We can dig in the sand with a bucket.", "gap": 8},
-        {"text": "A seagull sat on the pail.", "gap": 1},
-        {"text": "The tide came in.", "gap": 1},
-        {"text": "The seaweed is wet.", "gap": 1},
-        {"text": "Get the towel and the sunhat.", "gap": 2}
+        {"text": "It is a sunny day at the beach.", "gap": 3, "distractors": ["slowly", "jumped"]},
+        {"text": "We can dig in the sand with a bucket.", "gap": 8, "distractors": ["kindly", "came"]},
+        {"text": "A seagull sat on the pail.", "gap": 1, "distractors": ["gladly", "rode"]},
+        {"text": "The tide came in.", "gap": 1, "distractors": ["sadly", "flew"]},
+        {"text": "The seaweed is wet.", "gap": 1, "distractors": ["badly", "played"]},
+        {"text": "Get the towel and the sunhat.", "gap": 2, "distractors": ["loudly", "grew"]}
       ],
       "games": ["sentence-train", "build-a-word"]
     },
@@ -140,12 +140,12 @@
         {"text": "quelp", "graphemes": ["qu", "e", "l", "p"]}
       ],
       "sentences": [
-        {"text": "We set up the tent at the campsite.", "gap": 7},
-        {"text": "The flashlight is bright.", "gap": 1},
+        {"text": "We set up the tent at the campsite.", "gap": 7, "distractors": ["slowly", "took"]},
+        {"text": "The flashlight is bright.", "gap": 1, "distractors": ["sadly", "gave"]},
         {"text": "A fox sat by the tree."},
-        {"text": "I see a twig and a mushroom.", "gap": 3},
-        {"text": "The lantern is on the log.", "gap": 1},
-        {"text": "We like roasting corn.", "gap": 2}
+        {"text": "I see a twig and a mushroom.", "gap": 3, "distractors": ["gladly", "hopped"]},
+        {"text": "The lantern is on the log.", "gap": 1, "distractors": ["loudly", "came"]},
+        {"text": "We like roasting corn.", "gap": 2, "distractors": ["slowly", "into"]}
       ],
       "games": ["sentence-train", "word-fishing"]
     },
@@ -167,11 +167,11 @@
         {"text": "peas", "graphemes": ["p", "ea", "suf-s"]}
       ],
       "sentences": [
-        {"text": "We go to the market.", "gap": 4},
-        {"text": "I get a red apple and a peach.", "gap": 4},
-        {"text": "The price is ten coins.", "gap": 1},
-        {"text": "A crowd is at the stand.", "gap": 1},
-        {"text": "We sell fresh peas.", "gap": 1}
+        {"text": "We go to the market.", "gap": 4, "distractors": ["slowly", "jumped"]},
+        {"text": "I get a red apple and a peach.", "gap": 4, "distractors": ["sadly", "came"]},
+        {"text": "The price is ten coins.", "gap": 1, "distractors": ["kindly", "gave"]},
+        {"text": "A crowd is at the stand.", "gap": 1, "distractors": ["gladly", "took"]},
+        {"text": "We sell fresh peas.", "gap": 1, "distractors": ["tiny", "loudly"]}
       ],
       "games": ["sentence-train", "build-a-word"]
     },
@@ -199,13 +199,13 @@
         {"text": "plimm", "graphemes": ["p", "l", "i", "mm"]}
       ],
       "sentences": [
-        {"text": "It is a gloomy day.", "gap": 3},
-        {"text": "We stay in and play a game.", "gap": 6},
-        {"text": "The thunder is loud.", "gap": 1},
-        {"text": "Get a coat and a hat.", "gap": 2},
-        {"text": "I stay snug in my bed.", "gap": 2},
+        {"text": "It is a gloomy day.", "gap": 3, "distractors": ["slowly", "hopped"]},
+        {"text": "We stay in and play a game.", "gap": 6, "distractors": ["sadly", "jumped"]},
+        {"text": "The thunder is loud.", "gap": 1, "distractors": ["kindly", "came"]},
+        {"text": "Get a coat and a hat.", "gap": 2, "distractors": ["gladly", "gave"]},
+        {"text": "I stay snug in my bed.", "gap": 2, "distractors": ["thunder", "took"]},
         {"text": "Then the sun is out."},
-        {"text": "Then the rainbow is in the sky.", "gap": 2}
+        {"text": "Then the rainbow is in the sky.", "gap": 2, "distractors": ["loudly", "flew"]}
       ],
       "games": ["sentence-train", "word-fishing"]
     },
@@ -226,12 +226,12 @@
         {"text": "shiny", "graphemes": ["sh", "i-open", "n", "y-ee"]}
       ],
       "sentences": [
-        {"text": "The band is in the city.", "gap": 1},
-        {"text": "The drummer is marching in the street.", "gap": 1},
-        {"text": "The clown got a big balloon.", "gap": 5},
-        {"text": "We clap for the band.", "gap": 1},
-        {"text": "I see a shiny trumpet.", "gap": 3},
-        {"text": "The banner is red and blue.", "gap": 1}
+        {"text": "The band is in the city.", "gap": 1, "distractors": ["slowly", "jumped"]},
+        {"text": "The drummer is marching in the street.", "gap": 1, "distractors": ["sadly", "came"]},
+        {"text": "The clown got a big balloon.", "gap": 5, "distractors": ["kindly", "gave"]},
+        {"text": "We clap for the band.", "gap": 1, "distractors": ["shiny", "gladly"]},
+        {"text": "I see a shiny trumpet.", "gap": 3, "distractors": ["loudly", "took"]},
+        {"text": "The banner is red and blue.", "gap": 1, "distractors": ["badly", "hopped"]}
       ],
       "games": ["sentence-train", "build-a-word"]
     }

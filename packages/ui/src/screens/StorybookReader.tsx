@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { storyAudioKey, tokenize, wordAudioKey } from '@phonix/core';
+import { displayTokens, storyAudioKey, wordAudioKey } from '@phonix/core';
 import { WORLDS } from '@phonix/content';
-import { Button } from '../components/Button';
+import { SpeakButton } from '../components/SpeakButton';
 import { useApp, useDeps } from '../state/AppProvider';
 import './collection.css';
 
 export function StorybookReader({ worldId }: { readonly worldId: number }) {
   const { audio } = useDeps();
   const go = useApp((s) => s.go);
+  const level = useApp((s) => s.profile?.level ?? 'basic');
   const [page, setPage] = useState(0);
   const book = WORLDS.find((w) => w.id === worldId)?.storybook;
   if (!book) return null;
@@ -18,16 +19,21 @@ export function StorybookReader({ worldId }: { readonly worldId: number }) {
       <h1>{book.title}</h1>
       {current?.picture && <p className="story__picture" aria-hidden="true">{current.picture}</p>}
       <p className="story__text">
-        {tokenize(current?.text ?? '').map((t, i) => (
-          <button key={`${page}-${i}`} className="story__word" onClick={() => void audio.play(wordAudioKey(t))}>{t}</button>
+        {/* The page keeps its capitals and punctuation (concepts of print); the token only picks the word clip. */}
+        {displayTokens(current?.text ?? '').map((t, i) => (
+          <button key={`${page}-${i}`} className="story__word" aria-label={t.shown.replace(/[^A-Za-z]/g, '')} onClick={() => void audio.play(wordAudioKey(t.token))}>{t.shown}</button>
         ))}
       </p>
       <div className="row">
-        <Button variant="soft" onClick={() => void audio.play(storyAudioKey(worldId, page))}>Read this page to me</Button>
-        <Button variant="quiet" disabled={page === 0} onClick={() => turn(page - 1)}>Previous page</Button>
+        <SpeakButton className="btn btn--soft btn--lg" audio={audio} level={level} icon="🔊" speak="instruction.label-read-page"
+          onClick={() => void audio.play(storyAudioKey(worldId, page))}>Read this page to me</SpeakButton>
+        <SpeakButton className="btn btn--quiet btn--lg" audio={audio} level={level} icon="⬅️" speak="instruction.label-previous-page"
+          disabled={page === 0} onClick={() => turn(page - 1)}>Previous page</SpeakButton>
         {page < book.pages.length - 1
-          ? <Button variant="primary" onClick={() => turn(page + 1)}>Next page</Button>
-          : <Button variant="primary" onClick={() => go({ name: 'stickers' })}>The end</Button>}
+          ? <SpeakButton className="btn btn--primary btn--lg" audio={audio} level={level} icon="➡️" speak="instruction.label-next-page"
+            onClick={() => turn(page + 1)}>Next page</SpeakButton>
+          : <SpeakButton className="btn btn--primary btn--lg" audio={audio} level={level} icon="⭐" speak="instruction.label-the-end"
+            onClick={() => go({ name: 'stickers' })}>The end</SpeakButton>}
       </div>
       <p>Page {page + 1} of {book.pages.length}</p>
     </main>

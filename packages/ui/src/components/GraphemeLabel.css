@@ -1,0 +1,7 @@
+/* A split digraph shown alone: vowel, dotted gap box for "any consonant", e, joined by the magic-e arc (as in LetterRow). */
+.split-wrap { display: inline-block; position: relative; vertical-align: baseline; }
+.split { display: inline-grid; grid-template-columns: auto auto auto; column-gap: 0.12em; align-items: end; line-height: 1; }
+.split__letter { grid-row: 1; }
+.split__gap { grid-row: 1; width: 0.55em; height: 0.7em; margin-bottom: 0.05em; border: max(2px, 0.06em) dotted currentColor; border-radius: 0.12em; opacity: 0.7; }
+.split__arc { grid-row: 2; grid-column: 1 / 4; height: 0.22em; margin: 0.06em 0.18em 0; border: max(2px, 0.07em) solid currentColor;
+  border-top: 0; border-radius: 0 0 0.3em 0.3em; }

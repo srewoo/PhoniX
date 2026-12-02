@@ -1,3 +1,5 @@
 /* Motion only on feedback: the owl hops once when mood switches to happy. */
 .owl--happy { animation: owl-hop 420ms var(--ease-pop) 1; }
 @keyframes owl-hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-10px); } }
+/* "Hmm, listen again": the owl tilts its head (a shape cue, not a colour). */
+.owl--thinking { transform: rotate(-12deg); transition: transform 200ms var(--ease-pop); }

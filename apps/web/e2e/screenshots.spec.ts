@@ -13,7 +13,7 @@ test.skip(!process.env['SCREENSHOTS'], 'set SCREENSHOTS=1 to regenerate docs/scr
 
 const shots: [name: string, level: RegExp, unit: RegExp][] = [
   ['basic-w1-u01', /^basic/i, /play s a t p/i],
-  ['intermediate-w4-u01', /^intermediate/i, /play a_e/i],
+  ['intermediate-w4-u01', /^intermediate/i, /play a, consonant, e/i],
   ['advanced-w7-u01', /^advanced/i, /play compound words/i],
 ];
 

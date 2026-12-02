@@ -23,6 +23,16 @@ describe('lesson slice', () => {
     expect(store.getState().screen.name).toBe('lesson');
     expect(store.getState().lesson?.step).toBe('meet');
   });
+  it('preloads every meaning phrase clip and the meaning instruction for a prefix unit (polish C3)', async () => {
+    const { store, audio } = await ready();
+    await store.getState().startLesson('w7-u02');
+    const lesson = store.getState().lesson!;
+    const keys = [...lesson.meaning, ...lesson.check].flatMap((r) => Object.values(r.phrases ?? {}).flatMap((p) => p.keys));
+    expect(keys.length).toBeGreaterThan(0);
+    expect(keys.filter((k) => !audio.preloaded.includes(k))).toEqual([]);
+    expect(audio.preloaded).toContain('instruction.meaning');
+    expect(audio.preloaded).toContain('instruction.label-check');
+  });
   it('saves the in-flight lesson so it can resume', async () => {
     const { store, repo } = await ready();
     await store.getState().startLesson('w1-u01');

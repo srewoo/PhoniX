@@ -17,7 +17,7 @@
         { "text": "spat", "graphemes": ["s", "p", "a", "t"] },
         { "text": "taps", "graphemes": ["t", "a", "p", "s"] }
       ],
-      "games": ["sound-pop", "sound-slide"]
+      "games": ["sound-pop", "stepping-stones"]
     },
     {
       "id": "w1-u02",
@@ -85,7 +85,8 @@
         { "text": "nod", "graphemes": ["n", "o", "d"] },
         { "text": "on", "graphemes": ["o", "n"] },
         { "text": "not", "graphemes": ["n", "o", "t"] },
-        { "text": "stop", "graphemes": ["s", "t", "o", "p"] },
+        { "text": "stop", "graphemes": ["s", "t", "o", "p"],
+          "picture": "🛑" },
         { "text": "pond", "graphemes": ["p", "o", "n", "d"] }
       ],
       "games": ["sound-pop", "sound-slide"]
@@ -195,7 +196,7 @@
         { "text": "hom", "graphemes": ["h", "o", "m"] },
         { "text": "bup", "graphemes": ["b", "u", "p"] }
       ],
-      "games": ["sound-pop", "word-fishing"]
+      "games": ["sound-pop", "build-a-word"]
     },
     {
       "id": "w1-u09",
