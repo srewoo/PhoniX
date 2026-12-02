@@ -1,0 +1,7 @@
+/* End-of-lesson challenge word: a small card under the reward, no overlay so nothing traps the child. */
+.challenge { background: var(--peach); border-radius: var(--radius-card); padding: var(--space-4) var(--space-6); display: grid; gap: var(--space-3); justify-items: center; text-align: center; max-width: 100%; }
+.challenge__title { margin: 0; font-size: 1.25rem; }
+.challenge__title:focus { outline: none; } /* focus lands here when the card opens, only so keys and readers start inside it */
+.challenge__hint { margin: 0; font-size: 1rem; }
+.challenge__word { font-size: 2.25rem; }
+.challenge__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }

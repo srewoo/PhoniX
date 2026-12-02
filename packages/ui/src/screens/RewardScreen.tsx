@@ -5,6 +5,7 @@ import { RichText } from '../components/GraphemeLabel';
 import { SpeakButton } from '../components/SpeakButton';
 import { Owl } from '../components/Owl';
 import { Stars } from '../components/Stars';
+import { ChallengeOffer } from './ChallengePanel';
 import { useApp, useDeps } from '../state/AppProvider';
 import { sessionOver } from '../state/selectors';
 
@@ -41,6 +42,7 @@ export function RewardScreen() {
       {result.newSticker && <p><span className="reward__sticker" aria-hidden="true">🌟</span> A new sticker is in your sticker book.</p>}
       {result.newOwlItems.map((id) => <p key={id}>Your owl can now wear the {OWL_ITEMS.find((i) => i.id === id)?.label}.</p>)}
       {result.newBadges.map((id) => <p key={id}>New badge: {BADGES.find((b) => b.id === id)?.label}.</p>)}
+      <ChallengeOffer unitId={result.unitId} word={result.challenge} />
       {/* Just the check of this unit again; a lower score never replaces the best stars. Time limits still apply. */}
       <SpeakButton className="btn btn--soft btn--md" audio={audio} level={profile.level} icon="↺" speak="instruction.label-redo-check"
         onClick={() => (over ? go({ name: 'rest' }) : void redoCheck(result.unitId))}>Do the check again</SpeakButton>

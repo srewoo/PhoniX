@@ -4,10 +4,12 @@ import {
   LessonStateSchema, logAnswer, nextStep, resolveUnit, restartCheck, type LessonState,
 } from '@phonix/core';
 import {
-  AFFIX_MEANINGS, findUnit, GRAPHEMES, heartWordsThrough, knownWordsBefore, picturesThrough, taughtGraphemesThrough, wordBankThrough, WORLD_UNIT_COUNT_BY_ID,
+  AFFIX_MEANINGS, findUnit, GRAPHEMES, heartWordsThrough, knownWordsBefore, pictureAlternatives, pictureBank, picturesThrough, taughtGraphemesThrough, wordBankThrough, WORLD_UNIT_COUNT_BY_ID,
 } from '@phonix/content';
 import type { AppState } from './appStore';
 import type { AppDeps } from './deps';
+import { challengeFor } from './challengeWord';
+import { completedFocus } from './completedFocus';
 import { lessonAudioKeys } from './lessonAudio';
 
 const RESUME_WINDOW_MS = 12 * 60 * 60 * 1000;
@@ -91,7 +93,7 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     if (!result) return;
     audio.stopMusic();
     audio.sfx('done');
-    set({ progress: result.progress, lesson: null, lastResult: { ...result, unitId: lesson.unitId }, screen: { name: 'reward' } });
+    set({ progress: result.progress, lesson: null, lastResult: { ...result, unitId: lesson.unitId, challenge: challengeFor(lesson, get().household.accent) }, screen: { name: 'reward' } });
   }
 
   /** What the round builders need for this unit, at the child's level, with a fresh random seed. */
@@ -102,7 +104,7 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     return {
       unit: resolveUnit(ref.unit, household.accent), catalog: GRAPHEMES, taughtGraphemes: taughtGraphemesThrough(unitId),
       knownWords: knownWordsBefore(unitId), rng: createRng(clock.now()), level: profile.level,
-      pictures: picturesThrough(unitId), wordBank: wordBankThrough(unitId), heartPool: heartWordsThrough(unitId),
+      pictures: picturesThrough(unitId), wordBank: wordBankThrough(unitId), pictureBank: pictureBank(), pictureAlts: pictureAlternatives(), heartPool: heartWordsThrough(unitId),
       affixMeanings: AFFIX_MEANINGS,
     };
   }
@@ -126,6 +128,7 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     const { profile, progress } = get();
     return (profile && (await resumable(profile.id, unitId))) ?? createLesson({
       ...input, dueItemIds: progress ? dueItems(progress.srs, clock.today(), WARMUP_DUE_LIMIT).map((i) => i.itemId) : [], now: clock.now(),
+      completedFocus: progress ? completedFocus(progress, unitId) : [],
     });
   });
 

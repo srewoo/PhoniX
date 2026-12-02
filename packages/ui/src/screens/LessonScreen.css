@@ -26,3 +26,19 @@
 .pick__restart { margin-top: var(--space-4); }
 .pick__restart-ask { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: center; }
 .pick__restart-ask p { flex-basis: 100%; margin: 0; text-align: center; }
+/* Key word with sound buttons (Basic, Intermediate): bigger than the plain link, marks sit under the letters. */
+.meet__word { font-size: 2.25rem; font-weight: 700; }
+/* "How to say it" tip under a sound: short text from the card's own sound, then a control that says it again. */
+.meet__tip { display: grid; gap: var(--space-2); justify-items: center; max-width: 21ch; text-align: center; }
+.meet__tip-text { margin: 0; font-size: 1rem; line-height: 1.35; }
+.meet__tip-label { display: block; font-weight: 700; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.meet__tip-btn { font-size: 1rem; padding: var(--space-2) var(--space-4); }
+/* Crowded units show one sound at a time: "Sound 2 of 5" with a dot per sound. */
+.meet__progress { display: grid; gap: var(--space-2); justify-items: center; }
+.meet__progress-text { font-weight: 700; font-size: 1.125rem; }
+.meet__progress-dots { display: flex; gap: var(--space-2); }
+.meet__progress-dots span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--cocoa); }
+.meet__progress-dots .is-done { background: var(--cocoa); }
+.meet__progress-dots .is-now { background: var(--butter); }
+.chunk__btn { font-size: 1rem; padding: var(--space-2) var(--space-4); }
+.meet .sticky-go { flex-wrap: wrap; align-items: center; gap: var(--space-3); }

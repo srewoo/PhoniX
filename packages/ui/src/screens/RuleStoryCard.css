@@ -1,0 +1,8 @@
+/* A short rule story on the meet card: compact, so the sound cards stay near the top on a 400px screen. */
+.rstory { background: var(--butter); border-radius: var(--radius-card); padding: var(--space-3) var(--space-4); display: grid; gap: var(--space-3); justify-items: center; max-width: 34rem; }
+.rstory__body { display: grid; gap: var(--space-2); justify-items: center; text-align: center; }
+.rstory__text { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
+.rstory__demos { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); justify-content: center; align-items: center; }
+.rstory__pair { display: inline-flex; align-items: center; gap: var(--space-2); }
+.rstory__word { font: inherit; font-size: 1.375rem; font-weight: 700; color: var(--cocoa); background: var(--cream); border: 0; border-radius: var(--radius-card); padding: 0 var(--space-3); min-height: 44px; min-width: 44px; cursor: pointer; }
+.rstory__again, .rstory__toggle { font-size: 1rem; padding: var(--space-2) var(--space-4); }

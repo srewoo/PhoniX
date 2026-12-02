@@ -15,6 +15,8 @@ export interface GameProps<R> {
   readonly rounds: readonly R[];
   readonly audio: AudioPort;
   readonly level: Level;
+  /** The unit's focus graphemes: games that show a word to read colour these. */
+  readonly focus?: readonly string[];
   onAnswer(itemId: string, correct: boolean): void;
   onDone(): void;
 }

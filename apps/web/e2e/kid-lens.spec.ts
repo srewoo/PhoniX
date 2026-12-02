@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { onboard } from './helpers';
+import { onboard, skipSpeedSounds } from './helpers';
 import { playLesson } from './lessonBot';
 
 // Kid-lens UX fixes (docs/product/ux-review-kid-lens.md): corrective feedback, child-driven blending, voice-first Basic.
@@ -29,6 +29,7 @@ test('the primary button stays in view on a 400x850 phone (onboarding and meet c
   expect(await inViewport(page, /start my adventure/i)).toBe(true);
   await onboard(page);
   await page.getByRole('button', { name: /play s a t p/i }).click();
+  await skipSpeedSounds(page);
   await page.getByRole('button', { name: /i am ready to play/i }).waitFor();
   expect(await inViewport(page, /i am ready to play/i)).toBe(true);
   await expect(page.getByRole('button', { name: /i am ready to play/i })).toContainText('▶');
@@ -38,6 +39,7 @@ test('a second miss shows and says the answer, then the game moves on by itself'
   await fastAudio(page);
   await onboard(page);
   await page.getByRole('button', { name: /play s a t p/i }).click();
+  await skipSpeedSounds(page);
   await page.getByRole('button', { name: /i am ready to play/i }).click();
   while (!(await page.locator('.stones').isVisible())) await playOptionRound(page);
   // One hop is always wrong (every unit 1 word has at least two sounds): miss twice on purpose.
@@ -75,6 +77,7 @@ test('Sound Slide on Basic: the child joins the sounds, the tiles go, picture op
     await page.getByRole('button', { name: /back to the map/i }).click();
   }
   await page.getByRole('button', { name: /play g o/i }).click();
+  await skipSpeedSounds(page);
   await page.getByRole('button', { name: /i am ready to play/i }).click();
   // Game 1 is Sound Pop; play it until Sound Slide (game 2) starts.
   for (let guard = 0; guard < 20 && !(await page.locator('.slide').isVisible()); guard++) await playOptionRound(page);

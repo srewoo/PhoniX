@@ -3,6 +3,18 @@ import type { Level } from '@phonix/core';
 import type { AudioPort } from '../audio/types';
 import './SpeakButton.css';
 
+/** Set on a button just before moving focus to it from code: it is then focused without saying its label. */
+const QUIET = 'quietFocus';
+
+/** Moves focus to the element with this id, without a Basic SpeakButton speaking its label over whatever is playing. */
+export function focusQuietly(id: string): void {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.dataset[QUIET] = 'true';
+  el.focus();
+  delete el.dataset[QUIET]; // focus events run synchronously, so the flag has been seen (or was not needed)
+}
+
 /** Press this long to hear what a button does without pressing it. */
 export const HOLD_MS = 600;
 
@@ -39,7 +51,7 @@ export function SpeakButton({ audio, level, icon, speak, children, className = '
       }}
       onPointerUp={() => clearTimeout(holdTimer.current)}
       onPointerLeave={() => clearTimeout(holdTimer.current)}
-      onFocus={() => { if (!pointer.current) say(); pointer.current = false; }}
+      onFocus={(e) => { if (!pointer.current && e.currentTarget.dataset[QUIET] !== 'true') say(); pointer.current = false; }}
       onBlur={() => { pointer.current = false; }}
       onClick={(e) => {
         if (held.current) { held.current = false; return; } // a long press only explains, it never acts

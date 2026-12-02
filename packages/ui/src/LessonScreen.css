@@ -1,0 +1,2 @@
+/* Blend-by-ear rounds: the choices keep their place but are invisible until the sounds have played twice. */
+.pick__wait { visibility: hidden; }

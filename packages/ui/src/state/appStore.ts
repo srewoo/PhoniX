@@ -25,7 +25,8 @@ export interface CoreState {
   memory: MemoryBoard | null;
   suggestedLevel: Level | null;
   lesson: LessonState | null;
-  lastResult: (ApplyResult & { unitId: string }) | null;
+  /** `challenge`: the stretch word offered after a full lesson (absent after a check-only redo). */
+  lastResult: (ApplyResult & { unitId: string; challenge?: string }) | null;
   go(screen: Screen): void;
   setSuggestedLevel(level: Level | null): void;
   init(): Promise<void>;

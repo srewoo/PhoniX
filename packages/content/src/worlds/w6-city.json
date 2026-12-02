@@ -5,224 +5,1430 @@
   "level": "intermediate",
   "units": [
     {
-      "id": "w6-u01", "title": "Soft c",
-      "focus": ["c-s"],
+      "id": "w6-u01",
+      "title": "Soft c",
+      "focus": [
+        "c-s"
+      ],
       "rule": "c says s before e, i or y: cell, ice, face.",
       "words": [
-        {"text": "ice", "graphemes": ["i_e", "c-s"], "picture": "🧊"},
-        {"text": "mice", "graphemes": ["m", "i_e", "c-s"]},
-        {"text": "rice", "graphemes": ["r", "i_e", "c-s"], "picture": "🍚"},
-        {"text": "nice", "graphemes": ["n", "i_e", "c-s"]}, {"text": "face", "graphemes": ["f", "a_e", "c-s"]},
-        {"text": "race", "graphemes": ["r", "a_e", "c-s"]}, {"text": "lace", "graphemes": ["l", "a_e", "c-s"]},
-        {"text": "place", "graphemes": ["p", "l", "a_e", "c-s"]},
-        {"text": "space", "graphemes": ["s", "p", "a_e", "c-s"]},
-        {"text": "slice", "graphemes": ["s", "l", "i_e", "c-s"]},
-        {"text": "cent", "graphemes": ["c-s", "e", "n", "t"]},
-        {"text": "cell", "graphemes": ["c-s", "e", "ll"]}
+        {
+          "text": "ice",
+          "graphemes": [
+            "i_e",
+            "c-s"
+          ],
+          "picture": "🧊"
+        },
+        {
+          "text": "mice",
+          "graphemes": [
+            "m",
+            "i_e",
+            "c-s"
+          ]
+        },
+        {
+          "text": "rice",
+          "graphemes": [
+            "r",
+            "i_e",
+            "c-s"
+          ],
+          "picture": "🍚"
+        },
+        {
+          "text": "nice",
+          "graphemes": [
+            "n",
+            "i_e",
+            "c-s"
+          ]
+        },
+        {
+          "text": "face",
+          "graphemes": [
+            "f",
+            "a_e",
+            "c-s"
+          ]
+        },
+        {
+          "text": "race",
+          "graphemes": [
+            "r",
+            "a_e",
+            "c-s"
+          ]
+        },
+        {
+          "text": "lace",
+          "graphemes": [
+            "l",
+            "a_e",
+            "c-s"
+          ]
+        },
+        {
+          "text": "place",
+          "graphemes": [
+            "p",
+            "l",
+            "a_e",
+            "c-s"
+          ]
+        },
+        {
+          "text": "space",
+          "graphemes": [
+            "s",
+            "p",
+            "a_e",
+            "c-s"
+          ]
+        },
+        {
+          "text": "slice",
+          "graphemes": [
+            "s",
+            "l",
+            "i_e",
+            "c-s"
+          ]
+        },
+        {
+          "text": "cent",
+          "graphemes": [
+            "c-s",
+            "e",
+            "n",
+            "t"
+          ]
+        },
+        {
+          "text": "cell",
+          "graphemes": [
+            "c-s",
+            "e",
+            "ll"
+          ]
+        }
       ],
       "nonsense": [
-        {"text": "cib", "graphemes": ["c-s", "i", "b"]}, {"text": "cem", "graphemes": ["c-s", "e", "m"]},
-        {"text": "cimp", "graphemes": ["c-s", "i", "m", "p"]},
-        {"text": "cenf", "graphemes": ["c-s", "e", "n", "f"]}
+        {
+          "text": "cib",
+          "graphemes": [
+            "c-s",
+            "i",
+            "b"
+          ]
+        },
+        {
+          "text": "cem",
+          "graphemes": [
+            "c-s",
+            "e",
+            "m"
+          ]
+        },
+        {
+          "text": "cimp",
+          "graphemes": [
+            "c-s",
+            "i",
+            "m",
+            "p"
+          ]
+        },
+        {
+          "text": "cenf",
+          "graphemes": [
+            "c-s",
+            "e",
+            "n",
+            "f"
+          ]
+        }
       ],
-      "games": ["sound-pop", "word-fishing"]
+      "games": [
+        "sound-pop",
+        "word-fishing"
+      ]
     },
     {
-      "id": "w6-u02", "title": "Soft g",
-      "focus": ["g-j"],
+      "id": "w6-u02",
+      "title": "Soft g",
+      "focus": [
+        "g-j"
+      ],
       "rule": "g says j before e, i or y: gem, cage, page.",
       "words": [
-        {"text": "gem", "graphemes": ["g-j", "e", "m"], "picture": "💎"},
-        {"text": "gel", "graphemes": ["g-j", "e", "l"]}, {"text": "age", "graphemes": ["a_e", "g-j"]},
-        {"text": "cage", "graphemes": ["c", "a_e", "g-j"]}, {"text": "page", "graphemes": ["p", "a_e", "g-j"]},
-        {"text": "stage", "graphemes": ["s", "t", "a_e", "g-j"]},
-        {"text": "huge", "graphemes": ["h", "u_e", "g-j"]}, {"text": "sage", "graphemes": ["s", "a_e", "g-j"]},
-        {"text": "ginger", "graphemes": ["g-j", "i", "n", "g-j", "er"]}
+        {
+          "text": "gem",
+          "graphemes": [
+            "g-j",
+            "e",
+            "m"
+          ],
+          "picture": "💎"
+        },
+        {
+          "text": "gel",
+          "graphemes": [
+            "g-j",
+            "e",
+            "l"
+          ]
+        },
+        {
+          "text": "age",
+          "graphemes": [
+            "a_e",
+            "g-j"
+          ]
+        },
+        {
+          "text": "cage",
+          "graphemes": [
+            "c",
+            "a_e",
+            "g-j"
+          ]
+        },
+        {
+          "text": "page",
+          "graphemes": [
+            "p",
+            "a_e",
+            "g-j"
+          ]
+        },
+        {
+          "text": "stage",
+          "graphemes": [
+            "s",
+            "t",
+            "a_e",
+            "g-j"
+          ]
+        },
+        {
+          "text": "huge",
+          "graphemes": [
+            "h",
+            "u_e",
+            "g-j"
+          ]
+        },
+        {
+          "text": "sage",
+          "graphemes": [
+            "s",
+            "a_e",
+            "g-j"
+          ]
+        },
+        {
+          "text": "ginger",
+          "graphemes": [
+            "g-j",
+            "i",
+            "n",
+            "g-j",
+            "er"
+          ]
+        }
       ],
-      "games": ["sound-pop", "build-a-word"]
+      "games": [
+        "sound-pop",
+        "build-a-word"
+      ]
     },
     {
-      "id": "w6-u03", "title": "ph",
-      "focus": ["ph"],
+      "id": "w6-u03",
+      "title": "ph",
+      "focus": [
+        "ph"
+      ],
       "rule": "ph says f: phone, dolphin, graph.",
       "words": [
-        {"text": "phone", "graphemes": ["ph", "o_e", "n"], "picture": "📱"},
-        {"text": "photo", "graphemes": ["ph", "o-open", "t", "o-open"]},
-        {"text": "cellphone", "graphemes": ["c-s", "e", "ll", "ph", "o_e", "n"]},
-        {"text": "phonics", "graphemes": ["ph", "o", "n", "i", "c", "s"]},
-        {"text": "dolphin", "graphemes": ["d", "o", "l", "ph", "i", "n"], "picture": "🐬"},
-        {"text": "graph", "graphemes": ["g", "r", "a", "ph"]},
-        {"text": "gopher", "graphemes": ["g", "o-open", "ph", "er"]},
-        {"text": "morph", "graphemes": ["m", "or", "ph"]}
+        {
+          "text": "phone",
+          "graphemes": [
+            "ph",
+            "o_e",
+            "n"
+          ],
+          "picture": "📱"
+        },
+        {
+          "text": "photo",
+          "graphemes": [
+            "ph",
+            "o-open",
+            "t",
+            "o-open"
+          ]
+        },
+        {
+          "text": "cellphone",
+          "graphemes": [
+            "c-s",
+            "e",
+            "ll",
+            "ph",
+            "o_e",
+            "n"
+          ]
+        },
+        {
+          "text": "phonics",
+          "graphemes": [
+            "ph",
+            "o",
+            "n",
+            "i",
+            "c",
+            "s"
+          ]
+        },
+        {
+          "text": "dolphin",
+          "graphemes": [
+            "d",
+            "o",
+            "l",
+            "ph",
+            "i",
+            "n"
+          ],
+          "picture": "🐬"
+        },
+        {
+          "text": "graph",
+          "graphemes": [
+            "g",
+            "r",
+            "a",
+            "ph"
+          ]
+        },
+        {
+          "text": "gopher",
+          "graphemes": [
+            "g",
+            "o-open",
+            "ph",
+            "er"
+          ]
+        },
+        {
+          "text": "morph",
+          "graphemes": [
+            "m",
+            "or",
+            "ph"
+          ]
+        }
       ],
-      "games": ["sound-pop", "sound-slide"]
+      "games": [
+        "sound-pop",
+        "sound-slide"
+      ]
     },
     {
-      "id": "w6-u04", "title": "wr kn",
-      "focus": ["wr", "kn"],
+      "id": "w6-u04",
+      "title": "wr kn",
+      "focus": [
+        "wr",
+        "kn"
+      ],
       "rule": "The first letter is quiet: wr says r, kn says n.",
       "words": [
-        {"text": "wrap", "graphemes": ["wr", "a", "p"]}, {"text": "write", "graphemes": ["wr", "i_e", "t"]},
-        {"text": "wren", "graphemes": ["wr", "e", "n"]}, {"text": "wrist", "graphemes": ["wr", "i", "s", "t"]},
-        {"text": "wrote", "graphemes": ["wr", "o_e", "t"]},
-        {"text": "wrench", "graphemes": ["wr", "e", "n", "ch"]},
-        {"text": "knit", "graphemes": ["kn", "i", "t"]},
-        {"text": "knot", "graphemes": ["kn", "o", "t"], "picture": "🪢"},
-        {"text": "knob", "graphemes": ["kn", "o", "b"]}, {"text": "know", "graphemes": ["kn", "ow-o"]},
-        {"text": "knock", "graphemes": ["kn", "o", "ck"]}, {"text": "kneel", "graphemes": ["kn", "ee", "l"]}
+        {
+          "text": "wrap",
+          "graphemes": [
+            "wr",
+            "a",
+            "p"
+          ]
+        },
+        {
+          "text": "write",
+          "graphemes": [
+            "wr",
+            "i_e",
+            "t"
+          ]
+        },
+        {
+          "text": "wren",
+          "graphemes": [
+            "wr",
+            "e",
+            "n"
+          ]
+        },
+        {
+          "text": "wrist",
+          "graphemes": [
+            "wr",
+            "i",
+            "s",
+            "t"
+          ]
+        },
+        {
+          "text": "wrote",
+          "graphemes": [
+            "wr",
+            "o_e",
+            "t"
+          ]
+        },
+        {
+          "text": "wrench",
+          "graphemes": [
+            "wr",
+            "e",
+            "n",
+            "ch"
+          ]
+        },
+        {
+          "text": "knit",
+          "graphemes": [
+            "kn",
+            "i",
+            "t"
+          ]
+        },
+        {
+          "text": "knot",
+          "graphemes": [
+            "kn",
+            "o",
+            "t"
+          ],
+          "picture": "🪢"
+        },
+        {
+          "text": "knob",
+          "graphemes": [
+            "kn",
+            "o",
+            "b"
+          ]
+        },
+        {
+          "text": "know",
+          "graphemes": [
+            "kn",
+            "ow-o"
+          ]
+        },
+        {
+          "text": "knock",
+          "graphemes": [
+            "kn",
+            "o",
+            "ck"
+          ]
+        },
+        {
+          "text": "kneel",
+          "graphemes": [
+            "kn",
+            "ee",
+            "l"
+          ]
+        }
       ],
-      "games": ["sorting-baskets", "build-a-word"]
+      "games": [
+        "sorting-baskets",
+        "build-a-word"
+      ]
     },
     {
-      "id": "w6-u05", "title": "tch dge",
-      "focus": ["tch", "dge"],
+      "id": "w6-u05",
+      "title": "tch dge",
+      "focus": [
+        "tch",
+        "dge"
+      ],
       "rule": "After a short vowel, tch says ch and dge says j.",
       "words": [
-        {"text": "catch", "graphemes": ["c", "a", "tch"]}, {"text": "match", "graphemes": ["m", "a", "tch"]},
-        {"text": "patch", "graphemes": ["p", "a", "tch"]}, {"text": "fetch", "graphemes": ["f", "e", "tch"]},
-        {"text": "ditch", "graphemes": ["d", "i", "tch"]}, {"text": "hatch", "graphemes": ["h", "a", "tch"]},
-        {"text": "bridge", "graphemes": ["b", "r", "i", "dge"], "picture": "🌉"},
-        {"text": "edge", "graphemes": ["e", "dge"]}, {"text": "badge", "graphemes": ["b", "a", "dge"]},
-        {"text": "hedge", "graphemes": ["h", "e", "dge"]}, {"text": "fudge", "graphemes": ["f", "u", "dge"]},
-        {"text": "judge", "graphemes": ["j", "u", "dge"]}, {"text": "wedge", "graphemes": ["w", "e", "dge"]},
-        {"text": "ridge", "graphemes": ["r", "i", "dge"]}
+        {
+          "text": "catch",
+          "graphemes": [
+            "c",
+            "a",
+            "tch"
+          ]
+        },
+        {
+          "text": "match",
+          "graphemes": [
+            "m",
+            "a",
+            "tch"
+          ]
+        },
+        {
+          "text": "patch",
+          "graphemes": [
+            "p",
+            "a",
+            "tch"
+          ]
+        },
+        {
+          "text": "fetch",
+          "graphemes": [
+            "f",
+            "e",
+            "tch"
+          ]
+        },
+        {
+          "text": "ditch",
+          "graphemes": [
+            "d",
+            "i",
+            "tch"
+          ]
+        },
+        {
+          "text": "hatch",
+          "graphemes": [
+            "h",
+            "a",
+            "tch"
+          ]
+        },
+        {
+          "text": "bridge",
+          "graphemes": [
+            "b",
+            "r",
+            "i",
+            "dge"
+          ],
+          "picture": "🌉"
+        },
+        {
+          "text": "edge",
+          "graphemes": [
+            "e",
+            "dge"
+          ]
+        },
+        {
+          "text": "badge",
+          "graphemes": [
+            "b",
+            "a",
+            "dge"
+          ]
+        },
+        {
+          "text": "hedge",
+          "graphemes": [
+            "h",
+            "e",
+            "dge"
+          ]
+        },
+        {
+          "text": "fudge",
+          "graphemes": [
+            "f",
+            "u",
+            "dge"
+          ]
+        },
+        {
+          "text": "judge",
+          "graphemes": [
+            "j",
+            "u",
+            "dge"
+          ]
+        },
+        {
+          "text": "wedge",
+          "graphemes": [
+            "w",
+            "e",
+            "dge"
+          ]
+        },
+        {
+          "text": "ridge",
+          "graphemes": [
+            "r",
+            "i",
+            "dge"
+          ]
+        }
       ],
       "nonsense": [
-        {"text": "zatch", "graphemes": ["z", "a", "tch"]}, {"text": "zutch", "graphemes": ["z", "u", "tch"]},
-        {"text": "vodge", "graphemes": ["v", "o", "dge"]}, {"text": "nedge", "graphemes": ["n", "e", "dge"]},
-        {"text": "motch", "graphemes": ["m", "o", "tch"]}
+        {
+          "text": "zatch",
+          "graphemes": [
+            "z",
+            "a",
+            "tch"
+          ]
+        },
+        {
+          "text": "zutch",
+          "graphemes": [
+            "z",
+            "u",
+            "tch"
+          ]
+        },
+        {
+          "text": "vodge",
+          "graphemes": [
+            "v",
+            "o",
+            "dge"
+          ]
+        },
+        {
+          "text": "nedge",
+          "graphemes": [
+            "n",
+            "e",
+            "dge"
+          ]
+        },
+        {
+          "text": "motch",
+          "graphemes": [
+            "m",
+            "o",
+            "tch"
+          ]
+        }
       ],
-      "games": ["sorting-baskets", "word-fishing"]
+      "games": [
+        "sorting-baskets",
+        "word-fishing"
+      ]
     },
     {
-      "id": "w6-u06", "title": "au aw",
-      "focus": ["au", "aw"],
+      "id": "w6-u06",
+      "title": "au aw",
+      "focus": [
+        "au",
+        "aw"
+      ],
       "rule": "au and aw both say aw, as in haul and lawn.",
       "words": [
-        {"text": "haul", "graphemes": ["h", "au", "l"]},
-        {"text": "launch", "graphemes": ["l", "au", "n", "ch"]},
-        {"text": "fault", "graphemes": ["f", "au", "l", "t"]},
-        {"text": "vault", "graphemes": ["v", "au", "l", "t"]}, {"text": "saw", "graphemes": ["s", "aw"]},
-        {"text": "draw", "graphemes": ["d", "r", "aw"]}, {"text": "straw", "graphemes": ["s", "t", "r", "aw"]},
-        {"text": "lawn", "graphemes": ["l", "aw", "n"]}, {"text": "yawn", "graphemes": ["y", "aw", "n"]},
-        {"text": "dawn", "graphemes": ["d", "aw", "n"]}, {"text": "crawl", "graphemes": ["c", "r", "aw", "l"]}
+        {
+          "text": "haul",
+          "graphemes": [
+            "h",
+            "au",
+            "l"
+          ]
+        },
+        {
+          "text": "launch",
+          "graphemes": [
+            "l",
+            "au",
+            "n",
+            "ch"
+          ]
+        },
+        {
+          "text": "fault",
+          "graphemes": [
+            "f",
+            "au",
+            "l",
+            "t"
+          ]
+        },
+        {
+          "text": "vault",
+          "graphemes": [
+            "v",
+            "au",
+            "l",
+            "t"
+          ]
+        },
+        {
+          "text": "saw",
+          "graphemes": [
+            "s",
+            "aw"
+          ]
+        },
+        {
+          "text": "draw",
+          "graphemes": [
+            "d",
+            "r",
+            "aw"
+          ]
+        },
+        {
+          "text": "straw",
+          "graphemes": [
+            "s",
+            "t",
+            "r",
+            "aw"
+          ]
+        },
+        {
+          "text": "lawn",
+          "graphemes": [
+            "l",
+            "aw",
+            "n"
+          ]
+        },
+        {
+          "text": "yawn",
+          "graphemes": [
+            "y",
+            "aw",
+            "n"
+          ]
+        },
+        {
+          "text": "dawn",
+          "graphemes": [
+            "d",
+            "aw",
+            "n"
+          ]
+        },
+        {
+          "text": "crawl",
+          "graphemes": [
+            "c",
+            "r",
+            "aw",
+            "l"
+          ]
+        }
       ],
-      "games": ["sorting-baskets", "sound-slide"]
+      "games": [
+        "sorting-baskets",
+        "sound-slide"
+      ]
     },
     {
-      "id": "w6-u07", "title": "le endings",
-      "focus": ["le", "a-open"],
+      "id": "w6-u07",
+      "title": "le endings",
+      "focus": [
+        "le",
+        "a-open"
+      ],
       "rule": "le at the end says ul, as in table and candle.",
       "words": [
-        {"text": "table", "graphemes": ["t", "a-open", "b", "le"]},
-        {"text": "cable", "graphemes": ["c", "a-open", "b", "le"]},
-        {"text": "maple", "graphemes": ["m", "a-open", "p", "le"]},
-        {"text": "candle", "graphemes": ["c", "a", "n", "d", "le"], "picture": "🕯️"},
-        {"text": "handle", "graphemes": ["h", "a", "n", "d", "le"]},
-        {"text": "puzzle", "graphemes": ["p", "u", "zz", "le"]},
-        {"text": "turtle", "graphemes": ["t", "ur", "t", "le"], "picture": "🐢"},
-        {"text": "circle", "graphemes": ["c-s", "ir", "c", "le"]},
-        {"text": "purple", "graphemes": ["p", "ur", "p", "le"]},
-        {"text": "simple", "graphemes": ["s", "i", "m", "p", "le"]},
-        {"text": "eagle", "graphemes": ["ea", "g", "le"], "picture": "🦅"},
-        {"text": "poodle", "graphemes": ["p", "oo", "d", "le"], "picture": "🐩"},
-        {"text": "bundle", "graphemes": ["b", "u", "n", "d", "le"]}
+        {
+          "text": "table",
+          "graphemes": [
+            "t",
+            "a-open",
+            "b",
+            "le"
+          ]
+        },
+        {
+          "text": "cable",
+          "graphemes": [
+            "c",
+            "a-open",
+            "b",
+            "le"
+          ]
+        },
+        {
+          "text": "maple",
+          "graphemes": [
+            "m",
+            "a-open",
+            "p",
+            "le"
+          ]
+        },
+        {
+          "text": "candle",
+          "graphemes": [
+            "c",
+            "a",
+            "n",
+            "d",
+            "le"
+          ],
+          "picture": "🕯️"
+        },
+        {
+          "text": "handle",
+          "graphemes": [
+            "h",
+            "a",
+            "n",
+            "d",
+            "le"
+          ]
+        },
+        {
+          "text": "puzzle",
+          "graphemes": [
+            "p",
+            "u",
+            "zz",
+            "le"
+          ]
+        },
+        {
+          "text": "turtle",
+          "graphemes": [
+            "t",
+            "ur",
+            "t",
+            "le"
+          ],
+          "picture": "🐢"
+        },
+        {
+          "text": "circle",
+          "graphemes": [
+            "c-s",
+            "ir",
+            "c",
+            "le"
+          ]
+        },
+        {
+          "text": "purple",
+          "graphemes": [
+            "p",
+            "ur",
+            "p",
+            "le"
+          ]
+        },
+        {
+          "text": "simple",
+          "graphemes": [
+            "s",
+            "i",
+            "m",
+            "p",
+            "le"
+          ]
+        },
+        {
+          "text": "eagle",
+          "graphemes": [
+            "ea",
+            "g",
+            "le"
+          ],
+          "picture": "🦅"
+        },
+        {
+          "text": "poodle",
+          "graphemes": [
+            "p",
+            "oo",
+            "d",
+            "le"
+          ],
+          "picture": "🐩"
+        },
+        {
+          "text": "bundle",
+          "graphemes": [
+            "b",
+            "u",
+            "n",
+            "d",
+            "le"
+          ]
+        }
       ],
       "sentences": [
-        {"text": "The turtle sat by the candle.", "gap": 1, "distractors": ["flew", "them"]},
-        {"text": "A puzzle is on the table.", "gap": 1, "distractors": ["drew", "with"]},
-        {"text": "The poodle can run to the table.", "gap": 1, "distractors": ["stood", "then"]},
-        {"text": "I see a purple circle.", "gap": 3, "distractors": ["came", "that"]}
+        {
+          "text": "The turtle sat by the candle.",
+          "gap": 1,
+          "distractors": [
+            "flew",
+            "them"
+          ]
+        },
+        {
+          "text": "A puzzle is on the table.",
+          "gap": 1,
+          "distractors": [
+            "drew",
+            "with"
+          ]
+        },
+        {
+          "text": "The poodle can run to the table.",
+          "gap": 1,
+          "distractors": [
+            "stood",
+            "then"
+          ]
+        },
+        {
+          "text": "I see a purple circle.",
+          "gap": 3,
+          "distractors": [
+            "came",
+            "that"
+          ]
+        }
       ],
-      "games": ["build-a-word", "sentence-train"]
+      "games": [
+        "build-a-word",
+        "sentence-train"
+      ]
     },
     {
-      "id": "w6-u08", "title": "The schwa",
-      "focus": ["a-schwa"],
+      "id": "w6-u08",
+      "title": "The schwa",
+      "focus": [
+        "a-schwa"
+      ],
       "rule": "A can say uh in a soft beat: about, panda.",
       "words": [
-        {"text": "about", "graphemes": ["a-schwa", "b", "ou", "t"]},
-        {"text": "ago", "graphemes": ["a-schwa", "g", "o-open"]},
-        {"text": "away", "graphemes": ["a-schwa", "w", "ay"]},
-        {"text": "alone", "graphemes": ["a-schwa", "l", "o_e", "n"]},
-        {"text": "asleep", "graphemes": ["a-schwa", "s", "l", "ee", "p"]},
-        {"text": "around", "graphemes": ["a-schwa", "r", "ou", "n", "d"]},
-        {"text": "alive", "graphemes": ["a-schwa", "l", "i_e", "v"]},
-        {"text": "awake", "graphemes": ["a-schwa", "w", "a_e", "k"]},
-        {"text": "agree", "graphemes": ["a-schwa", "g", "r", "ee"]},
-        {"text": "balloon", "graphemes": ["b", "a-schwa", "ll", "oo", "n"], "picture": "🎈"},
-        {"text": "panda", "graphemes": ["p", "a", "n", "d", "a-schwa"], "picture": "🐼"},
-        {"text": "sofa", "graphemes": ["s", "o-open", "f", "a-schwa"]}
+        {
+          "text": "about",
+          "graphemes": [
+            "a-schwa",
+            "b",
+            "ou",
+            "t"
+          ]
+        },
+        {
+          "text": "ago",
+          "graphemes": [
+            "a-schwa",
+            "g",
+            "o-open"
+          ]
+        },
+        {
+          "text": "away",
+          "graphemes": [
+            "a-schwa",
+            "w",
+            "ay"
+          ]
+        },
+        {
+          "text": "alone",
+          "graphemes": [
+            "a-schwa",
+            "l",
+            "o_e",
+            "n"
+          ]
+        },
+        {
+          "text": "asleep",
+          "graphemes": [
+            "a-schwa",
+            "s",
+            "l",
+            "ee",
+            "p"
+          ]
+        },
+        {
+          "text": "around",
+          "graphemes": [
+            "a-schwa",
+            "r",
+            "ou",
+            "n",
+            "d"
+          ]
+        },
+        {
+          "text": "alive",
+          "graphemes": [
+            "a-schwa",
+            "l",
+            "i_e",
+            "v"
+          ]
+        },
+        {
+          "text": "awake",
+          "graphemes": [
+            "a-schwa",
+            "w",
+            "a_e",
+            "k"
+          ]
+        },
+        {
+          "text": "agree",
+          "graphemes": [
+            "a-schwa",
+            "g",
+            "r",
+            "ee"
+          ]
+        },
+        {
+          "text": "balloon",
+          "graphemes": [
+            "b",
+            "a-schwa",
+            "ll",
+            "oo",
+            "n"
+          ],
+          "picture": "🎈"
+        },
+        {
+          "text": "panda",
+          "graphemes": [
+            "p",
+            "a",
+            "n",
+            "d",
+            "a-schwa"
+          ],
+          "picture": "🐼"
+        },
+        {
+          "text": "sofa",
+          "graphemes": [
+            "s",
+            "o-open",
+            "f",
+            "a-schwa"
+          ]
+        }
       ],
       "sentences": [
-        {"text": "The panda is asleep on the sofa.", "gap": 1, "distractors": ["agree", "then"]},
-        {"text": "The balloon is up in the sky.", "gap": 1, "distractors": ["gave", "with"]},
-        {"text": "She was alone.", "gap": 2, "distractors": ["sofa", "agree"]},
-        {"text": "The dog got away.", "gap": 3, "distractors": ["panda", "took"]}
+        {
+          "text": "The panda is asleep on the sofa.",
+          "gap": 1,
+          "distractors": [
+            "agree",
+            "then"
+          ]
+        },
+        {
+          "text": "The balloon is up in the sky.",
+          "gap": 1,
+          "distractors": [
+            "gave",
+            "with"
+          ]
+        },
+        {
+          "text": "She was alone.",
+          "gap": 2,
+          "distractors": [
+            "sofa",
+            "agree"
+          ]
+        },
+        {
+          "text": "The dog got away.",
+          "gap": 3,
+          "distractors": [
+            "panda",
+            "took"
+          ]
+        }
       ],
-      "games": ["sound-pop", "sentence-train"]
+      "games": [
+        "sound-pop",
+        "sentence-train"
+      ]
     },
     {
-      "id": "w6-u09", "title": "Ways to say ay",
-      "focus": ["eigh", "ey", "a_e"],
+      "id": "w6-u09",
+      "title": "Ways to say ay",
+      "focus": [
+        "eigh",
+        "ey",
+        "a_e"
+      ],
       "rule": "eigh, ey and a_e can all say ay: eight, they, brave.",
       "words": [
-        {"text": "eight", "graphemes": ["eigh", "t"]}, {"text": "weigh", "graphemes": ["w", "eigh"]},
-        {"text": "weight", "graphemes": ["w", "eigh", "t"]}, {"text": "neigh", "graphemes": ["n", "eigh"]},
-        {"text": "sleigh", "graphemes": ["s", "l", "eigh"]}, {"text": "they", "graphemes": ["th-v", "ey"]},
-        {"text": "grey", "graphemes": ["g", "r", "ey"]}, {"text": "hey", "graphemes": ["h", "ey"]},
-        {"text": "brave", "graphemes": ["b", "r", "a_e", "v"]},
-        {"text": "shade", "graphemes": ["sh", "a_e", "d"]},
-        {"text": "grape", "graphemes": ["g", "r", "a_e", "p"]},
-        {"text": "plate", "graphemes": ["p", "l", "a_e", "t"]}
+        {
+          "text": "eight",
+          "graphemes": [
+            "eigh",
+            "t"
+          ]
+        },
+        {
+          "text": "weigh",
+          "graphemes": [
+            "w",
+            "eigh"
+          ]
+        },
+        {
+          "text": "weight",
+          "graphemes": [
+            "w",
+            "eigh",
+            "t"
+          ]
+        },
+        {
+          "text": "neigh",
+          "graphemes": [
+            "n",
+            "eigh"
+          ]
+        },
+        {
+          "text": "sleigh",
+          "graphemes": [
+            "s",
+            "l",
+            "eigh"
+          ]
+        },
+        {
+          "text": "they",
+          "graphemes": [
+            "th-v",
+            "ey"
+          ]
+        },
+        {
+          "text": "grey",
+          "graphemes": [
+            "g",
+            "r",
+            "ey"
+          ]
+        },
+        {
+          "text": "hey",
+          "graphemes": [
+            "h",
+            "ey"
+          ]
+        },
+        {
+          "text": "brave",
+          "graphemes": [
+            "b",
+            "r",
+            "a_e",
+            "v"
+          ]
+        },
+        {
+          "text": "shade",
+          "graphemes": [
+            "sh",
+            "a_e",
+            "d"
+          ]
+        },
+        {
+          "text": "grape",
+          "graphemes": [
+            "g",
+            "r",
+            "a_e",
+            "p"
+          ],
+          "picture": "🍇"
+        },
+        {
+          "text": "plate",
+          "graphemes": [
+            "p",
+            "l",
+            "a_e",
+            "t"
+          ]
+        }
       ],
       "nonsense": [
-        {"text": "zey", "graphemes": ["z", "ey"]}, {"text": "veigh", "graphemes": ["v", "eigh"]},
-        {"text": "feigh", "graphemes": ["f", "eigh"]}, {"text": "sneigh", "graphemes": ["s", "n", "eigh"]}
+        {
+          "text": "zey",
+          "graphemes": [
+            "z",
+            "ey"
+          ]
+        },
+        {
+          "text": "veigh",
+          "graphemes": [
+            "v",
+            "eigh"
+          ]
+        },
+        {
+          "text": "feigh",
+          "graphemes": [
+            "f",
+            "eigh"
+          ]
+        },
+        {
+          "text": "sneigh",
+          "graphemes": [
+            "s",
+            "n",
+            "eigh"
+          ]
+        }
       ],
-      "games": ["sorting-baskets", "word-fishing"]
+      "games": [
+        "sorting-baskets",
+        "word-fishing"
+      ]
     },
     {
-      "id": "w6-u10", "title": "Ways to say ee",
-      "focus": ["y-ee", "ie-ee", "ea"],
+      "id": "w6-u10",
+      "title": "Ways to say ee",
+      "focus": [
+        "y-ee",
+        "ie-ee",
+        "ea"
+      ],
       "rule": "y, ie and ea can all say ee: baby, field, clean.",
       "words": [
-        {"text": "baby", "graphemes": ["b", "a-open", "b", "y-ee"]},
-        {"text": "city", "graphemes": ["c-s", "i", "t", "y-ee"]},
-        {"text": "lady", "graphemes": ["l", "a-open", "d", "y-ee"]},
-        {"text": "tiny", "graphemes": ["t", "i-open", "n", "y-ee"]},
-        {"text": "lucky", "graphemes": ["l", "u", "ck", "y-ee"]},
-        {"text": "silly", "graphemes": ["s", "i", "ll", "y-ee"]},
-        {"text": "windy", "graphemes": ["w", "i", "n", "d", "y-ee"]},
-        {"text": "field", "graphemes": ["f", "ie-ee", "l", "d"]},
-        {"text": "chief", "graphemes": ["ch", "ie-ee", "f"]},
-        {"text": "brief", "graphemes": ["b", "r", "ie-ee", "f"]},
-        {"text": "cookie", "graphemes": ["c", "oo-s", "k", "ie-ee"], "picture": "🍪"},
-        {"text": "clean", "graphemes": ["c", "l", "ea", "n"]},
-        {"text": "steam", "graphemes": ["s", "t", "ea", "m"]},
-        {"text": "reach", "graphemes": ["r", "ea", "ch"]}, {"text": "meal", "graphemes": ["m", "ea", "l"]},
-        {"text": "seal", "graphemes": ["s", "ea", "l"]}
+        {
+          "text": "baby",
+          "graphemes": [
+            "b",
+            "a-open",
+            "b",
+            "y-ee"
+          ]
+        },
+        {
+          "text": "city",
+          "graphemes": [
+            "c-s",
+            "i",
+            "t",
+            "y-ee"
+          ]
+        },
+        {
+          "text": "lady",
+          "graphemes": [
+            "l",
+            "a-open",
+            "d",
+            "y-ee"
+          ]
+        },
+        {
+          "text": "tiny",
+          "graphemes": [
+            "t",
+            "i-open",
+            "n",
+            "y-ee"
+          ]
+        },
+        {
+          "text": "lucky",
+          "graphemes": [
+            "l",
+            "u",
+            "ck",
+            "y-ee"
+          ]
+        },
+        {
+          "text": "silly",
+          "graphemes": [
+            "s",
+            "i",
+            "ll",
+            "y-ee"
+          ]
+        },
+        {
+          "text": "windy",
+          "graphemes": [
+            "w",
+            "i",
+            "n",
+            "d",
+            "y-ee"
+          ]
+        },
+        {
+          "text": "field",
+          "graphemes": [
+            "f",
+            "ie-ee",
+            "l",
+            "d"
+          ]
+        },
+        {
+          "text": "chief",
+          "graphemes": [
+            "ch",
+            "ie-ee",
+            "f"
+          ]
+        },
+        {
+          "text": "brief",
+          "graphemes": [
+            "b",
+            "r",
+            "ie-ee",
+            "f"
+          ]
+        },
+        {
+          "text": "cookie",
+          "graphemes": [
+            "c",
+            "oo-s",
+            "k",
+            "ie-ee"
+          ],
+          "picture": "🍪"
+        },
+        {
+          "text": "clean",
+          "graphemes": [
+            "c",
+            "l",
+            "ea",
+            "n"
+          ]
+        },
+        {
+          "text": "steam",
+          "graphemes": [
+            "s",
+            "t",
+            "ea",
+            "m"
+          ]
+        },
+        {
+          "text": "reach",
+          "graphemes": [
+            "r",
+            "ea",
+            "ch"
+          ]
+        },
+        {
+          "text": "meal",
+          "graphemes": [
+            "m",
+            "ea",
+            "l"
+          ]
+        },
+        {
+          "text": "seal",
+          "graphemes": [
+            "s",
+            "ea",
+            "l"
+          ]
+        }
       ],
       "sentences": [
-        {"text": "The baby is in the city.", "gap": 1, "distractors": ["shook", "them"]},
-        {"text": "The lady got a lucky cookie.", "gap": 1, "distractors": ["came", "with"]},
-        {"text": "We can reach the field.", "gap": 2, "distractors": ["tiny", "them"]},
-        {"text": "The tiny seal is silly.", "gap": 2, "distractors": ["drew", "than"]}
+        {
+          "text": "The baby is in the city.",
+          "gap": 1,
+          "distractors": [
+            "shook",
+            "them"
+          ]
+        },
+        {
+          "text": "The lady got a lucky cookie.",
+          "gap": 1,
+          "distractors": [
+            "came",
+            "with"
+          ]
+        },
+        {
+          "text": "We can reach the field.",
+          "gap": 2,
+          "distractors": [
+            "tiny",
+            "them"
+          ]
+        },
+        {
+          "text": "The tiny seal is silly.",
+          "gap": 2,
+          "distractors": [
+            "drew",
+            "than"
+          ]
+        }
       ],
-      "games": ["sorting-baskets", "sentence-train"]
+      "games": [
+        "sorting-baskets",
+        "sentence-train"
+      ]
     }
   ],
   "storybook": {
     "title": "The Panda and the Balloon",
     "pages": [
-      {"text": "The panda is in the city.", "picture": "🐼"},
-      {"text": "The panda got a purple balloon.", "picture": "🎈"},
-      {"text": "It is windy!", "picture": "💨"},
-      {"text": "Away, away! The balloon is high in the sky.", "picture": "☁️"},
-      {"text": "The panda is sad. No balloon!", "picture": "🐼"},
-      {"text": "Then a lucky eagle came near.", "picture": "🦅"},
-      {"text": "The eagle gave the balloon to the panda.", "picture": "🎈"},
-      {"text": "The panda is not sad. Hug, hug, hug!", "picture": "🐼"}
+      {
+        "text": "The panda is in the city.",
+        "picture": "🐼"
+      },
+      {
+        "text": "The panda got a purple balloon.",
+        "picture": "🎈"
+      },
+      {
+        "text": "It is windy!",
+        "picture": "💨"
+      },
+      {
+        "text": "Away, away! The balloon is high in the sky.",
+        "picture": "☁️"
+      },
+      {
+        "text": "The panda is sad. No balloon!",
+        "picture": "🐼"
+      },
+      {
+        "text": "Then a lucky eagle came near.",
+        "picture": "🦅"
+      },
+      {
+        "text": "The eagle gave the balloon to the panda.",
+        "picture": "🎈"
+      },
+      {
+        "text": "The panda is not sad. Hug, hug, hug!",
+        "picture": "🐼"
+      }
     ]
   }
 }

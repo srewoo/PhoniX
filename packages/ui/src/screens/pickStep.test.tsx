@@ -43,6 +43,9 @@ describe('PickStep second miss (review M1)', () => {
   });
 });
 
+/** Blend-by-ear rounds reveal their choices only after the sounds have played twice (about 700 ms apart): wait for them. */
+const LATE = { timeout: 4000 };
+
 describe('Basic check blends by ear (no whole word before the answer)', () => {
   const pic: PickRound = {
     itemId: 'w:pin', prompt: 'word.pin', options: ['pin', 'pan', 'ant'], answer: 'pin', display: 'picture',
@@ -51,8 +54,10 @@ describe('Basic check blends by ear (no whole word before the answer)', () => {
   const spoken: PickRound = { ...pic, display: 'spoken', pictures: undefined, options: ['this', 'that', 'thin'], answer: 'this', sounds: ['th-v', 'i', 's'] };
   it('a picture item plays the separate sounds, and says the word only after a right answer', async () => {
     const { user, audio } = await renderApp(<PickStep rounds={[pic]} instructionKey="instruction.check" />);
-    await waitFor(() => expect(audio.played).toEqual(['instruction.check', 'phoneme.p', 'phoneme.ih', 'phoneme.n']));
+    await screen.findByRole('button', { name: 'pin' }, LATE);
+    expect(audio.played).toEqual(['instruction.check', 'phoneme.p', 'phoneme.ih', 'phoneme.n', 'phoneme.p', 'phoneme.ih', 'phoneme.n']);
     await user.click(screen.getByRole('button', { name: /hear the sounds again/i }));
+    expect(audio.played.slice(7)).toEqual(['phoneme.p', 'phoneme.ih', 'phoneme.n']); // once, not twice
     expect(audio.played).not.toContain('word.pin');
     await user.click(screen.getByRole('button', { name: 'pin' }));
     expect(audio.played.at(-1)).toBe('word.pin');
@@ -60,7 +65,8 @@ describe('Basic check blends by ear (no whole word before the answer)', () => {
   it('a spoken item has shapes, never written words: a tap says the word and selects, Check answers (polish C4)', async () => {
     const { user, audio } = await renderApp(<PickStep rounds={[spoken]} instructionKey="instruction.check" />);
     expect(screen.queryByText('this')).toBeNull();
-    await waitFor(() => expect(audio.played).toContain('phoneme.dh'));
+    await screen.findByRole('radio', { name: 'this' }, LATE);
+    expect(audio.played).toContain('phoneme.dh');
     expect(audio.played).not.toContain('word.this');
     expect(screen.queryByRole('button', { name: /^hear (this|that|thin)$/i })).toBeNull(); // no separate ear to remember
     await user.click(screen.getByRole('radio', { name: 'that' }));
@@ -73,7 +79,7 @@ describe('Basic check blends by ear (no whole word before the answer)', () => {
   });
   it('scores the first confirmed choice: a wrong Check is a miss even if the right shape was tapped before', async () => {
     const { user, audio } = await renderApp(<PickStep rounds={[spoken]} instructionKey="instruction.check" />);
-    await user.click(screen.getByRole('radio', { name: 'this' }));
+    await user.click(await screen.findByRole('radio', { name: 'this' }, LATE));
     await user.click(screen.getByRole('radio', { name: 'thin' }));
     await user.click(screen.getByRole('button', { name: /check/i }));
     expect(audio.sfxPlayed).toEqual(['gentle']);

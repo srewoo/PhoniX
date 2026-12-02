@@ -11,6 +11,15 @@
       "gainDb": 3.4,
       "capped": false
     },
+    "uk/instruction.challenge-intro.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.6,
+      "ms": 3947,
+      "bytes": 35692,
+      "sha256": "d8c561c50e1c94b504cacf15b2416873b0f825d0655acdbcc8d8488b69419288",
+      "gainDb": 4.5,
+      "capped": false
+    },
     "uk/instruction.check-picture.m4a": {
       "lufs": -18.1,
       "tpDb": -1.5,
@@ -56,6 +65,24 @@
       "gainDb": 1.6,
       "capped": false
     },
+    "uk/instruction.finale-look.m4a": {
+      "lufs": -18.0,
+      "tpDb": -1.9,
+      "ms": 1579,
+      "bytes": 14012,
+      "sha256": "309a23d201a80d66c0a10144a97d092acd6cfef1edb23f3b6f2b636bb66bdf5f",
+      "gainDb": 3.7,
+      "capped": false
+    },
+    "uk/instruction.finale-missing.m4a": {
+      "lufs": -18.2,
+      "tpDb": -1.9,
+      "ms": 1625,
+      "bytes": 14733,
+      "sha256": "9a93fe04f93cd9d19110e2d7d229b9cd67e6a2e1b2d4dd4ff1ca1f2a1edefa47",
+      "gainDb": 3.9,
+      "capped": false
+    },
     "uk/instruction.heart-word.m4a": {
       "lufs": -18.0,
       "tpDb": -1.9,
@@ -65,6 +92,42 @@
       "gainDb": 3.2,
       "capped": false
     },
+    "uk/instruction.hunt-does.m4a": {
+      "lufs": -18.2,
+      "tpDb": -2.5,
+      "ms": 1672,
+      "bytes": 16047,
+      "sha256": "0c6e520ef03c840c386e33ccce263b0568cedb7729a953a60946e2ca89fe33a9",
+      "gainDb": 4.0,
+      "capped": false
+    },
+    "uk/instruction.hunt-listen.m4a": {
+      "lufs": -18.1,
+      "tpDb": -2.2,
+      "ms": 789,
+      "bytes": 7346,
+      "sha256": "914667b56abf12d62724fbde25505d8042582164e931cfa40c9f30a4eb54a0a7",
+      "gainDb": 4.0,
+      "capped": false
+    },
+    "uk/instruction.hunt-starts.m4a": {
+      "lufs": -18.1,
+      "tpDb": -2.0,
+      "ms": 1161,
+      "bytes": 10595,
+      "sha256": "04055cb502f428693a9cf2bcaff8d0099df6819c1c0b801e66adea9472ca1393",
+      "gainDb": 3.9,
+      "capped": false
+    },
+    "uk/instruction.hunt.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.9,
+      "ms": 4319,
+      "bytes": 37006,
+      "sha256": "1f00f13c2ebbf6c50dd39d5c6fabecafeff8c030145ca5d00e14bdd0123f0f5a",
+      "gainDb": 4.4,
+      "capped": false
+    },
     "uk/instruction.label-all-sounds.m4a": {
       "lufs": -18.1,
       "tpDb": -1.9,
@@ -72,6 +135,15 @@
       "bytes": 14595,
       "sha256": "aaac0dad88781e3f8cacd22ce3fd46e2e7510c7bff3f4560a3a6c2bfddc523b9",
       "gainDb": 4.1,
+      "capped": false
+    },
+    "uk/instruction.label-challenge.m4a": {
+      "lufs": -18.0,
+      "tpDb": -1.8,
+      "ms": 1672,
+      "bytes": 15191,
+      "sha256": "114af4b9d06d93169304a6fa24ccc9616cfd87f1cff4744db7224e9d6c1d4340",
+      "gainDb": 3.0,
       "capped": false
     },
     "uk/instruction.label-check-again.m4a": {
@@ -90,6 +162,51 @@
       "bytes": 11893,
       "sha256": "cb864d1eaaac5541a55552b806af273ea8374bd9e8b937065227b53ad8807b56",
       "gainDb": 3.1,
+      "capped": false
+    },
+    "uk/instruction.label-close.m4a": {
+      "lufs": -18.2,
+      "tpDb": -3.4,
+      "ms": 697,
+      "bytes": 6296,
+      "sha256": "657a7c7c133468f6970da791c51908021f65ef25885a3a3ca574fbd322d0b1cf",
+      "gainDb": 3.8,
+      "capped": false
+    },
+    "uk/instruction.label-hear-it.m4a": {
+      "lufs": -18.1,
+      "tpDb": -4.3,
+      "ms": 929,
+      "bytes": 7910,
+      "sha256": "96116917876b5111dd4f3a5162436f14c8759b62899b5c6f69bb2fc5d1caacc1",
+      "gainDb": 2.4,
+      "capped": false
+    },
+    "uk/instruction.label-hear-story.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.2,
+      "ms": 1718,
+      "bytes": 15820,
+      "sha256": "1d83d48ecac683a642d3f8c6a33c3d8b8ee74fbcd3e739e72a7dfc506fdca00d",
+      "gainDb": 3.1,
+      "capped": false
+    },
+    "uk/instruction.label-hear-tip.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.9,
+      "ms": 1672,
+      "bytes": 15000,
+      "sha256": "7ccc795945ef9dda1707e522de6c172c1a7adeb5bab4227f7faada33a3f6f257",
+      "gainDb": 4.1,
+      "capped": false
+    },
+    "uk/instruction.label-hear-word.m4a": {
+      "lufs": -18.2,
+      "tpDb": -4.0,
+      "ms": 1161,
+      "bytes": 11201,
+      "sha256": "f194c04a28d0133477cb3b9e62ef3d93a95e744fb0bf03126dc4ea4662806c1b",
+      "gainDb": 3.2,
       "capped": false
     },
     "uk/instruction.label-hop.m4a": {
@@ -137,6 +254,24 @@
       "gainDb": 3.6,
       "capped": false
     },
+    "uk/instruction.label-next-sound.m4a": {
+      "lufs": -18.1,
+      "tpDb": -2.0,
+      "ms": 975,
+      "bytes": 8866,
+      "sha256": "30c4e1bb82a3621c8ca44fd8d2f0bd923f51ff2b698dd0145fe806b9c4a58ae3",
+      "gainDb": 2.7,
+      "capped": false
+    },
+    "uk/instruction.label-no.m4a": {
+      "lufs": -18.1,
+      "tpDb": -6.1,
+      "ms": 789,
+      "bytes": 7292,
+      "sha256": "1f4dfc4be7bb545efa2a53d883f7ff0c3c3c357d792e8d833a884c0cbd44a1ba",
+      "gainDb": 0.7,
+      "capped": false
+    },
     "uk/instruction.label-previous-page.m4a": {
       "lufs": -18.1,
       "tpDb": -3.4,
@@ -144,6 +279,24 @@
       "bytes": 10884,
       "sha256": "abe00cb8bdf162eb2c67d60845a98c5d87a08e63dd052178f9b38a32b50dbcd3",
       "gainDb": 3.1,
+      "capped": false
+    },
+    "uk/instruction.label-previous-sound.m4a": {
+      "lufs": -18.2,
+      "tpDb": -3.1,
+      "ms": 1207,
+      "bytes": 10603,
+      "sha256": "c755219cc42d0421130be7a1335bdfa46e88c2fb3b1d572ba1c0f4ac1179a498",
+      "gainDb": 3.1,
+      "capped": false
+    },
+    "uk/instruction.label-read-chunks.m4a": {
+      "lufs": -18.1,
+      "tpDb": -2.6,
+      "ms": 1300,
+      "bytes": 11762,
+      "sha256": "e5d5689a71d65e796d2e0b924e3275a83b94cb3f011acf326c46acc2b675f47a",
+      "gainDb": 4.4,
       "capped": false
     },
     "uk/instruction.label-read-page.m4a": {
@@ -189,6 +342,15 @@
       "bytes": 11342,
       "sha256": "107ab87b54fd42bb69d7f061878bc718c0870b7eac2210b28dafc3570391c5fc",
       "gainDb": 2.6,
+      "capped": false
+    },
+    "uk/instruction.label-skip.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 882,
+      "bytes": 8385,
+      "sha256": "431f8b90fb4a948fb2bb16f4ead1fe7c67e43d7dd98826aaaa6c771c227f15b9",
+      "gainDb": 5.1,
       "capped": false
     },
     "uk/instruction.label-sounds-again.m4a": {
@@ -243,6 +405,15 @@
       "bytes": 6829,
       "sha256": "969d74227834bb1422ab94683f99e18b0ea0d4e7934fccbc374451b9d4a6628d",
       "gainDb": 0.3,
+      "capped": false
+    },
+    "uk/instruction.label-yes.m4a": {
+      "lufs": -17.8,
+      "tpDb": -2.4,
+      "ms": 511,
+      "bytes": 4928,
+      "sha256": "c6ecd360520c0d47b065dc1b36673ce6f5a1cc86798709435e63fbf6ed401b2a",
+      "gainDb": 3.7,
       "capped": false
     },
     "uk/instruction.letters-make-sounds.m4a": {
@@ -506,6 +677,24 @@
       "gainDb": 3.6,
       "capped": false
     },
+    "uk/instruction.speed-faster.m4a": {
+      "lufs": -18.2,
+      "tpDb": -2.1,
+      "ms": 836,
+      "bytes": 7415,
+      "sha256": "8c0e88653f133646a8e4129fd7bb2644c378470fa336bdefc926ba0a05774e85",
+      "gainDb": 0.5,
+      "capped": false
+    },
+    "uk/instruction.speed.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 3390,
+      "bytes": 30243,
+      "sha256": "6244f525bfc61780c10290890ad0555b3637d62225698261391cdb6463d2aee0",
+      "gainDb": 3.6,
+      "capped": false
+    },
     "uk/instruction.stepping-stones.m4a": {
       "lufs": -18.1,
       "tpDb": -1.7,
@@ -515,6 +704,132 @@
       "gainDb": 3.7,
       "capped": false
     },
+    "uk/instruction.story-ck-end.m4a": {
+      "lufs": -18.2,
+      "tpDb": -1.8,
+      "ms": 11471,
+      "bytes": 99270,
+      "sha256": "c93092fcfc17837aa31ee0ed7db7857a9a13ae3b3fdbde63d8d7c43224ff66e7",
+      "gainDb": 3.7,
+      "capped": false
+    },
+    "uk/instruction.story-double-end.m4a": {
+      "lufs": -18.0,
+      "tpDb": -2.3,
+      "ms": 9659,
+      "bytes": 83854,
+      "sha256": "320de822a62f6d2747c464294e5c551d37841ebecb70402142b2db271f4ed143",
+      "gainDb": 4.4,
+      "capped": false
+    },
+    "uk/instruction.story-le-end.m4a": {
+      "lufs": -18.0,
+      "tpDb": -1.8,
+      "ms": 9378,
+      "bytes": 85332,
+      "sha256": "215d8594eca3d39dac47231bee303e57cce7379cc48a8233335864af69b3ebaa",
+      "gainDb": 0.6,
+      "capped": false
+    },
+    "uk/instruction.story-lone-e.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.7,
+      "ms": 7845,
+      "bytes": 71153,
+      "sha256": "44131bc44e2107a72075c788b098c826067577622d9ac1de3a555c37cabe3b8c",
+      "gainDb": 0.8,
+      "capped": false
+    },
+    "uk/instruction.story-magic-a.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.9,
+      "ms": 8542,
+      "bytes": 79444,
+      "sha256": "38effb979e238cfe2886186ce6616a46066f287954d67cbd725fb15be324b27f",
+      "gainDb": 1.0,
+      "capped": false
+    },
+    "uk/instruction.story-magic-i.m4a": {
+      "lufs": -18.0,
+      "tpDb": -1.8,
+      "ms": 8449,
+      "bytes": 77515,
+      "sha256": "61c10d9126586109a042ebf78c23f9fb5336052ff159eb4bb2ea119ff40bd0de",
+      "gainDb": 0.9,
+      "capped": false
+    },
+    "uk/instruction.story-magic-o.m4a": {
+      "lufs": -18.0,
+      "tpDb": -1.7,
+      "ms": 9424,
+      "bytes": 86657,
+      "sha256": "1a47d1a8ea7e22ce50871c09d0572dc5778dcffc67ab166fd31d14ac4fb86aa0",
+      "gainDb": 1.2,
+      "capped": false
+    },
+    "uk/instruction.story-magic-u.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.9,
+      "ms": 8217,
+      "bytes": 78175,
+      "sha256": "9bddd7c0f35e9fc49fdbb84bf6b711fb13e34631d9b1e78847372de2d1ced146",
+      "gainDb": 1.5,
+      "capped": false
+    },
+    "uk/instruction.story-qu.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.9,
+      "ms": 10307,
+      "bytes": 92406,
+      "sha256": "79f501c4364be5550b88c71cd91248e15cfae7aa127c4ddd5a7bbab66fedf5d6",
+      "gainDb": 1.0,
+      "capped": false
+    },
+    "uk/instruction.story-silent-w-k.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.7,
+      "ms": 8356,
+      "bytes": 76018,
+      "sha256": "6503e7a519c1a3b78c09e31fc59f0a6a9a3a36fe488e3939eb652257900a6a4a",
+      "gainDb": 1.0,
+      "capped": false
+    },
+    "uk/instruction.story-soft-c.m4a": {
+      "lufs": -18.2,
+      "tpDb": -1.7,
+      "ms": 12350,
+      "bytes": 112209,
+      "sha256": "1ac343a07ba53096a598cfdbb915dc6167365babae29d34299eab5608bd15837",
+      "gainDb": 1.8,
+      "capped": false
+    },
+    "uk/instruction.story-soft-g.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 11235,
+      "bytes": 106144,
+      "sha256": "7a623a58b27e5dc30196c4228de114c8cbe9cf8d70e9635c9af5c000e1f07edd",
+      "gainDb": 1.6,
+      "capped": false
+    },
+    "uk/instruction.story-tch-dge.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 12257,
+      "bytes": 110892,
+      "sha256": "767c2428ea9c5a9c2c9c547043b7de4208788fd06cf61450dc3d2b121398df50",
+      "gainDb": 1.5,
+      "capped": false
+    },
+    "uk/instruction.story-y-says-i.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.7,
+      "ms": 7427,
+      "bytes": 67864,
+      "sha256": "44efe92f88f330151512612a2be051b6cab5b748c6ca22608aac8859d9a444a2",
+      "gainDb": 1.5,
+      "capped": false
+    },
     "uk/instruction.syllable-chop.m4a": {
       "lufs": -18.1,
       "tpDb": -1.8,
@@ -522,6 +837,204 @@
       "bytes": 32097,
       "sha256": "8951b755ed2dc033c2b314234722b7688041d58c5c6d7c6085d8d9b72d844f84",
       "gainDb": 3.5,
+      "capped": false
+    },
+    "uk/instruction.tip-ae.m4a": {
+      "lufs": -18.1,
+      "tpDb": -2.0,
+      "ms": 2505,
+      "bytes": 22324,
+      "sha256": "1aebffb37e0994647759fbe83ad2eadb340767b4e2d2c01e3ccaa8370fe44d69",
+      "gainDb": 0.7,
+      "capped": false
+    },
+    "uk/instruction.tip-b.m4a": {
+      "lufs": -18.0,
+      "tpDb": -1.8,
+      "ms": 3805,
+      "bytes": 35667,
+      "sha256": "6b84451da0a68639518543d635b9fcec4529c01a68c1322881b94de7bb60bf9f",
+      "gainDb": 3.3,
+      "capped": false
+    },
+    "uk/instruction.tip-ch.m4a": {
+      "lufs": -18.1,
+      "tpDb": -2.0,
+      "ms": 4920,
+      "bytes": 46541,
+      "sha256": "22724e801fee6e3ca0009d5d58cfff78193c0c5a238bf9de64a06f9a44e93928",
+      "gainDb": 1.5,
+      "capped": false
+    },
+    "uk/instruction.tip-d.m4a": {
+      "lufs": -18.0,
+      "tpDb": -1.7,
+      "ms": 4177,
+      "bytes": 38024,
+      "sha256": "62ada28e4e093b1f3d1d9dd74c835fb3d65919c8aae62998a835755074aaec0f",
+      "gainDb": 2.8,
+      "capped": false
+    },
+    "uk/instruction.tip-dh.m4a": {
+      "lufs": -18.2,
+      "tpDb": -1.9,
+      "ms": 4455,
+      "bytes": 41212,
+      "sha256": "363ddc5e0e12417b041c9bdc8b7d73d550eb513825bc8f510b3853a438f4e58f",
+      "gainDb": 1.7,
+      "capped": false
+    },
+    "uk/instruction.tip-eh.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.7,
+      "ms": 2830,
+      "bytes": 26283,
+      "sha256": "0c290441c683e019191cd5723d37d9d88d8b78d99450083b653e8451fec88fe0",
+      "gainDb": 0.0,
+      "capped": false
+    },
+    "uk/instruction.tip-f.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 3852,
+      "bytes": 34748,
+      "sha256": "827a13842c2221d7e9bad578136cb1b33f8e51d7a795e3af4a6a29b447d873cf",
+      "gainDb": 2.8,
+      "capped": false
+    },
+    "uk/instruction.tip-g.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 4362,
+      "bytes": 41220,
+      "sha256": "91a0d411783d5807c62c3b47b1a370f40a0c7c2cea242a23eb03c560cd10f4f4",
+      "gainDb": 3.2,
+      "capped": false
+    },
+    "uk/instruction.tip-ih.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 3016,
+      "bytes": 26829,
+      "sha256": "0b6e32c7d003721500adf574624bc3c0923acd5bbca2656493cf2dde02addf98",
+      "gainDb": 0.3,
+      "capped": false
+    },
+    "uk/instruction.tip-j.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.0,
+      "ms": 4595,
+      "bytes": 42591,
+      "sha256": "95ef2d40c0af538ffc45525250d0c53c18ff050260a163bbcadb3db98fe99ad5",
+      "gainDb": 2.3,
+      "capped": false
+    },
+    "uk/instruction.tip-k.m4a": {
+      "lufs": -18.2,
+      "tpDb": -1.9,
+      "ms": 4548,
+      "bytes": 42932,
+      "sha256": "9ac9c3524521efed12ef23d7908396f808d0047f7d2033ddcb35e2730e351b8a",
+      "gainDb": 3.1,
+      "capped": false
+    },
+    "uk/instruction.tip-m.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.6,
+      "ms": 3062,
+      "bytes": 28933,
+      "sha256": "c3065196a08d44e5581f3a5a5eb7956a8ed76271d6431e8377f4c8322e926a32",
+      "gainDb": 1.2,
+      "capped": false
+    },
+    "uk/instruction.tip-n.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.7,
+      "ms": 5152,
+      "bytes": 46724,
+      "sha256": "a915e59bc8071ff6ec1f8ec4435e5538d88aba441349d6ca809598302689dee5",
+      "gainDb": 1.8,
+      "capped": false
+    },
+    "uk/instruction.tip-o.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 5105,
+      "bytes": 45880,
+      "sha256": "be4b0d7c749f680bfa34af6d024b44eaeb76689b03d528958099a3f4ad413331",
+      "gainDb": 1.3,
+      "capped": false
+    },
+    "uk/instruction.tip-p.m4a": {
+      "lufs": -18.0,
+      "tpDb": -1.8,
+      "ms": 3480,
+      "bytes": 33347,
+      "sha256": "41d0bc7b088a02f0eb667c557aeb93c77b80c052d1af5a9205eeff2a242a2b02",
+      "gainDb": 2.7,
+      "capped": false
+    },
+    "uk/instruction.tip-s.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 3712,
+      "bytes": 33214,
+      "sha256": "09a377c0baf3906d6aeef62400cd0e26794e1a87e0ec2462924343c5738d5733",
+      "gainDb": 2.6,
+      "capped": false
+    },
+    "uk/instruction.tip-sh.m4a": {
+      "lufs": -17.9,
+      "tpDb": -1.9,
+      "ms": 3712,
+      "bytes": 33708,
+      "sha256": "cf22e5a3bd4416e10ca84bf0676b21cbb9ad979be97c77207460a39e20a18fe4",
+      "gainDb": 2.3,
+      "capped": false
+    },
+    "uk/instruction.tip-t.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.7,
+      "ms": 4362,
+      "bytes": 39826,
+      "sha256": "d7353b6dd98ced251c633c9225007b1df5712021eb0a47e2c6c13af9c55333b1",
+      "gainDb": 2.6,
+      "capped": false
+    },
+    "uk/instruction.tip-th.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.9,
+      "ms": 4641,
+      "bytes": 43833,
+      "sha256": "00c167991fbdf0fb59b181a4fef5c5046abf87d5e04df49bf7d9e992f4f3e410",
+      "gainDb": 1.7,
+      "capped": false
+    },
+    "uk/instruction.tip-uh.m4a": {
+      "lufs": -18.0,
+      "tpDb": -2.0,
+      "ms": 4548,
+      "bytes": 41422,
+      "sha256": "bd4456f1b1f8f371235b3e4ea2eb1bd3e2524f5056873ce1b801552e0d3f3e81",
+      "gainDb": 0.7,
+      "capped": false
+    },
+    "uk/instruction.tip-v.m4a": {
+      "lufs": -18.2,
+      "tpDb": -1.9,
+      "ms": 2969,
+      "bytes": 26892,
+      "sha256": "be50df090b362da8023a4fecb3dff176c37dd9c420bf689f7250bd3245de57ba",
+      "gainDb": 2.4,
+      "capped": false
+    },
+    "uk/instruction.tip-z.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.7,
+      "ms": 2691,
+      "bytes": 25376,
+      "sha256": "6eeeb129b685cfa3582e8a028dbb927c36e8f1425e8f8f983c81bd54c34b0574",
+      "gainDb": 1.9,
       "capped": false
     },
     "uk/instruction.warmup.m4a": {
@@ -11531,6 +12044,15 @@
       "gainDb": 4.0,
       "capped": false
     },
+    "us/instruction.challenge-intro.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.6,
+      "ms": 3854,
+      "bytes": 35600,
+      "sha256": "ad59a11b32e6bef31374bee8d42d8a944a543f3dbf5989536c88638e622fe222",
+      "gainDb": 4.4,
+      "capped": false
+    },
     "us/instruction.check-picture.m4a": {
       "lufs": -18.2,
       "tpDb": -1.7,
@@ -11576,6 +12098,24 @@
       "gainDb": 3.1,
       "capped": false
     },
+    "us/instruction.finale-look.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.6,
+      "ms": 1532,
+      "bytes": 14712,
+      "sha256": "0223c05d0a0a52f21f05fb3c9601b40a50b5f9b0c459616e5e715447dcc98d1e",
+      "gainDb": 1.9,
+      "capped": false
+    },
+    "us/instruction.finale-missing.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.4,
+      "ms": 1532,
+      "bytes": 13517,
+      "sha256": "ac62569c71ff8acf51a8e1cb3c87cb1ebec1b88935b2db3dfc90d29d02231821",
+      "gainDb": 4.3,
+      "capped": false
+    },
     "us/instruction.heart-word.m4a": {
       "lufs": -18.1,
       "tpDb": -1.5,
@@ -11585,6 +12125,42 @@
       "gainDb": 4.3,
       "capped": false
     },
+    "us/instruction.hunt-does.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 1440,
+      "bytes": 13688,
+      "sha256": "c2c6c1835f2d20292e90b9d0807c449426ab15092dab20c356eb84adf77907a6",
+      "gainDb": 3.7,
+      "capped": false
+    },
+    "us/instruction.hunt-listen.m4a": {
+      "lufs": -18.2,
+      "tpDb": -2.1,
+      "ms": 882,
+      "bytes": 8132,
+      "sha256": "a0c525fc9e121ced3aee2beaa239ca8cdc80e947d96630cb14d9584984b7689e",
+      "gainDb": 2.6,
+      "capped": false
+    },
+    "us/instruction.hunt-starts.m4a": {
+      "lufs": -18.1,
+      "tpDb": -2.0,
+      "ms": 1161,
+      "bytes": 10250,
+      "sha256": "a49852ce4f668bcc9bf0884e2d1da1f0f1db16784f1d3347bd911d74b051c9ab",
+      "gainDb": 1.9,
+      "capped": false
+    },
+    "us/instruction.hunt.m4a": {
+      "lufs": -18.0,
+      "tpDb": -1.8,
+      "ms": 4180,
+      "bytes": 38761,
+      "sha256": "5cf54825dcf5e7fb64b6ed490cee21a66113df3e5f63e3bd6fb40a593dc66132",
+      "gainDb": 5.3,
+      "capped": false
+    },
     "us/instruction.label-all-sounds.m4a": {
       "lufs": -18.1,
       "tpDb": -1.9,
@@ -11592,6 +12168,15 @@
       "bytes": 14459,
       "sha256": "989a174fa8736b00a5966c695c79f0b734055081b6559e6536252f5bb6acbcfb",
       "gainDb": 2.5,
+      "capped": false
+    },
+    "us/instruction.label-challenge.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.9,
+      "ms": 1486,
+      "bytes": 12911,
+      "sha256": "ef600ae6b3db79c68a27693b5c6da0766f773ba549f734e6022778b69397ff84",
+      "gainDb": 1.5,
       "capped": false
     },
     "us/instruction.label-check-again.m4a": {
@@ -11610,6 +12195,51 @@
       "bytes": 13603,
       "sha256": "c447e45bcbba87a0c4e68f072f1543c8c5d244b220afc42e32090fc1924a9c90",
       "gainDb": 5.1,
+      "capped": false
+    },
+    "us/instruction.label-close.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 929,
+      "bytes": 7910,
+      "sha256": "dc692e5eec8900787dda01d20efb15251ecd5260ab868b5ae8ff10b7016c1ed7",
+      "gainDb": 1.5,
+      "capped": false
+    },
+    "us/instruction.label-hear-it.m4a": {
+      "lufs": -18.2,
+      "tpDb": -5.0,
+      "ms": 929,
+      "bytes": 8603,
+      "sha256": "e45a538ccdc86b20ba2ce44a212ba33d6b5dda5a4e71662b63e2e3b12b0f68d2",
+      "gainDb": 1.5,
+      "capped": false
+    },
+    "us/instruction.label-hear-story.m4a": {
+      "lufs": -18.1,
+      "tpDb": -2.3,
+      "ms": 1625,
+      "bytes": 15837,
+      "sha256": "3decc06ace9bf003878b63b88749a7ad13c49454b558eaf539940da843777e98",
+      "gainDb": 3.8,
+      "capped": false
+    },
+    "us/instruction.label-hear-tip.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.4,
+      "ms": 1440,
+      "bytes": 13583,
+      "sha256": "8d792c0414bb728831ea283dbb881bace0069e38af88daad927425b867495b08",
+      "gainDb": 4.2,
+      "capped": false
+    },
+    "us/instruction.label-hear-word.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.1,
+      "ms": 1161,
+      "bytes": 11016,
+      "sha256": "598ad4d517093157766e8c8abaadcbb8d35839a1a2e308d41ef91e4141a74b08",
+      "gainDb": 3.3,
       "capped": false
     },
     "us/instruction.label-hop.m4a": {
@@ -11657,6 +12287,24 @@
       "gainDb": 2.6,
       "capped": false
     },
+    "us/instruction.label-next-sound.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.6,
+      "ms": 1161,
+      "bytes": 11312,
+      "sha256": "bd9bc5f71025eab3e357385058b9802a9bf5377f7a46c57aae14d93812ac5fa4",
+      "gainDb": 3.0,
+      "capped": false
+    },
+    "us/instruction.label-no.m4a": {
+      "lufs": -18.0,
+      "tpDb": -5.6,
+      "ms": 743,
+      "bytes": 6514,
+      "sha256": "081e1f5973d12b9179e6e33c6f41eca373fb1c3d5f3d3051fb6f4b71ed4fd178",
+      "gainDb": 0.2,
+      "capped": false
+    },
     "us/instruction.label-previous-page.m4a": {
       "lufs": -18.1,
       "tpDb": -4.7,
@@ -11664,6 +12312,24 @@
       "bytes": 12972,
       "sha256": "e94ffbafa513d2606c26a2ac76e01e374ca46dafaf44dd5ca4585164f2d549e7",
       "gainDb": 4.1,
+      "capped": false
+    },
+    "us/instruction.label-previous-sound.m4a": {
+      "lufs": -18.1,
+      "tpDb": -4.4,
+      "ms": 1300,
+      "bytes": 11644,
+      "sha256": "5db247ac0493de1a8830ed940cb5593c8d512fb1a8cb8b9461106685c76b0b3e",
+      "gainDb": 1.7,
+      "capped": false
+    },
+    "us/instruction.label-read-chunks.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.4,
+      "ms": 1393,
+      "bytes": 12800,
+      "sha256": "9f525cc97e16f2dcf481c23165b2874727c0d44feda4060cc98a8be7c5eecc53",
+      "gainDb": 1.2,
       "capped": false
     },
     "us/instruction.label-read-page.m4a": {
@@ -11709,6 +12375,15 @@
       "bytes": 12317,
       "sha256": "deddd27551787c9a76be520d6ce2dd32cc13f68dc2a0220fb6a861259d6bf5b7",
       "gainDb": 2.8,
+      "capped": false
+    },
+    "us/instruction.label-skip.m4a": {
+      "lufs": -17.9,
+      "tpDb": -3.2,
+      "ms": 836,
+      "bytes": 7993,
+      "sha256": "04fccc4b71f776fbcc206ed29e8821c0bc95262e0140d62e138ba0ced13480d7",
+      "gainDb": 0.0,
       "capped": false
     },
     "us/instruction.label-sounds-again.m4a": {
@@ -11763,6 +12438,15 @@
       "bytes": 7963,
       "sha256": "97505027385c82f50f6e6f642d3f973f41ad7ddbec07f294dc7e58634bb0642e",
       "gainDb": 0.5,
+      "capped": false
+    },
+    "us/instruction.label-yes.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.8,
+      "ms": 836,
+      "bytes": 7666,
+      "sha256": "b16fe923ce0008a9ad2129fe87d1b5067896ce4f0031862c53af187151fed1cd",
+      "gainDb": 2.7,
       "capped": false
     },
     "us/instruction.letters-make-sounds.m4a": {
@@ -12026,6 +12710,24 @@
       "gainDb": 3.3,
       "capped": false
     },
+    "us/instruction.speed-faster.m4a": {
+      "lufs": -17.9,
+      "tpDb": -4.1,
+      "ms": 1068,
+      "bytes": 9931,
+      "sha256": "e530c17f28bdbc7479805218e9e0f5bb4d3b1f803d090fb444f86e843a36f275",
+      "gainDb": -3.2,
+      "capped": false
+    },
+    "us/instruction.speed.m4a": {
+      "lufs": -18.1,
+      "tpDb": -1.9,
+      "ms": 3065,
+      "bytes": 26605,
+      "sha256": "b0b1e99cbe4ee8bac986d4ec59c816aac91568d2d70d4336919776ebfb49f7e2",
+      "gainDb": 2.8,
+      "capped": false
+    },
     "us/instruction.stepping-stones.m4a": {
       "lufs": -18.2,
       "tpDb": -2.0,
@@ -12035,6 +12737,132 @@
       "gainDb": 3.2,
       "capped": false
     },
+    "us/instruction.story-ck-end.m4a": {
+      "lufs": -18.2,
+      "tpDb": -1.6,
+      "ms": 10913,
+      "bytes": 95021,
+      "sha256": "bdd7ebb701e9769f3ab86d0760e79064cfd49514181955e0f7e4799477cd5722",
+      "gainDb": 4.0,
+      "capped": false
+    },
+    "us/instruction.story-double-end.m4a": {
+      "lufs": -18.0,
+      "tpDb": -2.1,
+      "ms": 9149,
+      "bytes": 80517,
+      "sha256": "cfc3a3d0bebdb5d02f395507ed2f35f31139af05f3cf0aa83576f1f00b7de9b2",
+      "gainDb": 4.7,
+      "capped": false
+    },
+    "us/instruction.story-le-end.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.8,
+      "ms": 8635,
+      "bytes": 78309,
+      "sha256": "15989792c4e8b34f0052245af560edab7a804899021b206967a0a3502ea5b1d1",
+      "gainDb": -1.9,
+      "capped": false
+    },
+    "us/instruction.story-lone-e.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.9,
+      "ms": 7102,
+      "bytes": 62712,
+      "sha256": "190282f5d6b1fe6d82d1c2f1b513a2da60246207aa72896913bf119e76552ea1",
+      "gainDb": -2.3,
+      "capped": false
+    },
+    "us/instruction.story-magic-a.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.2,
+      "ms": 8403,
+      "bytes": 75949,
+      "sha256": "9a67fcf6e424709ba3ee860743951a914e55f53df30aa48e786f89d2eae06f49",
+      "gainDb": -1.8,
+      "capped": false
+    },
+    "us/instruction.story-magic-i.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.0,
+      "ms": 8031,
+      "bytes": 71162,
+      "sha256": "47cd6a04248b01e844b92ffc8b39b2d1a141d47d929e03559c815e51c458e107",
+      "gainDb": -1.9,
+      "capped": false
+    },
+    "us/instruction.story-magic-o.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.3,
+      "ms": 8867,
+      "bytes": 78597,
+      "sha256": "774234a3dd69c8e7bbc56bc5ab565e83597b86e5094ac8bd00d4b9900856d586",
+      "gainDb": -1.6,
+      "capped": false
+    },
+    "us/instruction.story-magic-u.m4a": {
+      "lufs": -18.1,
+      "tpDb": -4.3,
+      "ms": 7753,
+      "bytes": 70669,
+      "sha256": "e19e18bca13f0f91562b3915f05951bdbcc82352ae01805510e20e45d1f4bae2",
+      "gainDb": -1.5,
+      "capped": false
+    },
+    "us/instruction.story-qu.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.7,
+      "ms": 9471,
+      "bytes": 85419,
+      "sha256": "d9d572ee79e1615b910cf48f91160b83aaa64bfac8bd9b0eb320d252be0b258a",
+      "gainDb": -1.5,
+      "capped": false
+    },
+    "us/instruction.story-silent-w-k.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.4,
+      "ms": 7938,
+      "bytes": 69077,
+      "sha256": "9570289926a6006ca373942539ef2937f744708b6d8d6cf241564ac938a44e93",
+      "gainDb": -1.6,
+      "capped": false
+    },
+    "us/instruction.story-soft-c.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.5,
+      "ms": 11607,
+      "bytes": 101221,
+      "sha256": "2131222be283dbeff151838f896c3312a044c63a01fe429f1fb342e2d0ba1938",
+      "gainDb": -1.3,
+      "capped": false
+    },
+    "us/instruction.story-soft-g.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.3,
+      "ms": 10353,
+      "bytes": 92149,
+      "sha256": "c5d4de117226b68ef9307b087130aa6eea809f143d3343c00c838b521ee10ba4",
+      "gainDb": -1.6,
+      "capped": false
+    },
+    "us/instruction.story-tch-dge.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.6,
+      "ms": 11096,
+      "bytes": 98478,
+      "sha256": "64e745429dc8beddee84e466112e66a89b4c98d2e045fef4f7bd3ab87cbf9361",
+      "gainDb": -1.5,
+      "capped": false
+    },
+    "us/instruction.story-y-says-i.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.6,
+      "ms": 7102,
+      "bytes": 61848,
+      "sha256": "3b7f9043a25304b051c73577c51f609b30a9bab371da490b792896c43963c37d",
+      "gainDb": -1.2,
+      "capped": false
+    },
     "us/instruction.syllable-chop.m4a": {
       "lufs": -18.0,
       "tpDb": -1.7,
@@ -12042,6 +12870,204 @@
       "bytes": 27971,
       "sha256": "9dd66be8a38aa58c965a251e18f655d03b55af0165b2b1b105bb8bb4f1ca6a42",
       "gainDb": 4.3,
+      "capped": false
+    },
+    "us/instruction.tip-ae.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.4,
+      "ms": 2226,
+      "bytes": 20154,
+      "sha256": "0e2b495a42b68502fc7b6fac52e095ec10c7ae400afaab257944012f494d101d",
+      "gainDb": -2.7,
+      "capped": false
+    },
+    "us/instruction.tip-b.m4a": {
+      "lufs": -18.0,
+      "tpDb": -2.3,
+      "ms": 3898,
+      "bytes": 33093,
+      "sha256": "e0820c5f195c53d49bcf427c50d00e951ad4ebf72305aeaab924356d883df387",
+      "gainDb": -0.7,
+      "capped": false
+    },
+    "us/instruction.tip-ch.m4a": {
+      "lufs": -18.0,
+      "tpDb": -2.9,
+      "ms": 4502,
+      "bytes": 39294,
+      "sha256": "a10ed2aa2556161714fa5c54e967aa6aa142dc26d0828d894bd2d03e01a60ab0",
+      "gainDb": -1.1,
+      "capped": false
+    },
+    "us/instruction.tip-d.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.0,
+      "ms": 4130,
+      "bytes": 35619,
+      "sha256": "e947049c8e3aaf7e7028f9f03863784ba29c369bf51ffa5f9040fbefa1a96e7d",
+      "gainDb": -1.4,
+      "capped": false
+    },
+    "us/instruction.tip-dh.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.3,
+      "ms": 4130,
+      "bytes": 36447,
+      "sha256": "a5da8e6e41f4c260ac131ab24d881005147ea640db201a27197e4c23df575d53",
+      "gainDb": -1.9,
+      "capped": false
+    },
+    "us/instruction.tip-eh.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.9,
+      "ms": 2876,
+      "bytes": 25488,
+      "sha256": "99ef9e34b19932be4fced1d2b21be01262be07791526e452813fec2de989fc49",
+      "gainDb": -2.9,
+      "capped": false
+    },
+    "us/instruction.tip-f.m4a": {
+      "lufs": -18.0,
+      "tpDb": -2.8,
+      "ms": 3805,
+      "bytes": 34044,
+      "sha256": "32fa654bb0c28435ea772cb2771305b985e3c07b23c0ab74a96a34d6551b2173",
+      "gainDb": -1.1,
+      "capped": false
+    },
+    "us/instruction.tip-g.m4a": {
+      "lufs": -18.0,
+      "tpDb": -2.2,
+      "ms": 4502,
+      "bytes": 39300,
+      "sha256": "c243eee0a254c1b70660284887c0cd9a501af2e5f93dcd0e0caa383da123fe3e",
+      "gainDb": -0.7,
+      "capped": false
+    },
+    "us/instruction.tip-ih.m4a": {
+      "lufs": -18.1,
+      "tpDb": -4.7,
+      "ms": 2969,
+      "bytes": 26442,
+      "sha256": "ac12779b5e8e5d8e167ee9add78fc4f8dee0e0f64817340b152e1a8977e023da",
+      "gainDb": -2.5,
+      "capped": false
+    },
+    "us/instruction.tip-j.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.4,
+      "ms": 4362,
+      "bytes": 39491,
+      "sha256": "ce1fb0c868bdde90c2874764c62f10adf5d05086210aedb4c583cb78573315b1",
+      "gainDb": -1.5,
+      "capped": false
+    },
+    "us/instruction.tip-k.m4a": {
+      "lufs": -18.1,
+      "tpDb": -2.4,
+      "ms": 4502,
+      "bytes": 41965,
+      "sha256": "b4c46ed0eaba16696ccf89322497bd7c0144e2a74c9eec25eb3249813ced74cc",
+      "gainDb": -0.8,
+      "capped": false
+    },
+    "us/instruction.tip-m.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.2,
+      "ms": 2783,
+      "bytes": 24311,
+      "sha256": "772147da0fe0b28368212b4688abd2beb22eba865c32c0aa48d2b4e75aac7a01",
+      "gainDb": -1.5,
+      "capped": false
+    },
+    "us/instruction.tip-n.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.6,
+      "ms": 4780,
+      "bytes": 42069,
+      "sha256": "d5739fb3eb5e8d0bf2a3e09ce8e4099de24888b54179ea04cef7aef5e4668d54",
+      "gainDb": -1.6,
+      "capped": false
+    },
+    "us/instruction.tip-o.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.0,
+      "ms": 4827,
+      "bytes": 43442,
+      "sha256": "cb3ae81ec9c7473ae21b4fd09ea3216e58c16d2da79f786eb047db1554dfc648",
+      "gainDb": -2.0,
+      "capped": false
+    },
+    "us/instruction.tip-p.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.1,
+      "ms": 3434,
+      "bytes": 30545,
+      "sha256": "7cd5af786a8414ae2a710e8965def80b8f9de88fc5314c8dbedffaf2d94e204d",
+      "gainDb": -1.5,
+      "capped": false
+    },
+    "us/instruction.tip-s.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.3,
+      "ms": 3619,
+      "bytes": 33032,
+      "sha256": "cd377cf405af0c072cc36e6cdb329591e279ec70964981468fc9a7846e809ef3",
+      "gainDb": -1.2,
+      "capped": false
+    },
+    "us/instruction.tip-sh.m4a": {
+      "lufs": -18.0,
+      "tpDb": -2.8,
+      "ms": 3526,
+      "bytes": 32563,
+      "sha256": "c71e0061d58cb2a2484cc1052b11e3cac00b2254e1a95ae470d44ec1b71eefa7",
+      "gainDb": -0.9,
+      "capped": false
+    },
+    "us/instruction.tip-t.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.0,
+      "ms": 4177,
+      "bytes": 36761,
+      "sha256": "c2b4ac793ac7b9ae25c21ff374edfaabdcc01d9a87723665540d02a0da483e1b",
+      "gainDb": -1.4,
+      "capped": false
+    },
+    "us/instruction.tip-th.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.0,
+      "ms": 4409,
+      "bytes": 38477,
+      "sha256": "9081c85e336ee624c67c3d74f6d186fcbacb4c7d51a0f668b714200e9cf296da",
+      "gainDb": -1.9,
+      "capped": false
+    },
+    "us/instruction.tip-uh.m4a": {
+      "lufs": -18.0,
+      "tpDb": -4.5,
+      "ms": 4409,
+      "bytes": 38778,
+      "sha256": "a4b8b8818db6fe54355208f23e35e95d0fefccad1e89381c04410349557da6f3",
+      "gainDb": -2.1,
+      "capped": false
+    },
+    "us/instruction.tip-v.m4a": {
+      "lufs": -18.1,
+      "tpDb": -3.8,
+      "ms": 2969,
+      "bytes": 26102,
+      "sha256": "aeccca5064c82cda582935f68896ce062479467151e2d0a16b95ed36f1c634ee",
+      "gainDb": -1.6,
+      "capped": false
+    },
+    "us/instruction.tip-z.m4a": {
+      "lufs": -18.0,
+      "tpDb": -3.7,
+      "ms": 2458,
+      "bytes": 22196,
+      "sha256": "eb24245b632e035d681ac85119bf5a651b300d846ff45b59177ef2de3f37167b",
+      "gainDb": -1.5,
       "capped": false
     },
     "us/instruction.warmup.m4a": {

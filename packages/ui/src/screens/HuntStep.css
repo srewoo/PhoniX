@@ -1,0 +1,6 @@
+.hunt__picture { font-size: clamp(5rem, 30vw, 8rem); line-height: 1; padding: var(--space-4) var(--space-8); background: var(--peach); border-radius: var(--radius-card); }
+.hunt__question { margin: 0; font-size: 1.5rem; text-align: center; }
+.hunt__choices { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-6); }
+.hunt__btn { min-width: 8.5rem; min-height: 6rem; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); }
+.hunt__btn--yes { background: var(--mint); }
+.hunt__btn .speak__icon { font-size: 2.5rem; line-height: 1; }

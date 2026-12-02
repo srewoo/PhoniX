@@ -79,6 +79,6 @@ describe('doing the check again after a lesson', () => {
     store.getState().leaveLesson();
     await store.getState().startLesson('w1-u01');
     expect(store.getState().lesson?.checkOnly).toBeUndefined();
-    expect(store.getState().lesson?.step).toBe('meet');
+    expect(store.getState().lesson?.step).toBe('meet'); // a whole lesson, from its first step
   });
 });

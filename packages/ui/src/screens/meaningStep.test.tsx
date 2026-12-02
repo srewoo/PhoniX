@@ -19,7 +19,7 @@ describe('meaning step (polish C3)', () => {
     const lesson = store.getState().lesson!;
     expect(lesson.meaning.length).toBeGreaterThanOrEqual(2);
     expect(lesson.check.filter((r) => r.itemId.startsWith('m:'))).toHaveLength(1);
-    expect(screen.getByRole('list', { name: /step 5 of 6/i })).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: /step 4 of 5/i })).toBeInTheDocument();
   });
   it('shows and says the word; each choice is a written phrase with its own Hear button', async () => {
     const { store, audio, user } = await meaningStep();

@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, type Page } from '@playwright/test';
 
 const RIGHT = '.shell__feedback--right';
@@ -22,10 +24,10 @@ export async function answerUntilRight(page: Page, optionSelector = '.options__i
   throw new Error('No option produced a right answer');
 }
 
-export async function onboard(page: Page): Promise<void> {
+export async function onboard(page: Page, level: 'basic' | 'intermediate' | 'advanced' = 'basic'): Promise<void> {
   await page.goto('/');
   // Click, then assert: check() can race the first render and report "did not change its state".
-  for (const name of [/mint owl/i, /basic/i]) {
+  for (const name of [/mint owl/i, new RegExp(level, 'i')]) {
     const radio = page.getByRole('radio', { name });
     // Retry the click: under parallel load the first click can land before React attaches its handler.
     await expect(async () => {
@@ -51,3 +53,53 @@ export async function passParentGate(page: Page): Promise<void> {
   const keypad = page.getByRole('group', { name: /number keypad/i });
   for (const digit of String(answer)) await keypad.getByRole('button', { name: digit, exact: true }).click();
 }
+
+/** Speed sounds is the first lesson step when the child knows 3+ sounds; it is not scored and takes ~40 s, so tests skip it. */
+export async function skipSpeedSounds(page: Page): Promise<void> {
+  const skip = page.locator('.speed').getByRole('button', { name: 'Skip' });
+  await skip.or(page.getByRole('button', { name: /i am ready to play/i })).first().waitFor();
+  if (await skip.isVisible()) await skip.click();
+}
+
+/**
+ * Test seed: marks every unit before `unitId` as done in the saved progress (IndexedDB, as the app stores it), then
+ * reloads, so a late unit is open on the map. Call after `onboard`; it ends on the map of the (only) profile.
+ */
+export async function unlockThrough(page: Page, unitId: string): Promise<void> {
+  const dir = join(process.cwd(), 'packages/content/src/worlds');
+  const all = readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
+    .flatMap((f) => (JSON.parse(readFileSync(join(dir, f), 'utf8')) as { units: { id: string }[] }).units.map((u) => u.id));
+  const done = all.slice(0, all.indexOf(unitId));
+  await page.evaluate(async (ids) => {
+    const db = await new Promise<IDBDatabase>((res, rej) => { const r = indexedDB.open('phonix'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    const rows = db.transaction('kv').objectStore('kv');
+    const get = (key: string) => new Promise<{ value: unknown } | undefined>((res) => { const r = rows.get(key); r.onsuccess = () => res(r.result); });
+    const profiles = (await get('profiles'))?.value as { id: string }[];
+    const id = profiles[0]?.id ?? '';
+    const unitResults = Object.fromEntries(ids.map((u) => [u, { bestStars: 3, attempts: 1, masteredOn: '2026-11-01' }]));
+    const progress = { schemaVersion: 1, profileId: id, unitResults, srs: {}, playDays: [], lessonsByDay: {}, minutesByDay: {}, stickers: [], owlItems: [], equipped: [], badges: [], wordsRead: 0, gamesPlayed: [], memoryPlayedOn: null };
+    await new Promise<void>((res) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put({ key: `progress:${id}`, value: progress }); t.oncomplete = () => res(); });
+    db.close();
+  }, done);
+  await page.reload();
+  await page.getByRole('button', { name: /mint owl/i }).click();
+}
+
+/** "Does it start with ...?": try yes; if that was the wrong one it is disabled and the other is the answer. Waits for the next round. */
+export async function solveHunt(page: Page): Promise<void> {
+  const picture = page.locator('.hunt__picture');
+  const before = await picture.getAttribute('aria-label');
+  const yes = page.getByRole('button', { name: 'Yes', exact: true });
+  const no = page.getByRole('button', { name: 'No', exact: true });
+  await yes.click();
+  if (await yes.isDisabled() && await no.isEnabled()) await no.click();
+  await page.waitForFunction((was) => document.querySelector('.hunt__picture')?.getAttribute('aria-label') !== was, before, { timeout: 20_000 });
+}
+
+/** Plays the "Does it start with ...?" step through to its end when it is showing (unscored; every unit with pictured consonants has one). */
+export async function finishHunt(page: Page): Promise<void> {
+  const choices = page.locator('.hunt__choices');
+  await choices.or(page.locator('.options--bubble, .stones, .shell')).first().waitFor();
+  for (let i = 0; i < 8 && await choices.isVisible(); i++) await solveHunt(page);
+}
+

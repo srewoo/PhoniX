@@ -43,7 +43,7 @@ test('a World 7 prefix lesson has a meaning step: hear and see the word, pick wh
   await page.getByRole('button', { name: /play un re/i }).click();
   await playLesson(page, { stopAt: '.meaning' });
   await expect(page.locator('.meaning')).toBeVisible();
-  await expect(page.getByRole('list', { name: /step \d of 6/i })).toBeVisible();
+  await expect(page.getByRole('list', { name: /step \d of \d/i })).toBeVisible();
   const word = ((await page.locator('.meaning .word-card').textContent()) ?? '').trim();
   expect(word).toMatch(/^(un|re)[a-z]+$/);
   const phrases = page.locator('.meaning .meaning__phrase');

@@ -1,0 +1,29 @@
+.speed { display: grid; gap: var(--space-6); justify-items: center; }
+.speed__instruction { margin: 0; text-align: center; font-size: var(--text-body); line-height: 1.4; }
+.speed__dots { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+.speed__dots li { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--cocoa); }
+.speed__dots li.is-done { background: var(--cocoa); }
+.speed__dots li.is-now { background: var(--butter); }
+.speed__stage { display: grid; gap: var(--space-4); justify-items: center; align-content: start; min-height: 20rem; width: 100%; }
+.speed__card { display: grid; place-items: center; min-width: min(14rem, 100%); min-height: 12rem; padding: var(--space-6); border-radius: var(--radius-card);
+  background: var(--cream); border: 3px solid var(--cocoa); color: var(--cocoa); font-size: clamp(5rem, 28vw, 9rem); font-weight: 700; line-height: 1; }
+.speed__card--listen { background: var(--butter); }
+.speed__card--blank { border-style: dashed; opacity: 0.5; }
+.speed__big { margin: 0; font-size: var(--text-taught); font-weight: 700; text-align: center; align-self: center; }
+.speed__prompt { margin: 0; font-size: 1.5rem; font-weight: 700; text-align: center; }
+.speed__timer { width: min(14rem, 100%); height: 10px; border: 2px solid var(--cocoa); border-radius: 6px; background: #fff; overflow: hidden; }
+.speed__bar { display: block; width: 100%; height: 100%; background: var(--mint); transform-origin: left; animation: speed-drain linear forwards; }
+@keyframes speed-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+/* No motion: the bar stays full; "Your turn" turning into "Listen" (and the card colour) is the cue instead. */
+@media (prefers-reduced-motion: reduce) { .speed__bar { animation: none; } }
+.speed__controls { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; align-items: center; }
+.speed__speaker { font-size: 0.5em; }
+/* Finale: a row of four sounds, one covered by a dashed "?" card that holds its place. */
+.finale { display: grid; gap: var(--space-6); justify-items: center; width: 100%; }
+.finale__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); list-style: none; padding: 0; margin: 0; width: min(100%, 28rem); }
+.finale__card { display: grid; place-items: center; min-height: 6rem; padding: var(--space-2); border-radius: var(--radius-card); background: var(--cream); border: 3px solid var(--cocoa);
+  color: var(--cocoa); font-size: clamp(2rem, 11vw, 3.5rem); font-weight: 700; line-height: 1; transition: background-color 200ms; }
+.finale__card--covered { border-style: dashed; background: var(--peach); opacity: 0.8; }
+.finale__card--reveal { background: var(--butter); }
+.finale__options--wait { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .finale__card { transition: none; } }

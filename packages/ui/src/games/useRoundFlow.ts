@@ -16,8 +16,11 @@ export interface RoundFlowOptions<R> {
   readonly onWrong?: (round: R) => void;
   /** After the second miss: say the answer, sounding it out. The round advances when this settles. */
   readonly onReveal?: (round: R) => Promise<unknown> | void;
-  /** Right away after a right answer, e.g. say the word now that the child has answered. */
-  readonly onRight?: (round: R) => void;
+  /**
+   * Right away after a right answer, e.g. say the word now that the child has answered. When it returns a promise the next
+   * round waits for it (then NEXT_DELAY_MS), so the line is never cut off by the next round's prompt.
+   */
+  readonly onRight?: (round: R) => Promise<unknown> | void;
 }
 
 function useLatest<T>(value: T) {
@@ -86,9 +89,13 @@ export function useRoundFlow<R extends { readonly itemId: string }>(props: GameP
     }
     t.settling = true;
     setFeedback('right'); audio.sfx('right');
-    handlers.current.onRight?.(round);
-    timer.current = setTimeout(advance, NEXT_DELAY_MS);
-  }, [round, audio, onAnswer, advance, reveal, handlers, timer, replay]);
+    const saying = handlers.current.onRight?.(round);
+    if (!saying) { timer.current = setTimeout(advance, NEXT_DELAY_MS); return; }
+    void (async () => {
+      try { await saying; } catch { /* a failed clip must not stall the game */ }
+      if (alive.current) timer.current = setTimeout(advance, NEXT_DELAY_MS);
+    })();
+  }, [round, audio, onAnswer, advance, reveal, handlers, alive, timer, replay]);
 
   return { round, index, total: rounds.length, feedback, submit, wrongPicks };
 }

@@ -15,5 +15,5 @@ export function GameHost({ gameId, unit, seed }: { readonly gameId: GameId; read
     taughtGraphemes: taughtGraphemesThrough(unit.id), knownWords: knownWordsBefore(unit.id),
   }), [module, unit, seed, level]);
   const onDone = useCallback(() => void advance(), [advance]);
-  return <module.Component rounds={rounds} audio={audio} level={level} onAnswer={answer} onDone={onDone} />;
+  return <module.Component rounds={rounds} audio={audio} level={level} focus={unit.focus} onAnswer={answer} onDone={onDone} />;
 }

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { writeFileSync } from 'node:fs';
-import { passParentGate } from './helpers';
+import { passParentGate, skipSpeedSounds } from './helpers';
 import { gamesSeen, hearClicked, log, note, playLesson } from './lessonBot';
 
 // Slow, exhaustive pass for the antislop Delivery Gate (R-35). Run with: CLICKTHROUGH=1 npx playwright test clickthrough --project=desktop
@@ -91,13 +91,14 @@ test('click through every control of the built web app', async ({ page }) => {
   note('Map finished-unit dot "s a t p, N stars, play again" -> reopens the unit; "Back to the map (lesson)" -> map');
   await expect(page.getByRole('button', { name: /^play i n/i })).toBeVisible();
   await page.getByRole('button', { name: /^play i n/i }).click();
+  await skipSpeedSounds(page);
   await page.getByRole('button', { name: /i am ready to play/i }).click();
   await page.getByRole('button', { name: /back to the map/i }).click();
   await page.getByRole('button', { name: /^play i n/i }).click();
-  // "I am ready to play" moved the lesson from the meet card to game 1 (step 3 of 5); reopening must resume there.
-  await expect(page.getByRole('list', { name: 'Step 3 of 5' })).toBeVisible();
+  // "I am ready to play" moved the lesson from the meet card to game 1 (step 4 of 7: speed sounds first, the sound hunt after the meet card); reopening must resume there.
+  await expect(page.getByRole('list', { name: 'Step 4 of 7' })).toBeVisible();
   await expect(page.getByRole('button', { name: /i am ready to play/i })).toHaveCount(0);
-  note('Back to the map (mid-lesson, after the meet card) then reopening the unit -> resumes at the saved step (step 3 of 5), not the meet card');
+  note('Back to the map (mid-lesson, after the meet card) then reopening the unit -> resumes at the saved step (step 4 of 7, the sound hunt), not the meet card');
   await page.getByRole('button', { name: /back to the map/i }).click();
 
   await playUnits(page, /^basic/i, 12, 'Basic');

@@ -1,3 +1,6 @@
+import { STORY_INSTRUCTIONS } from './stories';
+import { TIP_INSTRUCTIONS } from './tips';
+
 export const INSTRUCTIONS: Readonly<Record<string, string>> = {
   'instruction.sound-pop': 'Listen to the sound. Pop the bubble that makes it.',
   'instruction.sound-slide': 'Tap each sound to slide it in. Blend the sounds together. Which one did you make?',
@@ -10,7 +13,34 @@ export const INSTRUCTIONS: Readonly<Record<string, string>> = {
   'instruction.syllable-chop': 'Tap between the letters to chop the word into beats.',
   'instruction.sentence-train': 'Ride the train. Pick the word that fits the gap.',
   'instruction.warmup': 'Let us wake up our ears.',
+  // Speed sounds: quick review before the warm-up (say the sound, then hear it).
+  'instruction.speed': 'Speed sounds! Say each sound before I do.',
+  'instruction.speed-faster': 'Faster!',
+  'instruction.label-skip': 'Skip',
+  'instruction.label-hear-it': 'Hear it',
+  // Sound hunt: "Does it start with ...?" (the sound itself is played from its own clip).
+  'instruction.hunt': 'Listen to the word. Does it start with the sound? Tap yes or no.',
+  'instruction.hunt-listen': 'Listen.',
+  'instruction.hunt-does': 'Does it start with',
+  'instruction.hunt-starts': 'starts with',
+  'instruction.label-yes': 'Yes',
+  'instruction.label-no': 'No',
+  // Speed sounds finale: which sound is missing?
+  'instruction.finale-look': 'Look at these sounds.',
+  'instruction.finale-missing': 'Which sound is missing?',
+  'instruction.label-next-sound': 'Next sound',
+  'instruction.label-previous-sound': 'Previous sound',
   'instruction.meet': 'Here is a new sound. Tap the card to hear it again.',
+  'instruction.label-hear-tip': 'Hear the tip again',
+  'instruction.label-hear-story': 'Hear the story again',
+  'instruction.label-read-chunks': 'Read it in chunks',
+  ...TIP_INSTRUCTIONS,
+  // End-of-lesson challenge word.
+  'instruction.challenge-intro': 'Here is a challenge word. Tap the sounds, then read it.',
+  'instruction.label-challenge': 'Try the challenge word',
+  'instruction.label-hear-word': 'Hear the word',
+  'instruction.label-close': 'Close',
+  ...STORY_INSTRUCTIONS,
   'instruction.check': 'Show the owl what you know.',
   // Check: what to do in each kind of round (said when the kind of round changes, and by "Hear what to do").
   'instruction.check-sound': 'Listen to the sound. Tap the bubble that makes that sound.',

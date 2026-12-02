@@ -47,6 +47,13 @@ test('full-tab app: onboarding, full screen button, shared progress, no external
   await app.getByRole('button', { name: /play s a t p/i }).click();
   expect(await overflowX()).toBeLessThanOrEqual(0);
   await app.getByRole('button', { name: /i am ready to play/i }).click();
+  // The sound hunt ("Does it start with ...?") comes after the meet card: answer it (a wrong guess disables that button).
+  for (let i = 0; i < 8 && await app.locator('.hunt__choices').isVisible(); i++) {
+    const was = await app.locator('.hunt__picture').getAttribute('aria-label');
+    await app.getByRole('button', { name: 'Yes', exact: true }).click();
+    if (await app.getByRole('button', { name: 'No', exact: true }).isEnabled()) await app.getByRole('button', { name: 'No', exact: true }).click();
+    await app.waitForFunction((w) => document.querySelector('.hunt__picture')?.getAttribute('aria-label') !== w, was, { timeout: 20_000 });
+  }
   await app.locator('.options--bubble').first().waitFor();
   expect(audioLoaded.length).toBeGreaterThan(0);
   expect(await app.evaluate(async () => {

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { graphemeAudioKey, wordAudioKey } from '@phonix/core';
-import { GRAPHEMES } from '@phonix/content';
+import { wordAudioKey } from '@phonix/core';
 import { GameShell } from '../../components/GameShell';
+import { WordWithSoundButtons } from '../../components/SoundButtons';
 import { SpeakButton } from '../../components/SpeakButton';
 import { markClass } from '../marks';
-import { sayAnswer, soundOut } from '../reveal';
+import { sayAnswer, soundKeys, soundOut } from '../reveal';
 import type { GameModule, GameProps } from '../types';
 import { useRoundFlow } from '../useRoundFlow';
 import { buildFishRounds, isFishCorrect, type FishRound } from './logic';
@@ -15,8 +15,7 @@ export { buildFishRounds, isFishCorrect };
 type Flow = ReturnType<typeof useRoundFlow<FishRound>>;
 interface RoundProps { readonly round: FishRound; readonly flow: Flow; readonly props: GameProps<FishRound> }
 
-const soundKeys = (round: FishRound): string[] =>
-  round.word.graphemes.map((id) => GRAPHEMES.get(id)).filter((g) => g !== undefined).map(graphemeAudioKey);
+const roundSoundKeys = (round: FishRound): string[] => soundKeys(round.word.graphemes);
 
 function FishRoundView({ round, flow, props }: RoundProps) {
   const generation = useRef(0);
@@ -29,7 +28,7 @@ function FishRoundView({ round, flow, props }: RoundProps) {
     if (playing.current) return;
     playing.current = true;
     const mine = ++generation.current;
-    for (const key of soundKeys(round)) {
+    for (const key of roundSoundKeys(round)) {
       await props.audio.play(key);
       if (generation.current !== mine) return;
     }
@@ -44,7 +43,8 @@ function FishRoundView({ round, flow, props }: RoundProps) {
   return (
     <>
       <button className="word-card fish" aria-label={`${round.word.text}, tap to sound it out`} onClick={() => void soundOutWord()}>
-        <span className="fish__icon" aria-hidden="true">🐟</span> {round.word.text}
+        <span className="fish__icon" aria-hidden="true">🐟</span>{' '}
+        {props.level === 'advanced' ? round.word.text : <WordWithSoundButtons word={round.word.text} graphemes={round.word.graphemes} focus={props.focus} />}
       </button>
       <div className="row">
         <SpeakButton className={`tile ${mark(true)}`} audio={props.audio} level={props.level} icon="🎣" speak="instruction.label-keep"
@@ -65,7 +65,7 @@ function WordFishing(props: GameProps<FishRound>) {
   const flow = useRoundFlow(props, { onWrong, onRight, onReveal });
   if (!flow.round) return null;
   // Basic children cannot read the fish yet, so its sounds play by themselves after the instruction.
-  const prompt = props.level === 'basic' ? soundKeys(flow.round) : undefined;
+  const prompt = props.level === 'basic' ? roundSoundKeys(flow.round) : undefined;
   return (
     <GameShell instructionKey="instruction.word-fishing" prompt={prompt} index={flow.index} total={flow.total} feedback={flow.feedback} audio={audio} level={props.level}>
       <FishRoundView key={flow.round.itemId} round={flow.round} flow={flow} props={props} />

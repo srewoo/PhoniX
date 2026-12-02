@@ -1,0 +1,43 @@
+/*
+ * Sound buttons: a mark under each sound of a written word. Sizes are in em so the marks follow the word's size.
+ * Live marks keep a finger-sized hit area (--tap-min is bigger on Basic); the drawn shape is the ::before.
+ */
+.sbtn { --sb-hit: calc(var(--tap-min) * 0.75); --sb-col: calc(var(--tap-min) * 0.6);
+  display: inline-grid; column-gap: 0.1em; align-items: end; justify-items: center; line-height: 1; position: relative; vertical-align: baseline; }
+.sbtn--long { --sb-col: 0px; }
+/* Live marks: a hit area of at least 44x44 CSS px at every level (the drawn dot/dash is the ::before and keeps its size).
+   Each mark has its own grid cell (dots and dashes in row 2, arcs in row 3), so the boxes never overlap; in a long word the
+   columns follow the letters (narrower than 44px) and the hit area grows taller instead. */
+.sbtn--live { --sb-hit: max(44px, calc(var(--tap-min) * 0.75)); --sb-col: 44px; }
+.sbtn--live.sbtn--long { --sb-col: 0px; }
+.sbtn__letter--focus { color: var(--sound-focus); font-weight: 700; }
+/* Second cue besides colour: in a word that has focus letters, the others are regular weight and the focus letters stay bold (700,
+   the taught-text weight). Each letter is its own grid cell and marks share its column, so a heavier letter only widens its own column. */
+.sbtn--focused .sbtn__letter:not(.sbtn__letter--focus) { font-weight: 400; }
+.sbtn__letter { min-width: var(--sb-col); text-align: center; }
+.sbtn--static { --sb-col: 0px; --sb-hit: 0.4em; }
+.sbtn__mark { display: flex; align-items: center; justify-content: center; align-self: stretch; justify-self: stretch; min-height: var(--sb-hit);
+  padding: 0; margin: 0; border: 0; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+.sbtn--live .sbtn__mark { cursor: pointer; }
+.sbtn__mark::before { content: ''; display: block; background: currentColor; }
+.sbtn__mark--dot::before { width: max(7px, 0.2em); height: max(7px, 0.2em); border-radius: 50%; }
+.sbtn__mark--dash::before { width: calc(100% - 0.06em); height: max(5px, 0.12em); border-radius: 999px; }
+/* The split-digraph link: same cup-shaped arc as LetterRow, one row below the consonant's own dot. */
+.sbtn__mark--arc { min-height: calc(var(--sb-hit) * 0.8); align-items: flex-start; }
+.sbtn--static .sbtn__mark--arc { min-height: 0.35em; }
+.sbtn__mark--arc::before { width: calc(100% - 0.5em); height: 0.22em; background: transparent; border: max(3px, 0.07em) solid currentColor;
+  border-top: 0; border-radius: 0 0 0.3em 0.3em; }
+.sbtn--live .sbtn__mark:hover, .sbtn__mark.is-lit { background: var(--butter); }
+.sbtn__mark:focus-visible, .sbtn__word:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Tapping the word itself: a see-through button laid over the letters. */
+.sbtn__word { grid-area: 1 / 1 / 2 / -1; align-self: stretch; justify-self: stretch; z-index: 1; padding: 0; margin: 0; border: 0; border-radius: 0.2em;
+  background: transparent; cursor: pointer; }
+/* After the arc rule so arcs get the full hit height too. */
+.sbtn__mark--hit { min-height: 44px; }
+/* Read-in-chunks cover ("finger" over the rest of the word): sits over its chunk's own columns, so nothing reflows. It lifts
+   away when its chunk is read; with reduced motion it just disappears. Covered marks are disabled (and not focusable). */
+.sbtn__cover { z-index: 3; align-self: stretch; justify-self: stretch; display: flex; align-items: center; justify-content: center; min-width: 0; border-radius: 0.25em;
+  background: var(--butter); border: 3px dashed var(--cocoa); box-sizing: border-box; font-size: 0.5em;
+  transition: transform 300ms var(--ease-pop), opacity 300ms, visibility 0s 300ms; }
+.sbtn__cover--off { transform: translateY(-110%); opacity: 0; visibility: hidden; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sbtn__cover { transition: none; } }

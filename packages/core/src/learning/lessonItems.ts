@@ -21,6 +21,10 @@ export interface ItemInput {
   readonly pictures?: ReadonlyMap<string, string>;
   /** Every word taught so far, so due word items from earlier units can be reviewed. */
   readonly wordBank?: ReadonlyMap<string, Word>;
+  /** Every pictured word in the curriculum: the sound hunt (by ear only) may borrow words not taught yet. */
+  readonly pictureBank?: ReadonlyMap<string, Word>;
+  /** Other names a child might give a picture, as first-sound grapheme ids: the hunt drops words that would flip an answer. */
+  readonly pictureAlts?: ReadonlyMap<string, readonly string[]>;
   /** Heart words taught so far (earlier units and this one). */
   readonly heartPool?: readonly string[];
   /** Affix meanings: prefix/suffix units get a meaning step and a meaning item in the check (polish C3). */

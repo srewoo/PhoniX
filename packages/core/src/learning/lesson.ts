@@ -1,12 +1,19 @@
 import { z } from 'zod';
 import type { PickRound } from './rounds';
 import { buildCheck, buildMeaning, buildWarmup, CHECK_SIZE, type ItemInput } from './lessonItems';
+import { pickSpeedSounds } from './speed';
+import { pickHuntRounds, type HuntRound } from './hunt';
 
 export { CHECK_SIZE, type ItemInput };
 
-/** meaning: the morphology meaning round, only in prefix/suffix units (skipped when the lesson has none). */
-export type LessonStep = 'warmup' | 'meet' | 'game1' | 'game2' | 'meaning' | 'check' | 'reward';
-const ORDER: readonly LessonStep[] = ['warmup', 'meet', 'game1', 'game2', 'meaning', 'check', 'reward'];
+/**
+ * speed: quick-fire review of sounds learned so far, not scored (skipped when the lesson has `speed` empty or absent).
+ * hunt: "Does it start with ...?", right after meet; unscored practice, skipped when the lesson has none (older saves, units with no
+ * pictured consonant words, check-only redos).
+ * meaning: the morphology meaning round, only in prefix/suffix units (skipped when the lesson has none).
+ */
+export type LessonStep = 'speed' | 'warmup' | 'meet' | 'hunt' | 'game1' | 'game2' | 'meaning' | 'check' | 'reward';
+const ORDER: readonly LessonStep[] = ['speed', 'warmup', 'meet', 'hunt', 'game1', 'game2', 'meaning', 'check', 'reward'];
 
 export interface AnswerEntry {
   readonly step: LessonStep;
@@ -17,7 +24,11 @@ export interface AnswerEntry {
 export interface LessonState {
   readonly unitId: string;
   readonly step: LessonStep;
+  /** Grapheme ids for the speed-sounds step, in the order shown. Lessons saved before it existed have none. */
+  readonly speed?: readonly string[];
   readonly warmup: readonly PickRound[];
+  /** Rounds for the sound-hunt step (not scored, not logged). Lessons saved before it existed have none. */
+  readonly hunt?: readonly HuntRound[];
   readonly meaning: readonly PickRound[];
   readonly check: readonly PickRound[];
   readonly log: readonly AnswerEntry[];
@@ -33,17 +44,25 @@ export interface LessonState {
 export interface CreateLessonInput extends ItemInput {
   readonly dueItemIds: readonly string[];
   readonly now: number;
+  /** Focus of each unit the child has completed, most recent first: feeds the speed-sounds step. */
+  readonly completedFocus?: readonly (readonly string[])[];
 }
 
 export function createLesson(input: CreateLessonInput): LessonState {
   const warmup = buildWarmup(input.dueItemIds, input);
   const meaning = buildMeaning(input);
+  const check = buildCheck(input, meaning.check);
+  // Picked last so it never changes the rounds the shared rng builds above.
+  const speed = pickSpeedSounds({ currentFocus: input.unit.focus, completedFocus: input.completedFocus ?? [], catalog: input.catalog, rng: input.rng });
+  const hunt = pickHuntRounds({ unit: input.unit, catalog: input.catalog, pictures: input.pictures, wordBank: input.wordBank, pictureBank: input.pictureBank, pictureAlts: input.pictureAlts, rng: input.rng });
   return {
     unitId: input.unit.id,
-    step: warmup.length > 0 ? 'warmup' : 'meet',
+    step: speed.length > 0 ? 'speed' : warmup.length > 0 ? 'warmup' : 'meet',
+    speed,
     warmup,
+    hunt,
     meaning: meaning.step,
-    check: buildCheck(input, meaning.check),
+    check,
     log: [],
     startedAt: input.now,
   };
@@ -67,6 +86,8 @@ export function createCheckRedo(input: ItemInput & { readonly now: number }): Le
 
 export function nextStep(state: LessonState): LessonState {
   let index = Math.min(ORDER.indexOf(state.step) + 1, ORDER.length - 1);
+  if (ORDER[index] === 'warmup' && state.warmup.length === 0) index += 1;
+  if (ORDER[index] === 'hunt' && (state.hunt?.length ?? 0) === 0) index += 1;
   if (ORDER[index] === 'meaning' && state.meaning.length === 0) index += 1;
   return { ...state, step: ORDER[index] as LessonStep };
 }
@@ -85,7 +106,7 @@ export function checkScore(state: LessonState): { correct: number; total: number
   return { correct, total, mastered: total > 0 && correct / total >= 0.8 };
 }
 
-const StepSchema = z.enum(['warmup', 'meet', 'game1', 'game2', 'meaning', 'check', 'reward']);
+const StepSchema = z.enum(['speed', 'warmup', 'meet', 'hunt', 'game1', 'game2', 'meaning', 'check', 'reward']);
 const PickRoundSchema = z.object({
   itemId: z.string(), prompt: z.string(), options: z.array(z.string()), answer: z.string(),
   display: z.enum(['grapheme', 'word', 'picture', 'spoken', 'meaning']),
@@ -94,11 +115,18 @@ const PickRoundSchema = z.object({
   word: z.string().optional(),
   phrases: z.record(z.string(), z.object({ text: z.string(), keys: z.array(z.string()) })).optional(),
 });
+const HuntRoundSchema = z.object({
+  itemId: z.string(), word: z.string(), picture: z.string(), sound: z.string(), first: z.string(), yes: z.boolean(),
+});
 /** Validates a lesson loaded from storage before it is resumed. */
 export const LessonStateSchema = z.object({
   unitId: z.string(),
   step: StepSchema,
+  /** Lessons saved before the speed-sounds step existed have none. */
+  speed: z.array(z.string()).optional(),
   warmup: z.array(PickRoundSchema),
+  /** Lessons saved before the sound-hunt step existed have none. */
+  hunt: z.array(HuntRoundSchema).optional(),
   /** Lessons saved before the meaning step existed have none. */
   meaning: z.array(PickRoundSchema).default([]),
   check: z.array(PickRoundSchema),

@@ -15454,6 +15454,622 @@
         "status": "draft",
         "source": "elevenlabs-draft"
       }
+    },
+    "instruction.label-hear-it": {
+      "us": {
+        "file": "us/instruction.label-hear-it.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-hear-it.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-skip": {
+      "us": {
+        "file": "us/instruction.label-skip.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-skip.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.speed": {
+      "us": {
+        "file": "us/instruction.speed.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.speed.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.speed-faster": {
+      "us": {
+        "file": "us/instruction.speed-faster.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.speed-faster.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-hear-tip": {
+      "us": {
+        "file": "us/instruction.label-hear-tip.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-hear-tip.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.tip-ae": {
+      "us": {
+        "file": "us/instruction.tip-ae.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-ae.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-b": {
+      "us": {
+        "file": "us/instruction.tip-b.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-b.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-ch": {
+      "us": {
+        "file": "us/instruction.tip-ch.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-ch.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-d": {
+      "us": {
+        "file": "us/instruction.tip-d.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-d.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-dh": {
+      "us": {
+        "file": "us/instruction.tip-dh.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-dh.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-eh": {
+      "us": {
+        "file": "us/instruction.tip-eh.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-eh.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-f": {
+      "us": {
+        "file": "us/instruction.tip-f.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-f.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-g": {
+      "us": {
+        "file": "us/instruction.tip-g.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-g.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-ih": {
+      "us": {
+        "file": "us/instruction.tip-ih.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-ih.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-j": {
+      "us": {
+        "file": "us/instruction.tip-j.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-j.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-k": {
+      "us": {
+        "file": "us/instruction.tip-k.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-k.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-m": {
+      "us": {
+        "file": "us/instruction.tip-m.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-m.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-n": {
+      "us": {
+        "file": "us/instruction.tip-n.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-n.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-p": {
+      "us": {
+        "file": "us/instruction.tip-p.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-p.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-s": {
+      "us": {
+        "file": "us/instruction.tip-s.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-s.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-sh": {
+      "us": {
+        "file": "us/instruction.tip-sh.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-sh.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-t": {
+      "us": {
+        "file": "us/instruction.tip-t.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-t.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-th": {
+      "us": {
+        "file": "us/instruction.tip-th.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-th.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-uh": {
+      "us": {
+        "file": "us/instruction.tip-uh.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-uh.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-v": {
+      "us": {
+        "file": "us/instruction.tip-v.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-v.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-z": {
+      "us": {
+        "file": "us/instruction.tip-z.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-z.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.label-read-chunks": {
+      "us": {
+        "file": "us/instruction.label-read-chunks.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-read-chunks.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.finale-look": {
+      "us": {
+        "file": "us/instruction.finale-look.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.finale-look.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.finale-missing": {
+      "us": {
+        "file": "us/instruction.finale-missing.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.finale-missing.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.hunt": {
+      "us": {
+        "file": "us/instruction.hunt.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.hunt.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.hunt-does": {
+      "us": {
+        "file": "us/instruction.hunt-does.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.hunt-does.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.hunt-listen": {
+      "us": {
+        "file": "us/instruction.hunt-listen.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.hunt-listen.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.hunt-starts": {
+      "us": {
+        "file": "us/instruction.hunt-starts.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.hunt-starts.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-next-sound": {
+      "us": {
+        "file": "us/instruction.label-next-sound.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-next-sound.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-no": {
+      "us": {
+        "file": "us/instruction.label-no.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-no.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-yes": {
+      "us": {
+        "file": "us/instruction.label-yes.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-yes.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.challenge-intro": {
+      "us": {
+        "file": "us/instruction.challenge-intro.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.challenge-intro.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-challenge": {
+      "us": {
+        "file": "us/instruction.label-challenge.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-challenge.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-close": {
+      "us": {
+        "file": "us/instruction.label-close.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-close.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-hear-story": {
+      "us": {
+        "file": "us/instruction.label-hear-story.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-hear-story.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-hear-word": {
+      "us": {
+        "file": "us/instruction.label-hear-word.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-hear-word.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.label-previous-sound": {
+      "us": {
+        "file": "us/instruction.label-previous-sound.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.label-previous-sound.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.story-ck-end": {
+      "us": {
+        "file": "us/instruction.story-ck-end.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-ck-end.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.story-double-end": {
+      "us": {
+        "file": "us/instruction.story-double-end.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-double-end.m4a",
+        "status": "draft",
+        "source": "elevenlabs-draft"
+      }
+    },
+    "instruction.story-le-end": {
+      "us": {
+        "file": "us/instruction.story-le-end.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-le-end.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-lone-e": {
+      "us": {
+        "file": "us/instruction.story-lone-e.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-lone-e.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-magic-a": {
+      "us": {
+        "file": "us/instruction.story-magic-a.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-magic-a.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-magic-i": {
+      "us": {
+        "file": "us/instruction.story-magic-i.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-magic-i.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-magic-o": {
+      "us": {
+        "file": "us/instruction.story-magic-o.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-magic-o.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-magic-u": {
+      "us": {
+        "file": "us/instruction.story-magic-u.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-magic-u.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-qu": {
+      "us": {
+        "file": "us/instruction.story-qu.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-qu.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-silent-w-k": {
+      "us": {
+        "file": "us/instruction.story-silent-w-k.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-silent-w-k.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-soft-c": {
+      "us": {
+        "file": "us/instruction.story-soft-c.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-soft-c.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-soft-g": {
+      "us": {
+        "file": "us/instruction.story-soft-g.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-soft-g.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-tch-dge": {
+      "us": {
+        "file": "us/instruction.story-tch-dge.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-tch-dge.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.story-y-says-i": {
+      "us": {
+        "file": "us/instruction.story-y-says-i.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-y-says-i.m4a",
+        "status": "draft"
+      }
+    },
+    "instruction.tip-o": {
+      "us": {
+        "file": "us/instruction.tip-o.m4a",
+        "status": "draft"
+      },
+      "uk": {
+        "file": "uk/instruction.tip-o.m4a",
+        "status": "draft"
+      }
     }
   }
 }

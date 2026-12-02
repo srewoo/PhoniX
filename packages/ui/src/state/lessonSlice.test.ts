@@ -16,10 +16,11 @@ async function ready() {
 }
 
 describe('lesson slice', () => {
-  it('preloads audio, then opens the lesson at meet when nothing is due', async () => {
+  it('preloads audio, then opens a first lesson at the meet card (no speed sounds: nothing taught yet)', async () => {
     const { store, audio } = await ready();
     await store.getState().startLesson('w1-u01');
     expect(audio.preloaded).toContain('phoneme.s');
+    expect(audio.preloaded).not.toContain('instruction.speed');
     expect(store.getState().screen.name).toBe('lesson');
     expect(store.getState().lesson?.step).toBe('meet');
   });
@@ -43,10 +44,10 @@ describe('lesson slice', () => {
   it('resumes the same unit instead of starting over', async () => {
     const { store } = await ready();
     await store.getState().startLesson('w1-u01');
-    await store.getState().advance();
+    await store.getState().advance(); // meet -> the sound hunt (w1-u01 has one)
     store.getState().leaveLesson();
     await store.getState().startLesson('w1-u01');
-    expect(store.getState().lesson?.step).toBe('game1');
+    expect(store.getState().lesson?.step).toBe('hunt');
   });
   it('applies the result and shows the reward when the check finishes', async () => {
     const { store, repo, audio } = await ready();
@@ -64,7 +65,7 @@ describe('lesson slice', () => {
     const { store } = await ready();
     await store.getState().startLesson('w1-u01');
     await Promise.all([store.getState().advance(), store.getState().advance()]);
-    expect(store.getState().lesson?.step).toBe('game1');
+    expect(store.getState().lesson?.step).toBe('hunt'); // one step on (meet -> hunt), not two
   });
   it('applies the result once when advance is called twice at the end of check', async () => {
     const { store, repo, audio } = await ready();

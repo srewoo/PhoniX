@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { onboard } from './helpers';
+import { finishHunt, onboard, skipSpeedSounds } from './helpers';
 
 /** Saves a full-page PNG and fails if the page scrolls sideways at this viewport width. */
 async function shoot(page: Page, path: string): Promise<void> {
@@ -30,10 +30,12 @@ for (const width of [400, 1280]) {
     for (const [name, level, unit] of shots) {
       await page.getByRole('tab', { name: level }).click();
       await page.getByRole('button', { name: unit }).click();
+      await skipSpeedSounds(page);
       await page.getByRole('button', { name: /i am ready to play/i }).waitFor();
       await shoot(page, `docs/screenshots/${width}-${name}-meet.png`);
       await page.getByRole('button', { name: /i am ready to play/i }).click();
-      await expect(page.getByRole('list', { name: /step 3 of 5/i })).toBeVisible();
+      await finishHunt(page);
+      await expect(page.getByRole('list', { name: /step [3-5] of [5-7]/i })).toBeVisible();
       await shoot(page, `docs/screenshots/${width}-${name}-game1.png`);
       await page.getByRole('button', { name: /back to the map/i }).click();
     }

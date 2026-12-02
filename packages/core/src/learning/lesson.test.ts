@@ -12,7 +12,9 @@ const base = { unit, catalog: TEST_CATALOG, taughtGraphemes: ['s', 'a', 't', 'p'
 
 describe('lesson', () => {
   it('skips warm-up when nothing is due', () => {
-    expect(createLesson({ ...base, dueItemIds: [] }).step).toBe('meet');
+    // Nothing completed yet means no speed sounds either: a first lesson opens at the meet card.
+    const s = createLesson({ ...base, dueItemIds: [] });
+    expect(s.step).toBe('meet');
   });
   it('starts with warm-up when items are due', () => {
     const s = createLesson({ ...base, dueItemIds: ['g:i'] });
@@ -27,6 +29,12 @@ describe('lesson', () => {
     const seen = [s.step];
     for (let i = 0; i < 6; i++) { s = nextStep(s); seen.push(s.step); }
     expect(seen).toEqual(['warmup', 'meet', 'game1', 'game2', 'check', 'reward', 'reward']);
+  });
+  it('walks speed first when earlier units taught enough sounds', () => {
+    let s = createLesson({ ...base, dueItemIds: [], completedFocus: [['i', 'p', 's']] });
+    const seen = [s.step];
+    for (let i = 0; i < 3; i++) { s = nextStep(s); seen.push(s.step); }
+    expect(seen).toEqual(['speed', 'meet', 'game1', 'game2']);
   });
   it('scores only the first attempt of each check item', () => {
     let s = createLesson({ ...base, dueItemIds: [] });

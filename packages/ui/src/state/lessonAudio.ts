@@ -1,5 +1,6 @@
 import { graphemeAudioKey, sentenceAudioKey, wordAudioKey, type LessonState, type Unit } from '@phonix/core';
-import { GRAPHEMES } from '@phonix/content';
+import { GRAPHEMES, storyForUnit, storyKey, tipKey, tipsForFocus } from '@phonix/content';
+import { FINALE_MIN } from '../screens/finaleRounds';
 import { CHECK_INSTRUCTION_KEYS } from './checkInstruction';
 
 /** Feedback, teaching and spoken-label clips any lesson can play. */
@@ -11,10 +12,28 @@ const LESSON_EXTRAS = [
   'instruction.label-restart-no',
 ];
 
+/** What the speed-sounds step plays: its instructions and button labels, plus each sound it drills. */
+const SPEED_EXTRAS = ['instruction.speed', 'instruction.speed-faster', 'instruction.label-skip', 'instruction.label-hear-it'];
+
+/** What the sound-hunt step says besides the words and sounds of its rounds. */
+const HUNT_EXTRAS = [
+  'instruction.hunt', 'instruction.hunt-listen', 'instruction.hunt-does', 'instruction.hunt-starts', 'instruction.label-yes', 'instruction.label-no',
+];
+/** What the speed-sounds finale says ("Which sound is missing?"). */
+const FINALE_EXTRAS = ['instruction.finale-look', 'instruction.finale-missing'];
+
+/** The unit's rule story (if any), its example words and the replay control. */
+function storyKeys(unit: Unit): string[] {
+  const story = storyForUnit(unit.id);
+  return story ? [storyKey(story), 'instruction.label-hear-story', ...story.demo.flatMap((d) => [...(d.from ? [wordAudioKey(d.from)] : []), wordAudioKey(d.to)])] : [];
+}
+
 /** Every clip a lesson can need, decoded up front so no first sound is clipped. */
 export function lessonAudioKeys(unit: Unit, lesson: LessonState): string[] {
   const rounds = [...lesson.warmup, ...lesson.meaning, ...lesson.check];
-  const graphemeKeys = [...new Set([...unit.focus, ...unit.words.flatMap((w) => w.graphemes), ...rounds.flatMap((r) => r.sounds ?? [])])]
+  const speed = lesson.speed ?? [];
+  const hunt = lesson.hunt ?? [];
+  const graphemeKeys = [...new Set([...unit.focus, ...speed, ...hunt.flatMap((h) => [h.sound, h.first]), ...unit.words.flatMap((w) => w.graphemes), ...rounds.flatMap((r) => r.sounds ?? [])])]
     .map((id) => GRAPHEMES.get(id)).filter((g) => g !== undefined).map(graphemeAudioKey);
   return [
     ...graphemeKeys,
@@ -27,6 +46,17 @@ export function lessonAudioKeys(unit: Unit, lesson: LessonState): string[] {
     // Meaning rounds say each choice as clips around the base word ("not" + "fair").
     ...rounds.flatMap((r) => Object.values(r.phrases ?? {}).flatMap((p) => p.keys)),
     ...(lesson.meaning.length > 0 ? ['instruction.meaning'] : []),
+    ...(speed.length > 0 ? SPEED_EXTRAS : []),
+    ...(speed.length >= FINALE_MIN ? FINALE_EXTRAS : []),
+    ...hunt.map((h) => wordAudioKey(h.word)),
+    ...(hunt.length > 0 ? HUNT_EXTRAS : []),
+    'instruction.label-next-sound', 'instruction.label-previous-sound',
+    // The end-of-lesson challenge card's spoken lines and labels.
+    'instruction.challenge-intro', 'instruction.label-challenge', 'instruction.label-hear-word', 'instruction.label-close',
+    // "How to say it" tips on the meet card, and the control that says one again.
+    ...tipsForFocus(unit.focus.map((id) => GRAPHEMES.get(id))).flatMap((t) => (t ? [tipKey(t.phoneme)] : [])),
+    'instruction.label-hear-tip', 'instruction.label-read-chunks',
+    ...storyKeys(unit),
     ...unit.games.map((g) => `instruction.${g}`),
     'instruction.warmup', 'instruction.meet', 'instruction.check', ...CHECK_INSTRUCTION_KEYS, ...LESSON_EXTRAS,
   ];

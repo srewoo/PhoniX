@@ -1,9 +1,12 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { Level } from '@phonix/core';
 import { INSTRUCTIONS, PRAISE } from '@phonix/content';
 import type { AudioPort } from '../audio/types';
 import type { Feedback } from '../games/useRoundFlow';
 import { Owl } from './Owl';
+import { usePromptSequence } from './usePromptSequence';
+
+export { PROMPT_GAP_MS } from './usePromptSequence';
 import { useOwlColour } from './owlContext';
 import '../games/games.css';
 import './GameShell.css';
@@ -23,6 +26,14 @@ interface Props {
   readonly prompt?: string | readonly string[];
   /** Said once, before the first instruction ("Show the owl what you know."), when instructions are spoken. */
   readonly intro?: string;
+  /**
+   * Blend-by-ear rounds: play the prompt, pause PROMPT_GAP_MS, play it again, then call `onPrompted` (so the choices can
+   * appear). `onPrompted` also fires if the child's own tap cuts the sequence short, never after a round change or unmount.
+   */
+  readonly repeatPrompt?: boolean;
+  readonly onPrompted?: () => void;
+  /** Changes with the round, so the prompt sequence restarts even when two rounds share the same clips. */
+  readonly roundKey?: string;
   readonly children: ReactNode;
 }
 
@@ -36,35 +47,8 @@ function feedbackText(feedback: Feedback, index: number): string {
   return '';
 }
 
-export function GameShell({ instructionKey, index, total, feedback, audio, level = 'basic', prompt, intro, children }: Props) {
-  const spoken = useRef<string | null>(null);
-  const introduced = useRef(false);
-  const autoInstruction = level !== 'advanced';
-  // A stable string so a new array with the same keys does not replay the prompt.
-  const promptKey = typeof prompt === 'string' ? prompt : prompt?.join('|');
-  useEffect(() => {
-    let live = true;
-    const run = async () => {
-      if (autoInstruction && intro && !introduced.current) {
-        const result = await audio.play(intro);
-        if (!live) return;
-        introduced.current = true;
-        if (result === 'interrupted') return;
-      }
-      if (autoInstruction && spoken.current !== instructionKey) {
-        const result = await audio.play(instructionKey);
-        if (!live) return;
-        spoken.current = instructionKey;
-        // The child tapped something during the instruction; do not talk over the sound they asked for.
-        if (result === 'interrupted') return;
-      }
-      for (const key of promptKey ? promptKey.split('|') : []) {
-        if (!live || (await audio.play(key)) === 'interrupted') return;
-      }
-    };
-    void run();
-    return () => { live = false; };
-  }, [audio, instructionKey, promptKey, autoInstruction, intro]);
+export function GameShell({ instructionKey, index, total, feedback, audio, level = 'basic', prompt, intro, repeatPrompt = false, onPrompted, roundKey, children }: Props) {
+  usePromptSequence({ audio, instructionKey, prompt, intro, autoInstruction: level !== 'advanced', repeatPrompt, roundKey, onPrompted });
   const written = level === 'basic' ? undefined : INSTRUCTIONS[instructionKey];
   const owl = useOwlColour();
   return (

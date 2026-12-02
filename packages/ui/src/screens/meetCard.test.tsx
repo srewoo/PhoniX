@@ -9,6 +9,7 @@ async function meet(unitId: string, level: Level) {
   });
   await app.user.click(await screen.findByRole('button', { name: /ava/i }));
   await act(() => app.store.getState().startLesson(unitId));
+  if (app.store.getState().lesson?.step === 'speed') await act(() => app.store.getState().advance());
   return app;
 }
 
@@ -29,6 +30,8 @@ describe('Meet step (review M7, M2)', () => {
   });
   it('teaches heart words: the tricky part carries a heart, and the word is said', async () => {
     const { audio, user } = await meet('w1-u10', 'basic');
+    // The five-vowel unit shows one sound at a time; the heart words come with the last sound.
+    for (let i = 0; i < 4; i++) await user.click(await screen.findByRole('button', { name: /next sound/i }));
     const the = await screen.findByRole('button', { name: /heart word the/i });
     expect(the.querySelectorAll('.heart__tricky')).toHaveLength(1);
     expect(the.querySelector('.heart__tricky')?.textContent).toContain('e');

@@ -6,6 +6,8 @@
   --mint: #BFE3CF;
   --coral: #E07A5F;   /* the one accent: primary action only */
   --cocoa: #3D2C2E;   /* text, never pure black */
+  /* Colour of the unit's focus sound inside words: 40% coral + 60% cocoa, mixed from the two palette tokens. AA text (>= 4.5:1) on cream, peach, butter and mint. */
+  --sound-focus: #7E4B42;
   --focus: #2F6F73;   /* deep teal ring, distinct from the palette so focus is unmistakable */
   --radius-card: 20px;
   --radius-control: 16px;

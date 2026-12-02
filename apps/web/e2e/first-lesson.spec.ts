@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { answerUntilRight, onboard } from './helpers';
+import { answerUntilRight, finishHunt, onboard, skipSpeedSounds } from './helpers';
 import { playLesson } from './lessonBot';
 
 const ORIGIN = 'http://localhost:4173';
@@ -13,7 +13,9 @@ test('a new explorer completes the first lesson and earns a sticker', async ({ p
 
   await onboard(page);
   await page.getByRole('button', { name: /play s a t p/i }).click();
+  await skipSpeedSounds(page);
   await page.getByRole('button', { name: /i am ready to play/i }).click();
+  await finishHunt(page); // "Does it start with ...?" comes right after the meet card
 
   // Game 1: Sound Pop
   await page.locator('.options--bubble').first().waitFor();

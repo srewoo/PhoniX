@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { onboard, passParentGate } from './helpers';
+import { onboard, passParentGate, skipSpeedSounds } from './helpers';
 
 const axe = (page: Parameters<typeof onboard>[0]) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -18,6 +18,7 @@ test('map has no axe violations', async ({ page }) => {
 test('meet card has no axe violations', async ({ page }) => {
   await onboard(page);
   await page.getByRole('button', { name: /play s a t p/i }).click();
+  await skipSpeedSounds(page);
   await page.getByRole('button', { name: /i am ready to play/i }).waitFor();
   expect((await axe(page)).violations).toEqual([]);
 });

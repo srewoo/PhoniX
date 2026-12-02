@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
-import { graphemeAudioKey, wordAudioKey, type Level, type PickRound } from '@phonix/core';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { wordAudioKey, type Level, type PickRound } from '@phonix/core';
 import type { AudioPort } from '../audio/types';
 import type { Mark } from '../components/OptionGrid';
 import { GRAPHEMES, heartShown } from '@phonix/content';
@@ -7,8 +7,9 @@ import { GameShell } from '../components/GameShell';
 import { OptionGrid } from '../components/OptionGrid';
 import { RestartCheck } from './RestartCheck';
 import { Grapheme, graphemeLabel } from '../components/GraphemeLabel';
+import { WordWithSoundButtons } from '../components/SoundButtons';
 import { marksFor } from '../games/marks';
-import { REVEAL_INTRO, sayAnswer, sayKeys, soundOut } from '../games/reveal';
+import { REVEAL_INTRO, sayAnswer, sayKeys, soundKeys, soundOut } from '../games/reveal';
 import { useRoundFlow } from '../games/useRoundFlow';
 import { useApp, useDeps } from '../state/AppProvider';
 import { MeaningOptions } from './MeaningOptions';
@@ -20,16 +21,22 @@ const label = (r: PickRound, id: string): string => {
 };
 
 /** Grapheme options are drawn (a split digraph as vowel, gap, e) and named by their spoken form. */
-const optionOf = (r: PickRound, id: string) => (r.display === 'grapheme'
-  ? { id, label: <Grapheme id={id} />, ariaLabel: graphemeLabel(id) }
-  : { id, label: label(r, id), ariaLabel: r.display === 'picture' ? id : undefined });
+const optionOf = (r: PickRound, id: string, level: Level) => {
+  if (r.display === 'grapheme') return { id, label: <Grapheme id={id} />, ariaLabel: graphemeLabel(id) };
+  // Words to read carry static sound buttons below Advanced (the whole card is the tap target); heart words are not decodable.
+  // Never the focus colour: on a choice it can give the answer away (the one coloured card is the new sound).
+  if (r.display === 'word' && level !== 'advanced' && !r.itemId.startsWith('h:')) {
+    return { id, label: <WordWithSoundButtons word={id} />, ariaLabel: id };
+  }
+  return { id, label: label(r, id), ariaLabel: r.display === 'picture' ? id : undefined };
+};
 
 /** What to say on the second miss: a sound is said, a word is sounded out then said. */
 export const answerOf = (r: PickRound) =>
   (r.display === 'grapheme' ? { sounds: [r.answer] } : { sounds: r.sounds, word: r.answer });
 
 /** Basic picture and spoken items test blending by ear: they play the separate sounds, never the whole word first. */
-const blendsByEar = (r: PickRound): boolean => (r.display === 'picture' || r.display === 'spoken') && (r.sounds?.length ?? 0) > 0;
+export const blendsByEar = (r: PickRound): boolean => (r.display === 'picture' || r.display === 'spoken') && (r.sounds?.length ?? 0) > 0;
 
 const phraseOf = (r: PickRound): readonly string[] => r.phrases?.[r.answer]?.keys ?? [];
 
@@ -39,9 +46,7 @@ async function revealMeaning(audio: AudioPort, r: PickRound): Promise<void> {
   await sayKeys(audio, phraseOf(r));
 }
 
-const promptOf = (r: PickRound): string | readonly string[] => (blendsByEar(r)
-  ? (r.sounds ?? []).map((id) => GRAPHEMES.get(id)).filter((g) => g !== undefined).map(graphemeAudioKey)
-  : r.prompt);
+const promptOf = (r: PickRound): string | readonly string[] => (blendsByEar(r) ? soundKeys(r.sounds ?? []) : r.prompt);
 
 type ChoiceProps = { readonly round: PickRound; readonly audio: AudioPort; readonly level: Level; readonly marks: Readonly<Record<string, Mark>>;
   readonly disabled: boolean; readonly onPick: (id: string) => void };
@@ -50,8 +55,21 @@ type ChoiceProps = { readonly round: PickRound; readonly audio: AudioPort; reado
 function Choices({ round, audio, level, marks, disabled, onPick }: ChoiceProps) {
   if (round.display === 'spoken') return <SpokenOptions options={round.options} audio={audio} level={level} marks={marks} disabled={disabled} onPick={onPick} />;
   if (round.display === 'meaning') return <MeaningOptions round={round} audio={audio} level={level} marks={marks} disabled={disabled} onPick={onPick} />;
-  return <OptionGrid variant={round.display === 'grapheme' ? 'bubble' : 'card'} options={round.options.map((id) => optionOf(round, id))}
+  return <OptionGrid variant={round.display === 'grapheme' ? 'bubble' : 'card'} options={round.options.map((id) => optionOf(round, id, level))}
     marks={marks} onPick={onPick} disabled={disabled} />;
+}
+
+/**
+ * Keeps the choices' layout (so nothing jumps when they appear) but hides them from sight, taps, keys and screen readers
+ * until the sounds have been heard twice.
+ */
+function HiddenWhile({ hidden, children }: { readonly hidden: boolean; readonly children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (hidden) box.current?.setAttribute('inert', '');
+    else box.current?.removeAttribute('inert');
+  }, [hidden]);
+  return <div ref={box} className={hidden ? 'pick__wait' : 'pick__choices'} aria-hidden={hidden || undefined} data-waiting={hidden || undefined}>{children}</div>;
 }
 
 interface PickStepProps {
@@ -79,20 +97,26 @@ export function PickStep({ rounds, instructionKey, intro, onRestart }: PickStepP
     if (blendsByEar(r)) void audio.play(wordAudioKey(r.answer));
     if (r.display === 'meaning') void sayKeys(audio, phraseOf(r)); // a right meaning is said back
   }, [audio]);
+  // Blend-by-ear rounds hide their choices until the sounds have played twice (see GameShell `repeatPrompt`).
+  const [readyFor, setReadyFor] = useState<string | null>(null);
   const flow = useRoundFlow({ rounds, audio, level, onAnswer: answer, onDone }, { onWrong, onReveal, onRight });
   const round = flow.round;
   if (!round) return null;
   const marks = marksFor(flow.wrongPicks, flow.feedback, round.answer);
   const locked = flow.feedback === 'right' || flow.feedback === 'reveal';
   const pick = (id: string) => flow.submit(id === round.answer, id);
+  const ear = blendsByEar(round);
+  const waiting = ear && readyFor !== round.itemId;
   return (
-    <GameShell instructionKey={typeof instructionKey === 'string' ? instructionKey : instructionKey(round)} intro={intro} prompt={promptOf(round)} index={flow.index} total={flow.total} feedback={flow.feedback} audio={audio} level={level}>
+    <GameShell instructionKey={typeof instructionKey === 'string' ? instructionKey : instructionKey(round)} intro={intro} prompt={promptOf(round)} repeatPrompt={ear} roundKey={round.itemId} onPrompted={() => setReadyFor(round.itemId)} index={flow.index} total={flow.total} feedback={flow.feedback} audio={audio} level={level}>
       {round.display !== 'meaning' && (
-        <button className="big-listen" onClick={() => void hear(round)}>
+        <button className="big-listen" disabled={waiting} onClick={() => void hear(round)}>
           {level === 'basic' && <span aria-hidden="true">👂 </span>}{blendsByEar(round) ? 'Hear the sounds again' : 'Hear it again'}
         </button>
       )}
-      <Choices key={round.itemId} round={round} audio={audio} level={level} marks={marks} disabled={locked} onPick={pick} />
+      <HiddenWhile hidden={waiting}>
+        <Choices key={round.itemId} round={round} audio={audio} level={level} marks={marks} disabled={locked} onPick={pick} />
+      </HiddenWhile>
       {onRestart && <RestartCheck audio={audio} level={level} onRestart={onRestart} />}
     </GameShell>
   );

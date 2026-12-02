@@ -1,6 +1,6 @@
 # PhoniX
 
-PhoniX is a phonics app for children aged 4 to 12. A child picks an owl, chooses a starting level (Basic, Intermediate or Advanced) and works through short lessons: meet a sound or spelling pattern, play two small games, then a five question check. Finished lessons earn stickers, owl clothes and badges. A grown-ups area (behind a hold-and-answer gate) shows progress, settings and data controls.
+PhoniX is a phonics app for children aged 4 to 12. A child picks an owl, chooses a starting level (Basic, Intermediate or Advanced) and works through short lessons: review earlier sounds, meet a sound or spelling pattern, play two small games, then a five question check (see "How a lesson teaches" below). Finished lessons earn stickers, owl clothes and badges. A grown-ups area (behind a hold-and-answer gate) shows progress, settings and data controls.
 
 It ships as one web app that runs in three places:
 
@@ -9,6 +9,23 @@ It ships as one web app that runs in three places:
 - an Android app (`apps/android`, a Capacitor wrapper around the same web bundle)
 
 The 76 units are split over 8 worlds: Basic (worlds 1 to 3), Intermediate (worlds 4 to 6) and Advanced (worlds 7 and 8). A child can switch level at any time.
+
+## How a lesson teaches
+
+The teaching methods follow common UK synthetic phonics practice. The wording, characters and stories are original.
+
+| Step | What happens | When it appears |
+|---|---|---|
+| Speed sounds | A quick flash of letter sounds already taught: the child says each one, then hears it. A second, faster pass follows, then "Which sound is missing?" (four sounds are shown, one is hidden). Not scored; Skip ends it. | From the second lesson, when 3 or more sounds have been taught (the finale needs 4). Not in worlds 7 and 8, which teach word parts and sentences. |
+| Warm-up | A few spaced-repetition review questions. | When items are due. |
+| Meet | The new sound or pattern. Words carry **sound buttons**: a dot under each single-letter sound and a dash under a multi-letter sound (sh, igh); tap one to hear it. The unit's focus spelling is coloured and bold. Longer words have **Read it in chunks** (the end is covered, then uncovered: st, op, stop). Easily confused sounds have a **how-to-say-it tip** ("hand on your throat: buzz or no buzz?"). Spelling rules have a short **rule story** with before/after words (cap → cape). Units with more than 4 sounds show one sound at a time. | Every lesson. Sound buttons, colour and chunks at Basic and Intermediate. |
+| Sound hunt | "Does it start with /p/?" picture questions, answered Yes or No, to practise hearing the first sound. Not scored. | Units in worlds 1 to 3 whose consonant starts enough pictured words. |
+| Two games | The unit's games. | Every lesson. |
+| Meaning | Prefix and suffix meanings. | World 7 units that have them. |
+| Check | Five scored questions. Blending questions say the sounds twice before the choices appear. The focus colour is off here so it cannot give away answers. | Every lesson; can be restarted (with an "Are you sure?" step) or redone from the reward screen. |
+| Reward | Stars (the saved best), stickers, and an optional **challenge word**: a harder word to read with sound buttons, checked with "Hear the word". | After a full lesson; the challenge word at Basic and Intermediate. |
+
+Where the pieces live: `packages/core/src/learning/` (`speed`, `hunt`, `challenge` and the lesson step order in `lesson.ts`), `packages/content/src/` (`tips.ts`, `stories.ts`, `chunks.ts`) and `packages/ui/src/` (`components/SoundButtons.tsx`, screens and games).
 
 ## Privacy: what is actually implemented
 
@@ -129,6 +146,11 @@ npx vitest run packages/content packages/core/src/curriculum
 ```
 
 If you add words, regenerate their audio (`npm run audio:generate`) so the clips exist.
+
+- **Pictures** (`picture` on a word) also feed the sound hunt: a consonant unit gets a hunt only when enough pictured words start with its sound. `packages/content/src/huntSweep.test.ts` lists which units must have one.
+- **Tips** (`tips.ts`) are attached by phoneme, so every spelling of a sound gets its tip. **Rule stories** (`stories.ts`) are attached by unit; their before/after words must have word clips.
+- **Chunks** (`chunks.ts`) are computed, not authored: words with 4 or more graphemes split at stored syllables or at onset and rime.
+- New spoken lines go in `instructions.ts`; `npm run audio:generate` makes placeholder clips, then render them with ElevenLabs (`packages/audio/README.md`).
 
 ## Licences
 

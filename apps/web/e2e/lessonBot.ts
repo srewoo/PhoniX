@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { GRAPHEMES } from '../../../packages/content/src/graphemes';
 import { graphemeName } from '../../../packages/core/src/curriculum/display';
 import { spell } from '../../../packages/core/src/curriculum/spell';
+import { solveHunt } from './helpers';
 
 const RIGHT = '.shell__feedback--right';
 const AGAIN = '.shell__feedback--again';
@@ -146,8 +147,13 @@ export async function playLesson(page: Page, opts: { readonly stopAt?: string } 
     if (await finished.isVisible()) return;
     // stopAt: hand control back to the test as soon as this screen shows (e.g. '.meaning').
     if (opts.stopAt && await page.locator(opts.stopAt).first().isVisible()) return;
-    const ready = page.getByRole('button', { name: /i am ready to play/i });
+    // Speed sounds (not scored, ~40 s of timed pauses): the bot skips it.
+    const skip = page.locator('.speed').getByRole('button', { name: 'Skip' });
+    if (await skip.isVisible()) { await skip.click(); continue; }
+    // Meet card: crowded units show one sound at a time ("Next sound"), the last one has the continue button.
+    const ready = page.getByRole('button', { name: /i am ready to play|next sound/i });
     if (await ready.isVisible()) { await exerciseMeet(page); await ready.click(); continue; }
+    if (await page.locator('.hunt__choices').isVisible()) { await solveHunt(page); continue; }
     let acted = false;
     for (const [name, probe, run] of SOLVERS) {
       if (await page.locator(probe).first().isVisible()) {
