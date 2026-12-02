@@ -11,7 +11,7 @@ import { PHONEME_SCRIPT_HINT, sayInput } from './say-input';
 
 const run = promisify(execFile);
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'audio');
-const MANIFEST_PATH = join(ROOT, 'manifest.json');
+const MANIFEST_PATH = join(ROOT, 'clips.json');
 const VOICES: Record<Accent, string> = { us: 'Samantha', uk: 'Daniel' };
 const NORMALIZE_SCRIPT = join(dirname(fileURLToPath(import.meta.url)), 'normalize-loudness.py');
 const FORCE = process.argv.includes('--force');

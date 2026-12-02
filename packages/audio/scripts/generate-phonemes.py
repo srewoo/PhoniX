@@ -31,7 +31,7 @@ import loudness  # noqa: E402
 import recipes  # noqa: E402
 
 AUDIO = HERE.parent / "public" / "audio"
-MANIFEST = AUDIO / "manifest.json"
+MANIFEST = AUDIO / "clips.json"
 SOURCE = "kokoro-draft"
 VOICES = {"us": "af_heart", "uk": "bf_emma"}
 REFERENCE_WORDS = 60  # word clips sampled per accent to set the phoneme loudness

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { ManifestSchema } from '../src/manifest';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const manifest = ManifestSchema.parse(JSON.parse(readFileSync(join(here, '..', 'public', 'audio', 'manifest.json'), 'utf8')));
+const manifest = ManifestSchema.parse(JSON.parse(readFileSync(join(here, '..', 'public', 'audio', 'clips.json'), 'utf8')));
 
 const drafts = Object.entries(manifest.clips).flatMap(([key, clip]) =>
   (['us', 'uk'] as const).filter((a) => clip[a]?.status === 'draft').map((a) => ({ key, accent: a })));

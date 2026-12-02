@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE))
 import loudness  # noqa: E402
 
 AUDIO = loudness.PKG / "public" / "audio"
-MANIFEST = AUDIO / "manifest.json"
+MANIFEST = AUDIO / "clips.json"
 WORKERS = 6
 
 

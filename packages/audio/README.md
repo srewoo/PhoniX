@@ -1,6 +1,6 @@
 # @phonix/audio
 
-The audio manifest (`public/audio/manifest.json`), the clips it points to, and the scripts that make them.
+The audio manifest (`public/audio/clips.json`), the clips it points to, and the scripts that make them.
 
 | Clips | Made by | Status |
 |---|---|---|
@@ -113,7 +113,7 @@ replaced recording); if a normalized clip truly needs different treatment, re-re
 
 1. Record the clip as AAC in an `.m4a` file, trimmed, about the same loudness as the word clips.
 2. Overwrite the file, for example `public/audio/us/phoneme.s.m4a`.
-3. In `public/audio/manifest.json`, set that clip's `status` to `"studio"` and its `source` to `"studio"`.
+3. In `public/audio/clips.json`, set that clip's `status` to `"studio"` and its `source` to `"studio"`.
 4. Run `npm run loudness -w @phonix/audio` to record its measured level in `loudness.json` (it is measured, never
    modified; `src/loudness.test.ts` fails on a changed file until you do). Studio clips are not normalized: record
    them at about -18 LUFS, true peak under -1.5 dBTP.

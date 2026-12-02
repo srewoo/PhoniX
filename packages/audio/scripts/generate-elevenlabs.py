@@ -41,7 +41,7 @@ import loudness  # noqa: E402
 
 REPO = HERE.parents[2]
 AUDIO = HERE.parent / "public" / "audio"
-MANIFEST = AUDIO / "manifest.json"
+MANIFEST = AUDIO / "clips.json"
 REVIEW = HERE.parent / "elevenlabs-review.json"
 SOURCE = "elevenlabs-draft"
 API = "https://api.elevenlabs.io/v1"

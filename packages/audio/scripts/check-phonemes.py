@@ -76,7 +76,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--json", help="write per-clip results here")
     args = parser.parse_args()
-    manifest = json.loads((AUDIO / "manifest.json").read_text("utf8"))
+    manifest = json.loads((AUDIO / "clips.json").read_text("utf8"))
     keys = sorted(k for k in manifest["clips"] if k.startswith("phoneme."))
     whisper, phones = Transcriber("base"), PhoneRecognizer()
     rows, failures = [], 0

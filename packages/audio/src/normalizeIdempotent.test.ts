@@ -29,7 +29,7 @@ function setup(): void {
     expect(spawnSync('ffmpeg', args).status).toBe(0);
     clips[key] = { us: { file, status: 'draft' } };
   }
-  writeFileSync(join(root, 'public', 'audio', 'manifest.json'), JSON.stringify({ version: 1, clips }));
+  writeFileSync(join(root, 'public', 'audio', 'clips.json'), JSON.stringify({ version: 1, clips }));
 }
 
 const run = (...args: string[]) =>

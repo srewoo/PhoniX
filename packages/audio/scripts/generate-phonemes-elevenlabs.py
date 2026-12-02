@@ -45,7 +45,7 @@ import dsp  # noqa: E402
 import loudness  # noqa: E402
 
 AUDIO = HERE.parent / "public" / "audio"
-MANIFEST = AUDIO / "manifest.json"
+MANIFEST = AUDIO / "clips.json"
 SR = 24_000
 MIN_VOWEL_S = 0.12
 MIN_MS = 150

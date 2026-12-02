@@ -6,7 +6,7 @@ import {
   AFFIX_MEANINGS, allUnits, GRAPHEMES, heartWordsThrough, knownWordsBefore, pictureBank, picturesThrough, taughtGraphemesThrough, wordBankThrough,
 } from './index';
 
-const clips = (JSON.parse(readFileSync(resolve(__dirname, '../../audio/public/audio/manifest.json'), 'utf8')) as { clips: Record<string, unknown> }).clips;
+const clips = (JSON.parse(readFileSync(resolve(__dirname, '../../audio/public/audio/clips.json'), 'utf8')) as { clips: Record<string, unknown> }).clips;
 const hasAudio = (text: string) => `word.${text}` in clips;
 
 describe('challenge word over the whole curriculum', () => {

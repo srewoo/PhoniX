@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import '@phonix/core'; // side effect: core sets zod jitless (no CSP-violating eval probe) before this file parses at import time
 import type { Accent } from '@phonix/core';
-import raw from '../public/audio/manifest.json';
+import raw from '../public/audio/clips.json';
 
 const ClipSchema = z.object({
   file: z.string().regex(/^(us|uk)\/[a-z0-9.\-]+\.m4a$/),

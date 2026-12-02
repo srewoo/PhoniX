@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { allUnits, INSTRUCTIONS, RULE_STORIES, SOUND_TIPS, storyForUnit, storyKey } from './index';
 
-const clips = (JSON.parse(readFileSync(resolve(__dirname, '../../audio/public/audio/manifest.json'), 'utf8')) as { clips: Record<string, unknown> }).clips;
+const clips = (JSON.parse(readFileSync(resolve(__dirname, '../../audio/public/audio/clips.json'), 'utf8')) as { clips: Record<string, unknown> }).clips;
 
 describe('rule stories', () => {
   it('cover magic e, soft c and g, ck, tch/dge, le, qu, y, wr/kn and double letters', () => {
