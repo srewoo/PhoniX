@@ -5,7 +5,7 @@ import {
   taughtGraphemesThrough, wordBankThrough, worldsForLevel,
 } from './index';
 
-const EXPECTED_WORLD_IDS = [1, 2, 3, 4, 5, 6, 7, 8];
+const EXPECTED_WORLD_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 const REQUIRE_ALL = true;
 
 describe('curriculum content', () => {
@@ -39,8 +39,8 @@ describe('curriculum content', () => {
       for (const key of [m.before, m.after].filter((k) => k !== undefined)) expect(INSTRUCTIONS[key as string], key).toBeTruthy();
     }
   });
-  it('has 76 units and two advanced worlds', () => {
-    expect(allUnits().length).toBe(76);
+  it('has 80 units (4 in Listening Land, 76 that teach letters) and two advanced worlds', () => {
+    expect(allUnits().length).toBe(80);
     expect(worldsForLevel('advanced').map((w) => w.id)).toEqual([7, 8]);
   });
   it('has globally unique unit ids', () => {
@@ -49,14 +49,14 @@ describe('curriculum content', () => {
   });
   it('finds units and filters by level', () => {
     expect(findUnit('w1-u01')?.world.id).toBe(1);
-    expect(worldsForLevel('basic').map((w) => w.id)).toEqual([1, 2, 3].filter((id) => EXPECTED_WORLD_IDS.includes(id)));
+    expect(worldsForLevel('basic').map((w) => w.id)).toEqual([0, 1, 2, 3].filter((id) => EXPECTED_WORLD_IDS.includes(id)));
   });
   it('lists words taught before a unit', () => {
     expect(knownWordsBefore('w1-u01')).toEqual([]);
     expect(knownWordsBefore('w1-u02')).toContain('sat');
   });
   it('every underscore in a title, rule or page is a split digraph the display helper draws (polish C2)', () => {
-    const texts = WORLDS.flatMap((w) => [w.title, w.storybook.title, ...w.storybook.pages.map((p) => p.text),
+    const texts = WORLDS.flatMap((w) => [w.title, w.storybook?.title ?? '', ...(w.storybook?.pages ?? []).map((p) => p.text),
       ...w.units.flatMap((u) => [u.title, u.rule ?? ''])]);
     expect(texts.filter((t) => plainText(t).includes('_'))).toEqual([]);
   });

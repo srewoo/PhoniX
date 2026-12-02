@@ -13,6 +13,5 @@ export function completedFocus(progress: Pick<ProfileProgress, 'unitResults' | '
   const strays = allUnits().map((r) => r.unit.id).filter((id) => done(id) && !known.has(id)).reverse();
   return [...new Set([...byCompletion, ...strays])]
     .map((id) => findUnit(id)?.unit.focus)
-    .filter((focus) => focus !== undefined)
-    .map((focus) => [...focus]);
+    .flatMap((focus) => (focus && focus.length > 0 ? [[...focus]] : [])); // Listening Land units teach no sounds
 }

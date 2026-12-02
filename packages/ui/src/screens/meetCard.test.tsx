@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { act, screen, waitFor } from '@testing-library/react';
 import type { Level } from '@phonix/core';
 import { renderApp } from '../test/harness';
+import { pictureSrc } from '@phonix/content';
 
 async function meet(unitId: string, level: Level) {
   const app = await renderApp(undefined, {
@@ -21,7 +22,7 @@ describe('Meet step (review M7, M2)', () => {
     const { audio } = await meet('w1-u02', 'basic');
     await waitFor(() => expect(teaching(audio.played)).toHaveLength(5));
     expect(teaching(audio.played)).toEqual(['instruction.letters-make-sounds', 'phoneme.ih', 'word.pin', 'phoneme.n', 'word.pin']);
-    expect(screen.getAllByText('📌').length).toBeGreaterThan(0);
+    expect(document.querySelector('.meet__picture img')?.getAttribute('src')).toBe(pictureSrc('📌'));
   });
   it('keeps the current spoken line above Basic and does not auto-play the sounds', async () => {
     const { audio } = await meet('w1-u02', 'intermediate');

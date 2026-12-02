@@ -23,9 +23,13 @@ test('full-tab app: onboarding, full screen button, shared progress, no external
   const app = await context.newPage();
   await app.goto(appUrl);
   await expect(app.getByRole('button', { name: /^full screen$/i })).toBeVisible();
+  await app.getByRole('button', { name: /^skip$/i }).click(); // first-run welcome pages
   await app.getByRole('radio', { name: /peach owl/i }).check({ force: true });
   await app.getByRole('button', { name: /start my adventure/i }).click();
-  await expect(app.getByRole('button', { name: /play s a t p/i })).toBeVisible();
+  // A new Basic explorer starts in Listening Land; "Skip to letters" opens World 1.
+  await expect(app.getByRole('button', { name: /^play rhyme time/i })).toBeVisible();
+  await app.getByRole('button', { name: /^skip to letters$/i }).click();
+  await expect(app.getByRole('button', { name: /^play s a t p/i })).toBeVisible();
 
   const overflowX = () => app.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   const assertFsClear = async () => {

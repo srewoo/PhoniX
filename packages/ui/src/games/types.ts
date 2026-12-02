@@ -9,6 +9,8 @@ export interface GameContext {
   readonly taughtGraphemes: readonly string[];
   readonly knownWords: readonly string[];
   readonly level: Level;
+  /** Listening Land games: how many rounds to build (a short lesson plays fewer; the check always has 5). */
+  readonly count?: number;
 }
 
 export interface GameProps<R> {
@@ -17,6 +19,8 @@ export interface GameProps<R> {
   readonly level: Level;
   /** The unit's focus graphemes: games that show a word to read colour these. */
   readonly focus?: readonly string[];
+  /** Said once before the first instruction (the check says "Show the owl what you know"). Listening Land games only. */
+  readonly intro?: string;
   onAnswer(itemId: string, correct: boolean): void;
   onDone(): void;
 }

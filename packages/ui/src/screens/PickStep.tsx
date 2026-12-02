@@ -5,18 +5,20 @@ import type { Mark } from '../components/OptionGrid';
 import { GRAPHEMES, heartShown } from '@phonix/content';
 import { GameShell } from '../components/GameShell';
 import { OptionGrid } from '../components/OptionGrid';
+import { Picture } from '../components/Picture';
 import { RestartCheck } from './RestartCheck';
 import { Grapheme, graphemeLabel } from '../components/GraphemeLabel';
 import { WordWithSoundButtons } from '../components/SoundButtons';
 import { marksFor } from '../games/marks';
 import { REVEAL_INTRO, sayAnswer, sayKeys, soundKeys, soundOut } from '../games/reveal';
 import { useRoundFlow } from '../games/useRoundFlow';
+import { useSayIt } from '../components/useSayIt';
 import { useApp, useDeps } from '../state/AppProvider';
 import { MeaningOptions } from './MeaningOptions';
 import { SpokenOptions } from './SpokenOptions';
 
-const label = (r: PickRound, id: string): string => {
-  if (r.display === 'picture') return r.pictures?.[id] ?? id;
+const label = (r: PickRound, id: string): ReactNode => {
+  if (r.display === 'picture') { const emoji = r.pictures?.[id]; return emoji ? <Picture emoji={emoji} /> : id; }
   return r.itemId.startsWith('h:') ? heartShown(id) : id;
 };
 
@@ -80,9 +82,11 @@ interface PickStepProps {
   readonly intro?: string;
   /** Shows a "start again from the first question" control. */
   readonly onRestart?: () => void;
+  /** Sound talk: after a blended word is said, a grown-up who is listening can offer "Your turn, say it!". */
+  readonly sayIt?: boolean;
 }
 
-export function PickStep({ rounds, instructionKey, intro, onRestart }: PickStepProps) {
+export function PickStep({ rounds, instructionKey, intro, onRestart, sayIt = false }: PickStepProps) {
   const { audio } = useDeps();
   const level = useApp((s) => s.profile?.level ?? 'basic');
   const answer = useApp((s) => s.answer);
@@ -92,11 +96,17 @@ export function PickStep({ rounds, instructionKey, intro, onRestart }: PickStepP
   const hear = useCallback((r: PickRound) => (blendsByEar(r) ? soundOut(audio, r.sounds ?? []) : audio.play(r.prompt)), [audio]);
   const onWrong = useCallback((r: PickRound) => void hear(r), [hear]);
   const onReveal = useCallback((r: PickRound) => (r.display === 'meaning' ? revealMeaning(audio, r) : sayAnswer(audio, answerOf(r))), [audio]);
-  // The whole word is said only once the child has answered.
+  const listening = useApp((s) => s.profile?.grownUpListening === true);
+  const turn = useSayIt(audio, level, sayIt && listening);
+  // The whole word is said only once the child has answered; with a grown-up listening the child then says it too.
   const onRight = useCallback((r: PickRound) => {
-    if (blendsByEar(r)) void audio.play(wordAudioKey(r.answer));
+    if (blendsByEar(r)) {
+      if (!sayIt || !listening) { void audio.play(wordAudioKey(r.answer)); return undefined; }
+      return (async () => { await audio.play(wordAudioKey(r.answer)); await turn.run(wordAudioKey(r.answer)); })();
+    }
     if (r.display === 'meaning') void sayKeys(audio, phraseOf(r)); // a right meaning is said back
-  }, [audio]);
+    return undefined;
+  }, [audio, sayIt, listening, turn]);
   // Blend-by-ear rounds hide their choices until the sounds have played twice (see GameShell `repeatPrompt`).
   const [readyFor, setReadyFor] = useState<string | null>(null);
   const flow = useRoundFlow({ rounds, audio, level, onAnswer: answer, onDone }, { onWrong, onReveal, onRight });
@@ -117,6 +127,7 @@ export function PickStep({ rounds, instructionKey, intro, onRestart }: PickStepP
       <HiddenWhile hidden={waiting}>
         <Choices key={round.itemId} round={round} audio={audio} level={level} marks={marks} disabled={locked} onPick={pick} />
       </HiddenWhile>
+      {turn.turn}
       {onRestart && <RestartCheck audio={audio} level={level} onRestart={onRestart} />}
     </GameShell>
   );

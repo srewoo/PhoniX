@@ -56,6 +56,14 @@ test('click through every control of the built web app', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(String(e)));
 
   await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Welcome to PhoniX' })).toBeVisible();
+  await page.getByRole('button', { name: /read it to me/i }).click();
+  for (const title of ['How to use it', 'How it helps your child']) {
+    await page.getByRole('button', { name: 'Next' }).click();
+    await expect(page.getByRole('heading', { name: title })).toBeVisible();
+  }
+  await page.getByRole('button', { name: 'Set up my child' }).click();
+  note('Welcome pages: "Read it to me", "Next" x2, "Set up my child" -> owl setup');
   for (const colour of ['Peach', 'Butter', 'Mint', 'Coral']) {
     await page.getByRole('radio', { name: new RegExp(`${colour} owl`, 'i') }).check({ force: true });
     note(`Onboarding owl radio "${colour} Owl" -> selected`);
@@ -197,7 +205,7 @@ test('click through every control of the built web app', async ({ page }) => {
 });
 
 async function parentArea(page: Page): Promise<void> {
-  for (const t of ['Progress', 'Settings', 'Explorers', 'Privacy', 'Diagnostics']) {
+  for (const t of ['Progress', 'Settings', 'Explorers', 'How to help', 'Privacy', 'Diagnostics']) {
     await page.getByRole('tab', { name: t }).click();
     note(`Parent tab "${t}" -> opens its panel`);
     if (t === 'Settings') {
@@ -236,6 +244,6 @@ async function parentArea(page: Page): Promise<void> {
   await page.getByRole('button', { name: /^delete all data/i }).click();
   await page.getByRole('button', { name: /yes, delete everything/i }).click();
   note('Privacy "Delete all data" then "Yes, delete everything" -> all data removed');
-  await expect(page.getByRole('heading', { name: /meet your owl|hello/i })).toBeVisible();
-  note('After delete-all the app returns to onboarding');
+  await expect(page.getByRole('heading', { name: 'Welcome to PhoniX' })).toBeVisible();
+  note('After delete-all the app returns to the first-run welcome');
 }

@@ -18,7 +18,7 @@ describe('collectAudioJobs', () => {
     expect(job).toMatchObject({ kind: 'phoneme', phon: { us: 'S', uk: 'S' } });
   });
   it('includes a world 1 nonsense word', () => {
-    const nonsense = WORLDS[0]!.units.flatMap((u) => u.nonsense)[0];
+    const nonsense = WORLDS.find((w) => w.id === 1)!.units.flatMap((u) => u.nonsense)[0];
     expect(nonsense).toBeDefined();
     expect(keys.has(wordAudioKey(nonsense!.text)), nonsense!.text).toBe(true);
   });

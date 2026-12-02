@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { graphemeAudioKey, letterLayout, wordAudioKey, type LetterCell } from '@phonix/core';
 import { GRAPHEMES } from '@phonix/content';
 import { GameShell } from '../../components/GameShell';
+import { Picture } from '../../components/Picture';
 import { LetterRow } from '../../components/LetterRow';
 import { SpeakButton } from '../../components/SpeakButton';
 import { Grapheme, graphemeLabel } from '../../components/GraphemeLabel';
@@ -66,7 +67,7 @@ function BuildRoundView({ round, flow, props }: RoundProps) {
   return (
     <>
       <button className="word-card" aria-label={`Hear the word ${round.word.text}`} onClick={() => void props.audio.play(wordAudioKey(round.word.text))}>
-        {round.word.picture ?? <span aria-hidden="true">👂</span>}
+        {round.word.picture ? <Picture emoji={round.word.picture} /> : <span aria-hidden="true">👂</span>}
       </button>
       <LetterRow className="slots" label="Sound boxes" cells={cells} render={(cell) => (
         <span className={`slot ${cell.grapheme === wrongAt ? 'slot--wrong' : ''} ${flow.feedback === 'reveal' ? 'slot--answer' : ''}`}>

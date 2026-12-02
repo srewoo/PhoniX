@@ -1,0 +1,744 @@
+{
+  "id": 0,
+  "slug": "listening-land",
+  "title": "Listening Land",
+  "level": "basic",
+  "units": [
+    {
+      "id": "w0-u01",
+      "title": "Rhyme time",
+      "focus": [],
+      "words": [
+        {
+          "text": "cat",
+          "graphemes": [
+            "c",
+            "a",
+            "t"
+          ],
+          "picture": "🐱"
+        },
+        {
+          "text": "hat",
+          "graphemes": [
+            "h",
+            "a",
+            "t"
+          ],
+          "picture": "🎩"
+        },
+        {
+          "text": "bee",
+          "graphemes": [
+            "b",
+            "ee"
+          ],
+          "picture": "🐝"
+        },
+        {
+          "text": "tree",
+          "graphemes": [
+            "t",
+            "r",
+            "ee"
+          ],
+          "picture": "🌳"
+        },
+        {
+          "text": "moon",
+          "graphemes": [
+            "m",
+            "oo",
+            "n"
+          ],
+          "picture": "🌙"
+        },
+        {
+          "text": "spoon",
+          "graphemes": [
+            "s",
+            "p",
+            "oo",
+            "n"
+          ],
+          "picture": "🥄"
+        },
+        {
+          "text": "star",
+          "graphemes": [
+            "s",
+            "t",
+            "ar"
+          ],
+          "picture": "⭐"
+        },
+        {
+          "text": "car",
+          "graphemes": [
+            "c",
+            "ar"
+          ],
+          "picture": "🚗"
+        },
+        {
+          "text": "goat",
+          "graphemes": [
+            "g",
+            "oa",
+            "t"
+          ],
+          "picture": "🐐"
+        },
+        {
+          "text": "boat",
+          "graphemes": [
+            "b",
+            "oa",
+            "t"
+          ],
+          "picture": "⛵"
+        },
+        {
+          "text": "cake",
+          "graphemes": [
+            "c",
+            "a_e",
+            "k"
+          ],
+          "picture": "🍰"
+        },
+        {
+          "text": "snake",
+          "graphemes": [
+            "s",
+            "n",
+            "a_e",
+            "k"
+          ],
+          "picture": "🐍"
+        },
+        {
+          "text": "bell",
+          "graphemes": [
+            "b",
+            "e",
+            "ll"
+          ],
+          "picture": "🔔"
+        },
+        {
+          "text": "shell",
+          "graphemes": [
+            "sh",
+            "e",
+            "ll"
+          ],
+          "picture": "🐚"
+        },
+        {
+          "text": "pen",
+          "graphemes": [
+            "p",
+            "e",
+            "n"
+          ],
+          "picture": "🖊️"
+        },
+        {
+          "text": "ten",
+          "graphemes": [
+            "t",
+            "e",
+            "n"
+          ],
+          "picture": "🔟"
+        },
+        {
+          "text": "clock",
+          "graphemes": [
+            "c",
+            "l",
+            "o",
+            "ck"
+          ],
+          "picture": "🕐"
+        },
+        {
+          "text": "sock",
+          "graphemes": [
+            "s",
+            "o",
+            "ck"
+          ],
+          "picture": "🧦"
+        }
+      ],
+      "games": [
+        "rhyme-time",
+        "rhyme-time"
+      ],
+      "listen": {
+        "kind": "rhyme",
+        "rhymes": [
+          [
+            "cat",
+            "hat"
+          ],
+          [
+            "bee",
+            "tree"
+          ],
+          [
+            "moon",
+            "spoon"
+          ],
+          [
+            "star",
+            "car"
+          ],
+          [
+            "goat",
+            "boat"
+          ],
+          [
+            "cake",
+            "snake"
+          ],
+          [
+            "bell",
+            "shell"
+          ],
+          [
+            "pen",
+            "ten"
+          ],
+          [
+            "clock",
+            "sock"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "w0-u02",
+      "title": "Clap the beats",
+      "focus": [],
+      "words": [
+        {
+          "text": "sun",
+          "graphemes": [
+            "s",
+            "u",
+            "n"
+          ],
+          "picture": "☀️",
+          "beats": 1
+        },
+        {
+          "text": "fish",
+          "graphemes": [
+            "f",
+            "i",
+            "sh"
+          ],
+          "picture": "🐟",
+          "beats": 1
+        },
+        {
+          "text": "bus",
+          "graphemes": [
+            "b",
+            "u",
+            "s"
+          ],
+          "picture": "🚌",
+          "beats": 1
+        },
+        {
+          "text": "tree",
+          "graphemes": [
+            "t",
+            "r",
+            "ee"
+          ],
+          "picture": "🌳",
+          "beats": 1
+        },
+        {
+          "text": "rabbit",
+          "graphemes": [
+            "r",
+            "a",
+            "bb",
+            "i",
+            "t"
+          ],
+          "picture": "🐰",
+          "syllables": [
+            "rab",
+            "bit"
+          ]
+        },
+        {
+          "text": "tiger",
+          "graphemes": [
+            "t",
+            "i-open",
+            "g",
+            "er"
+          ],
+          "picture": "🐯",
+          "syllables": [
+            "ti",
+            "ger"
+          ]
+        },
+        {
+          "text": "spider",
+          "graphemes": [
+            "s",
+            "p",
+            "i-open",
+            "d",
+            "er"
+          ],
+          "picture": "🕷️",
+          "syllables": [
+            "spi",
+            "der"
+          ]
+        },
+        {
+          "text": "pencil",
+          "graphemes": [
+            "p",
+            "e",
+            "n",
+            "c-s",
+            "i",
+            "l"
+          ],
+          "picture": "✏️",
+          "syllables": [
+            "pen",
+            "cil"
+          ]
+        },
+        {
+          "text": "panda",
+          "graphemes": [
+            "p",
+            "a",
+            "n",
+            "d",
+            "a-schwa"
+          ],
+          "picture": "🐼",
+          "beats": 2
+        },
+        {
+          "text": "apple",
+          "graphemes": [
+            "a",
+            "pp",
+            "le"
+          ],
+          "picture": "🍎",
+          "beats": 2
+        },
+        {
+          "text": "butterfly",
+          "graphemes": [
+            "b",
+            "u",
+            "tt",
+            "er",
+            "f",
+            "l",
+            "y-igh"
+          ],
+          "picture": "🦋",
+          "beats": 3
+        },
+        {
+          "text": "banana",
+          "graphemes": [
+            "b",
+            "a-schwa",
+            "n",
+            "a",
+            "n",
+            "a-schwa"
+          ],
+          "picture": "🍌",
+          "beats": 3
+        },
+        {
+          "text": "elephant",
+          "graphemes": [
+            "e",
+            "l",
+            "e",
+            "ph",
+            "a-schwa",
+            "n",
+            "t"
+          ],
+          "picture": "🐘",
+          "beats": 3
+        },
+        {
+          "text": "umbrella",
+          "graphemes": [
+            "u",
+            "m",
+            "b",
+            "r",
+            "e",
+            "ll",
+            "a-schwa"
+          ],
+          "picture": "☂️",
+          "beats": 3
+        }
+      ],
+      "games": [
+        "clap-beats",
+        "clap-beats"
+      ],
+      "listen": {
+        "kind": "beats"
+      }
+    },
+    {
+      "id": "w0-u03",
+      "title": "Sound talk",
+      "focus": [],
+      "words": [
+        {
+          "text": "cat",
+          "graphemes": [
+            "c",
+            "a",
+            "t"
+          ],
+          "picture": "🐱"
+        },
+        {
+          "text": "hat",
+          "graphemes": [
+            "h",
+            "a",
+            "t"
+          ],
+          "picture": "🎩"
+        },
+        {
+          "text": "pen",
+          "graphemes": [
+            "p",
+            "e",
+            "n"
+          ],
+          "picture": "🖊️"
+        },
+        {
+          "text": "sun",
+          "graphemes": [
+            "s",
+            "u",
+            "n"
+          ],
+          "picture": "☀️"
+        },
+        {
+          "text": "bus",
+          "graphemes": [
+            "b",
+            "u",
+            "s"
+          ],
+          "picture": "🚌"
+        },
+        {
+          "text": "bed",
+          "graphemes": [
+            "b",
+            "e",
+            "d"
+          ],
+          "picture": "🛏️"
+        },
+        {
+          "text": "leg",
+          "graphemes": [
+            "l",
+            "e",
+            "g"
+          ],
+          "picture": "🦵"
+        },
+        {
+          "text": "web",
+          "graphemes": [
+            "w",
+            "e",
+            "b"
+          ],
+          "picture": "🕸️"
+        },
+        {
+          "text": "pig",
+          "graphemes": [
+            "p",
+            "i",
+            "g"
+          ],
+          "picture": "🐷"
+        },
+        {
+          "text": "sock",
+          "graphemes": [
+            "s",
+            "o",
+            "ck"
+          ],
+          "picture": "🧦"
+        },
+        {
+          "text": "fish",
+          "graphemes": [
+            "f",
+            "i",
+            "sh"
+          ],
+          "picture": "🐟"
+        },
+        {
+          "text": "moon",
+          "graphemes": [
+            "m",
+            "oo",
+            "n"
+          ],
+          "picture": "🌙"
+        }
+      ],
+      "games": [
+        "sound-talk",
+        "sound-talk"
+      ],
+      "listen": {
+        "kind": "blend"
+      }
+    },
+    {
+      "id": "w0-u04",
+      "title": "I spy",
+      "focus": [],
+      "words": [
+        {
+          "text": "sun",
+          "graphemes": [
+            "s",
+            "u",
+            "n"
+          ],
+          "picture": "☀️"
+        },
+        {
+          "text": "sock",
+          "graphemes": [
+            "s",
+            "o",
+            "ck"
+          ],
+          "picture": "🧦"
+        },
+        {
+          "text": "snake",
+          "graphemes": [
+            "s",
+            "n",
+            "a_e",
+            "k"
+          ],
+          "picture": "🐍"
+        },
+        {
+          "text": "moon",
+          "graphemes": [
+            "m",
+            "oo",
+            "n"
+          ],
+          "picture": "🌙"
+        },
+        {
+          "text": "fish",
+          "graphemes": [
+            "f",
+            "i",
+            "sh"
+          ],
+          "picture": "🐟"
+        },
+        {
+          "text": "fox",
+          "graphemes": [
+            "f",
+            "o",
+            "x"
+          ],
+          "picture": "🦊"
+        },
+        {
+          "text": "frog",
+          "graphemes": [
+            "f",
+            "r",
+            "o",
+            "g"
+          ],
+          "picture": "🐸"
+        },
+        {
+          "text": "ship",
+          "graphemes": [
+            "sh",
+            "i",
+            "p"
+          ],
+          "picture": "🚢"
+        },
+        {
+          "text": "shell",
+          "graphemes": [
+            "sh",
+            "e",
+            "ll"
+          ],
+          "picture": "🐚"
+        },
+        {
+          "text": "sheep",
+          "graphemes": [
+            "sh",
+            "ee",
+            "p"
+          ],
+          "picture": "🐑"
+        },
+        {
+          "text": "leg",
+          "graphemes": [
+            "l",
+            "e",
+            "g"
+          ],
+          "picture": "🦵"
+        },
+        {
+          "text": "ladder",
+          "graphemes": [
+            "l",
+            "a",
+            "dd",
+            "er"
+          ],
+          "picture": "🪜",
+          "syllables": [
+            "lad",
+            "der"
+          ]
+        },
+        {
+          "text": "cat",
+          "graphemes": [
+            "c",
+            "a",
+            "t"
+          ],
+          "picture": "🐱"
+        },
+        {
+          "text": "pig",
+          "graphemes": [
+            "p",
+            "i",
+            "g"
+          ],
+          "picture": "🐷"
+        },
+        {
+          "text": "bus",
+          "graphemes": [
+            "b",
+            "u",
+            "s"
+          ],
+          "picture": "🚌"
+        },
+        {
+          "text": "bed",
+          "graphemes": [
+            "b",
+            "e",
+            "d"
+          ],
+          "picture": "🛏️"
+        },
+        {
+          "text": "drum",
+          "graphemes": [
+            "d",
+            "r",
+            "u",
+            "m"
+          ],
+          "picture": "🥁"
+        },
+        {
+          "text": "cow",
+          "graphemes": [
+            "c",
+            "ow"
+          ],
+          "picture": "🐄"
+        },
+        {
+          "text": "hat",
+          "graphemes": [
+            "h",
+            "a",
+            "t"
+          ],
+          "picture": "🎩"
+        },
+        {
+          "text": "pen",
+          "graphemes": [
+            "p",
+            "e",
+            "n"
+          ],
+          "picture": "🖊️"
+        }
+      ],
+      "games": [
+        "i-spy",
+        "i-spy"
+      ],
+      "listen": {
+        "kind": "spy",
+        "sounds": [
+          "s",
+          "m",
+          "f",
+          "sh",
+          "l"
+        ]
+      }
+    }
+  ]
+}

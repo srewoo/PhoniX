@@ -8,7 +8,7 @@
 .sticker { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; padding: var(--space-2); }
 .sticker--w1, .sticker--w4, .sticker--w7 { background: var(--peach); }
 .sticker--w2, .sticker--w5, .sticker--w8 { background: var(--mint); }
-.sticker--w3, .sticker--w6 { background: var(--butter); }
+.sticker--w0, .sticker--w3, .sticker--w6 { background: var(--butter); }
 .sticker--empty { border: 2px dashed var(--cocoa); font-weight: 400; }
 .badge { padding: var(--space-2) var(--space-4); border-radius: var(--radius-control); border: 2px dashed var(--cocoa); }
 .badge--on { border-style: solid; background: var(--butter); }

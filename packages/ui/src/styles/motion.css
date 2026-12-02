@@ -1,0 +1,26 @@
+/*
+ * Gentle motion (DESIGN.md: soft, responds to the child, no idle looping beyond a blink). Every effect is transform or opacity,
+ * 350 ms or less, never blocks input, and is switched off for people who ask for reduced motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* A picture eases in when a round starts. */
+  .pic--pop { animation: pic-pop 260ms var(--ease-pop) both; }
+  @keyframes pic-pop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+
+  /* Right answer: one small bounce on the chosen card (the owl hops separately). */
+  .options__item--answer, .is-answer { animation: answer-bounce 320ms var(--ease-pop) 1; }
+  @keyframes answer-bounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-8px); } }
+
+  /* Wrong answer: one small side-to-side shake as the pick is dimmed. */
+  .options__item--wrong, .is-wrong { animation: wrong-shake 300ms ease-in-out 1; }
+  @keyframes wrong-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+  /* Reward screen: the stars pop in one by one. */
+  .star--pop { animation: star-pop 300ms var(--ease-pop) both; animation-delay: calc(var(--i, 0) * 140ms); }
+  @keyframes star-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: scale(1); } }
+
+  /* Map: the next lesson's button breathes a few times, then rests. */
+  .node--next > .btn { animation: node-pulse 2400ms ease-in-out 3; }
+  .node--next > .btn:active { animation: none; }
+  @keyframes node-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+}

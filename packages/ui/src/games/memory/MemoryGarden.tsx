@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { wordAudioKey, type MemoryBoard } from '@phonix/core';
 import { Button } from '../../components/Button';
+import { Picture } from '../../components/Picture';
 import { useApp, useDeps } from '../../state/AppProvider';
 import { flip, isFinished, memoryWords, newBoard, settle, uniqueWordCount, type Card, type MemoryState } from './memoryLogic';
 import './MemoryGarden.css';
@@ -96,7 +97,7 @@ export function MemoryGarden() {
           return (
             <button key={c.id} className={`memory__card ${up ? 'is-up' : ''} ${matched ? 'is-matched' : ''}`} onClick={() => tap(c.id)}
               disabled={matched} aria-label={cardName(c, up, matched)}>
-              {up ? c.label : ''}{matched && <span className="memory__tick" aria-hidden="true"> ✓</span>}
+              {up ? (c.face === 'picture' ? <Picture emoji={c.label} /> : c.label) : ''}{matched && <span className="memory__tick" aria-hidden="true"> ✓</span>}
             </button>
           );
         })}

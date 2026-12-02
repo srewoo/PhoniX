@@ -1,14 +1,17 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useStore, type StoreApi } from 'zustand';
 import type { AppState } from './appStore';
 import type { AppDeps } from './deps';
+import { guided } from './guideBus';
 
 const StoreContext = createContext<StoreApi<AppState> | null>(null);
 const DepsContext = createContext<AppDeps | null>(null);
 
 export function AppProvider({ deps, store, children }: { deps: AppDeps; store: StoreApi<AppState>; children: ReactNode }) {
+  // Components get the audio with the owl guide listening in; the store keeps the plain one.
+  const seen = useMemo<AppDeps>(() => ({ ...deps, audio: guided(deps.audio) }), [deps]);
   return (
-    <DepsContext.Provider value={deps}>
+    <DepsContext.Provider value={seen}>
       <StoreContext.Provider value={store}>{children}</StoreContext.Provider>
     </DepsContext.Provider>
   );

@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { createRng, pickHuntRounds, resolveUnit, type HuntRound } from '@phonix/core';
-import { allUnits, findUnit, GRAPHEMES, pictureBank, picturesThrough, wordBankThrough } from './index';
+import { allUnits, findUnit, GRAPHEMES, pictureAlternatives, pictureBank, picturesThrough, wordBankThrough } from './index';
 
 const roundsFor = (unitId: string, seed: number): HuntRound[] => {
   const unit = resolveUnit(findUnit(unitId)!.unit, 'us');
-  return pickHuntRounds({ unit, catalog: GRAPHEMES, pictures: picturesThrough(unitId), wordBank: wordBankThrough(unitId), pictureBank: pictureBank(), rng: createRng(seed) });
+  return pickHuntRounds({ unit, catalog: GRAPHEMES, pictures: picturesThrough(unitId), wordBank: wordBankThrough(unitId), pictureBank: pictureBank(), pictureAlts: pictureAlternatives(), rng: createRng(seed) });
 };
 const phoneme = (id: string) => GRAPHEMES.get(id)?.phoneme;
 
@@ -32,8 +32,19 @@ describe('sound hunt over the whole curriculum', () => {
       }
     }
   });
-  it('the first-sound units of world 1 and the digraph units of world 3 have a hunt', () => {
+  it('the first-sound units of world 1 and the digraph units of world 3 have a hunt (with the picture alternative names applied, as in a real lesson)', () => {
     for (const id of ['w1-u01', 'w1-u02', 'w1-u03', 'w1-u04', 'w1-u05', 'w1-u08', 'w3-u01', 'w3-u02', 'w3-u03', 'w3-u08', 'w3-u09']) expect(roundsFor(id, 1).length, id).toBeGreaterThanOrEqual(4);
+  });
+  it('th (thin) has its hunt back: the yes rounds are the unambiguous pictured th words (three 3, think), never third or thunder', () => {
+    for (let seed = 1; seed <= 30; seed++) {
+      const rounds = roundsFor('w3-u03', seed);
+      expect(rounds.length, `seed ${seed}`).toBeGreaterThanOrEqual(4);
+      const yes = rounds.filter((r) => r.yes).map((r) => r.word).sort();
+      expect(yes, `seed ${seed}`).toEqual(['think', 'three']);
+      for (const r of rounds.filter((x) => !x.yes)) expect(['third', 'thunder']).not.toContain(r.word);
+    }
+    expect(pictureBank().get('three')?.picture).toBe('3️⃣');
+    expect(pictureBank().get('think')?.picture).toBe('🤔');
   });
   it('vowel units, units whose consonants never start a word (ck, ng) or start only unpicturable words (th in this) and the reading worlds have none', () => {
     expect(roundsFor('w3-u04', 1), 'th in this').toEqual([]);

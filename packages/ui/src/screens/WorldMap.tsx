@@ -1,16 +1,26 @@
 import { useMemo, type KeyboardEvent } from 'react';
 import { LEVELS, spokenText, type Level } from '@phonix/core';
-import { worldsForLevel } from '@phonix/content';
+import { findUnit, worldsForLevel } from '@phonix/content';
 import { Button } from '../components/Button';
 import { RichText } from '../components/GraphemeLabel';
 import { Owl } from '../components/Owl';
 import { SpeakButton } from '../components/SpeakButton';
 import { useApp, useDeps } from '../state/AppProvider';
 import { gardenOf, goalMet, sessionOver } from '../state/selectors';
-import { nodeStates } from './mapLogic';
+import { lettersGated, nodeStates } from './mapLogic';
 import './WorldMap.css';
 
+/** Ids of the Listening Land units, in order. */
+const listeningUnitIds = (): string[] => ['w0-u01', 'w0-u02', 'w0-u03', 'w0-u04'].filter((id) => findUnit(id) !== undefined);
+
 const LEVEL_LABEL: Record<Level, string> = { basic: 'Basic', intermediate: 'Intermediate', advanced: 'Advanced' };
+
+function nodeLabel(title: string, state: 'done' | 'open' | 'locked', stars: number, waitingForListening: boolean): string {
+  const name = spokenText(title);
+  if (state === 'locked') return waitingForListening ? `${name}, play Listening Land first, or skip to letters` : `${name}, finish the one before first`;
+  if (state === 'open') return `${name}, play when you like`;
+  return `${name}, ${stars} ${stars === 1 ? 'star' : 'stars'}, play again`;
+}
 
 export function WorldMap() {
   const { clock, audio } = useDeps();
@@ -22,12 +32,14 @@ export function WorldMap() {
   const go = useApp((s) => s.go);
   const switchProfile = useApp((s) => s.switchProfile);
   const startLesson = useApp((s) => s.startLesson);
+  const skipToLetters = useApp((s) => s.skipToLetters);
   const done = useApp((s) => goalMet(s, today));
   const plants = useApp((s) => gardenOf(s, today).plants);
   const over = useApp((s) => sessionOver(s, clock.now()));
   const level = profile?.level ?? 'basic';
   const worlds = useMemo(() => worldsForLevel(level), [level]);
-  const states = useMemo(() => nodeStates(worlds, progress?.unitResults ?? {}), [worlds, progress]);
+  const gated = useMemo(() => (profile && progress ? lettersGated(profile, progress, listeningUnitIds()) : false), [profile, progress]);
+  const states = useMemo(() => nodeStates(worlds, progress?.unitResults ?? {}, gated), [worlds, progress, gated]);
   if (!profile || !progress) return null;
 
   const onTabKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
@@ -68,6 +80,13 @@ export function WorldMap() {
           {(progress.memoryPlayedOn !== today || (memory?.day === today && !memory.finished)) && <Button variant="soft" onClick={() => go({ name: 'memory' })}>Play Owl's Memory Garden</Button>}
         </section>
       )}
+      {gated && level === 'basic' && (
+        <section className="map__skip" aria-label="Skip to letters">
+          <p>New here? Start with Listening Land. Your ears come first, then the letters.</p>
+          <SpeakButton className="btn btn--soft btn--md" audio={audio} level={level} icon="⏭" speak="instruction.label-skip-letters"
+            onClick={() => void skipToLetters()}>Skip to letters</SpeakButton>
+        </section>
+      )}
       <div role="tabpanel" id="map-panel" aria-labelledby={`tab-${level}`} className="map__panel">
       {worlds.map((world) => (
         <section key={world.id} className={`map__world map__world--${world.id}`} aria-labelledby={`world-${world.id}`}>
@@ -83,8 +102,8 @@ export function WorldMap() {
                       onClick={() => play(unit.id)}>Play <RichText text={unit.title} /></SpeakButton>
                   ) : (
                     <button className="node__dot" disabled={state === 'locked'} onClick={() => play(unit.id)}
-                      aria-label={state === 'locked' ? `${spokenText(unit.title)}, finish the one before first` : `${spokenText(unit.title)}, ${stars} ${stars === 1 ? 'star' : 'stars'}, play again`}>
-                      <span aria-hidden="true">{state === 'done' ? '★'.repeat(Math.max(stars, 1)) : ''}</span>
+                      aria-label={nodeLabel(unit.title, state, stars, gated && unit.id.startsWith('w1-'))}>
+                      <span aria-hidden="true">{state === 'done' ? '★'.repeat(Math.max(stars, 1)) : state === 'open' ? '▶' : ''}</span>
                     </button>
                   )}
                 </li>

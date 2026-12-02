@@ -42,3 +42,4 @@
 .meet__progress-dots .is-now { background: var(--butter); }
 .chunk__btn { font-size: 1rem; padding: var(--space-2) var(--space-4); }
 .meet .sticky-go { flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.meet__turn { margin: 0; font-size: 1.25rem; font-weight: 700; text-align: center; }

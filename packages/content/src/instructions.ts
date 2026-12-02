@@ -1,3 +1,4 @@
+import { LISTENING_INSTRUCTIONS } from './listeningInstructions';
 import { STORY_INSTRUCTIONS } from './stories';
 import { TIP_INSTRUCTIONS } from './tips';
 
@@ -16,6 +17,8 @@ export const INSTRUCTIONS: Readonly<Record<string, string>> = {
   // Speed sounds: quick review before the warm-up (say the sound, then hear it).
   'instruction.speed': 'Speed sounds! Say each sound before I do.',
   'instruction.speed-faster': 'Faster!',
+  // "Grown-up is listening" (grown-ups area setting): said once after a sound plays, then the child says it.
+  'instruction.say-it': 'Your turn. Say it!',
   'instruction.label-skip': 'Skip',
   'instruction.label-hear-it': 'Hear it',
   // Sound hunt: "Does it start with ...?" (the sound itself is played from its own clip).
@@ -35,11 +38,24 @@ export const INSTRUCTIONS: Readonly<Record<string, string>> = {
   'instruction.label-hear-story': 'Hear the story again',
   'instruction.label-read-chunks': 'Read it in chunks',
   ...TIP_INSTRUCTIONS,
+  ...LISTENING_INSTRUCTIONS,
   // End-of-lesson challenge word.
   'instruction.challenge-intro': 'Here is a challenge word. Tap the sounds, then read it.',
   'instruction.label-challenge': 'Try the challenge word',
   'instruction.label-hear-word': 'Hear the word',
   'instruction.label-close': 'Close',
+  // Letter tracing (optional, never scored).
+  'instruction.label-trace': 'Trace it',
+  'instruction.label-show-me': 'Show me',
+  'instruction.label-trace-again': 'Trace again',
+  'instruction.label-done': 'Done',
+  'instruction.trace-intro': 'Put your finger on the green dot. Follow the line.',
+  'instruction.trace-hint-start': 'Start at the green dot.',
+  'instruction.trace-hint-follow': 'Follow the line. Go slowly.',
+  'instruction.trace-hint-more': 'Keep going to the end.',
+  'instruction.trace-hint-arrow': 'Follow the arrow.',
+  'instruction.trace-done': 'You wrote it! Listen.',
+  'instruction.trace-showme': 'Watch how I write it.',
   ...STORY_INSTRUCTIONS,
   'instruction.check': 'Show the owl what you know.',
   // Check: what to do in each kind of round (said when the kind of round changes, and by "Hear what to do").
@@ -48,6 +64,9 @@ export const INSTRUCTIONS: Readonly<Record<string, string>> = {
   'instruction.check-spoken': 'Listen to the sounds. Blend them into a word. Tap the shapes to hear words. When you hear your word, press Check.',
   'instruction.check-word': 'Listen to the word. Tap the word you hear.',
   'instruction.welcome': 'Hello! I am your owl friend. Shall we learn some sounds?',
+  'instruction.welcome-what': 'Welcome to PhoniX. It teaches children to read with phonics: the sounds letters make, and how to blend them into words. Everything is spoken, so your child can play before they can read. There are no ads and no accounts, and progress stays on this device.',
+  'instruction.welcome-how': 'Pick an owl and a starting level, or try the two minute sound check. Play one short lesson a day, about four minutes. Tap the ear button to hear anything again. Grown-ups can tap Grown-ups for progress, settings and tips.',
+  'instruction.welcome-help': 'PhoniX teaches skills in the order schools do: listening, letter sounds, blending, spelling, then reading stories. Sounds your child finds hard come back at the right time. Ten minutes a day, with you nearby when you can, makes the biggest difference.',
   'instruction.rest': 'Great work today. Time for a rest.',
   // Corrective feedback and teaching moments.
   'instruction.reveal': 'Here is the answer. Listen.',

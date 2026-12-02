@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createRng } from '@phonix/core';
 import type { AudioPort } from '../audio/types';
 import { soundKey } from '../games/reveal';
+import { useMarkWait, type MarkChoice } from '../components/useMarkWait';
 
 /** The "your turn" pause before each sound is played, per pass (the second pass is quicker). */
 export const PASS_PAUSE_MS = [2000, 1200] as const;
@@ -10,7 +11,10 @@ export const SOUND_GAP_MS = 250;
 /** Without a spoken line (Advanced) the written one stays up this long before the first sound, and before "Faster!". */
 export const READ_MS = 1500;
 
-export type SpeedMode = 'intro' | 'your-turn' | 'listen' | 'faster';
+/** With a grown-up listening, how long the "Your turn - say it!" moment waits for a tap before moving on by itself. */
+export const MARK_MS = 6000;
+
+export type SpeedMode = 'intro' | 'your-turn' | 'listen' | 'faster' | 'mark';
 
 export interface SpeedView {
   readonly mode: SpeedMode;
@@ -33,6 +37,14 @@ interface Options {
   /** Speak the instruction and "Faster!" (Basic, Intermediate); Advanced reads them. */
   readonly spoken: boolean;
   readonly onDone: () => void;
+  /** Short lessons: one pass only (default 2). */
+  readonly passes?: 1 | 2;
+  /** A grown-up is listening: after each sound in the first pass, a "Your turn - say it!" moment they can mark. */
+  readonly listening?: boolean;
+  /** Say "Your turn. Say it!" at the moment (Basic only; above Basic it is written). */
+  readonly sayIt?: boolean;
+  /** The grown-up tapped "Try again" on this sound (grapheme id). */
+  readonly onAgain?: (sound: string) => void;
 }
 
 /** The same sounds in a different order (any order if there is only one). */
@@ -50,11 +62,33 @@ interface Runner {
   readonly sounds: readonly string[];
   readonly second: readonly string[];
   readonly spoken: boolean;
+  readonly sayIt: boolean;
   readonly live: () => boolean;
   readonly wait: (ms: number) => Promise<void>;
   readonly show: (view: SpeedView) => void;
   /** True only while the "your turn" pause is running, the only time "Hear it" may cut it short. */
   readonly setPausing: (on: boolean) => void;
+  readonly passes: 1 | 2;
+  readonly listening: boolean;
+  readonly markWait: (ms: number) => Promise<MarkChoice>;
+  readonly onAgain: (sound: string) => void;
+}
+
+/**
+ * "Your turn - say it!" after a sound has played, for a grown-up who is sitting with the child. They tap "Said it" or
+ * "Try again" (the sound plays once more, another turn); with no tap it moves on by itself. Never scored.
+ */
+async function markTurn(r: Runner, shown: Omit<SpeedView, 'mode'>, sound: string, key: string): Promise<void> {
+  for (let attempt = 0; r.live(); attempt++) {
+    r.show({ ...shown, mode: 'mark', pauseMs: MARK_MS, step: shown.step * 10 + attempt });
+    if (r.sayIt) await r.audio.play('instruction.say-it');
+    if (!r.live()) return;
+    const choice = await r.markWait(MARK_MS);
+    if (choice !== 'again' || !r.live()) return;
+    r.onAgain(sound);
+    r.show({ ...shown, mode: 'listen' });
+    await r.audio.play(key);
+  }
 }
 
 /** One pass: each sound is shown, given the pause to say it, then played. */
@@ -72,6 +106,7 @@ async function drill(r: Runner, order: readonly string[], pass: 0 | 1): Promise<
     if (!r.live()) return;
     r.show({ ...shown, mode: 'listen' });
     await r.audio.play(key);
+    if (r.listening && pass === 0 && r.live()) await markTurn(r, shown, sound, key);
     if (r.live()) await r.wait(SOUND_GAP_MS);
   }
 }
@@ -84,6 +119,7 @@ async function runSpeed(r: Runner): Promise<boolean> {
   if (!r.live()) return false;
   await drill(r, r.sounds, 0);
   if (!r.live()) return false;
+  if (r.passes === 1) return true;
   r.show({ mode: 'faster', pass: 1, index: 0, total, sound: null, pauseMs: PASS_PAUSE_MS[1], step: 99 });
   await say('instruction.speed-faster');
   if (!r.live()) return false;
@@ -96,7 +132,14 @@ async function runSpeed(r: Runner): Promise<boolean> {
  * (reshuffled, shorter pause), then `onDone`. `hearNow` cuts the current pause short so the sound plays at once.
  * It writes nothing: no answers, no score.
  */
-export function useSpeedRun({ audio, sounds, seed, spoken, onDone }: Options): { view: SpeedView; hearNow: () => void } {
+export function useSpeedRun(opts: Options): { view: SpeedView; hearNow: () => void; markReady: boolean; mark: (c: 'said' | 'again') => void } {
+  const { audio, sounds, seed, spoken, onDone } = opts;
+  const passes = opts.passes ?? 2;
+  const listening = opts.listening === true;
+  const sayIt = opts.sayIt === true;
+  const { wait: markWait, choose, cancel: cancelMark, waiting: markReady } = useMarkWait();
+  const againRef = useRef(opts.onAgain);
+  againRef.current = opts.onAgain;
   const total = sounds.length;
   const [view, setView] = useState<SpeedView>({ mode: 'intro', pass: 0, index: 0, total, sound: null, pauseMs: PASS_PAUSE_MS[0], step: 0 });
   const pending = useRef<{ timer: ReturnType<typeof setTimeout>; resolve: () => void } | null>(null);
@@ -110,14 +153,16 @@ export function useSpeedRun({ audio, sounds, seed, spoken, onDone }: Options): {
     const wait = (ms: number) => new Promise<void>((resolve) => {
       pending.current = { timer: setTimeout(() => { pending.current = null; resolve(); }, ms), resolve };
     });
-    const runner: Runner = { audio, sounds, second, spoken, live: () => live, wait, show: setView, setPausing: (on) => { pausing.current = on; } };
+    const runner: Runner = { audio, sounds, second, spoken, live: () => live, wait, show: setView, setPausing: (on) => { pausing.current = on; },
+      sayIt, passes, listening, markWait, onAgain: (sound) => againRef.current?.(sound) };
     // A failing audio device must not trap the child in an optional warm-up.
     runSpeed(runner).then((finished) => { if (finished) doneRef.current(); }, () => { if (live) doneRef.current(); });
     return () => {
       live = false;
       if (pending.current) clearTimeout(pending.current.timer);
+      cancelMark();
     };
-  }, [audio, sounds, second, spoken]);
+  }, [audio, sounds, second, spoken, sayIt, passes, listening, markWait, cancelMark]);
 
   const hearNow = () => {
     const p = pending.current;
@@ -126,5 +171,5 @@ export function useSpeedRun({ audio, sounds, seed, spoken, onDone }: Options): {
     pending.current = null;
     p.resolve();
   };
-  return { view, hearNow };
+  return { view, hearNow, markReady, mark: (c) => void choose(c) };
 }

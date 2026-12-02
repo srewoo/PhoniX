@@ -1,5 +1,6 @@
-import { WORLD_UNIT_COUNTS, WorldSchema, type Level, type Unit, type Word, type World } from '@phonix/core';
+import { LISTENING_UNIT_COUNT, LISTENING_WORLD_ID, WORLD_UNIT_COUNTS, WorldSchema, type Level, type Unit, type Word, type World } from '@phonix/core';
 import { chunkGraphemeIds } from './chunks';
+import w0 from './worlds/w0-listening-land.json';
 import w1 from './worlds/w1-meadow.json';
 import w2 from './worlds/w2-brook.json';
 import w3 from './worlds/w3-dunes.json';
@@ -13,19 +14,21 @@ export { PHONEMES, PHONEME_BY_ID } from './phonemes';
 export { GRAPHEMES } from './graphemes';
 export { INSTRUCTIONS, PRAISE } from './instructions';
 export { chunkGraphemeIds, CHUNK_MIN_GRAPHEMES } from './chunks';
+export { pictureSlug, pictureSrc } from './pictures';
 export { PICTURE_ALTERNATIVES, pictureAlternatives } from './pictureNames';
 export { SOUND_TIPS, tipKey, tipsForFocus, type SoundTip } from './tips';
 export { RULE_STORIES, storyForUnit, storyKey, type RuleStory, type StoryDemo } from './stories';
 export { HEART_WORDS, heartShown, type HeartWord } from './heartWords';
 export { SENTENCE_POS } from './sentencePos';
 export { AFFIX_MEANINGS } from './affixMeanings';
+export { LETTER_STROKES, strokesFor, type LetterGlyph, type LetterStroke, type Point } from './letterStrokes';
 
 export interface UnitRef {
   readonly world: World;
   readonly unit: Unit;
 }
 
-const RAW: readonly unknown[] = [w1, w2, w3, w4, w5, w6, w7, w8];
+const RAW: readonly unknown[] = [w0, w1, w2, w3, w4, w5, w6, w7, w8];
 
 /** Parsed at module load: invalid JSON fails loudly at startup and in tests. */
 export const WORLDS: readonly World[] = RAW.map((raw) => WorldSchema.parse(raw));
@@ -36,24 +39,30 @@ export const allUnits = (): readonly UnitRef[] => UNITS;
 export const findUnit = (unitId: string): UnitRef | undefined => UNITS.find((r) => r.unit.id === unitId);
 export const worldsForLevel = (level: Level): readonly World[] => WORLDS.filter((w) => w.level === level);
 
-export function knownWordsBefore(unitId: string): readonly string[] {
-  const index = UNITS.findIndex((r) => r.unit.id === unitId);
+/**
+ * The units that teach letters, in order. Listening Land (world 0) is left out of everything "taught so far": its words are
+ * heard, never read, so they are not known words, not in the word bank and not borrowed by the sound hunt.
+ */
+const TAUGHT_UNITS: readonly UnitRef[] = UNITS.filter((r) => r.world.id !== LISTENING_WORLD_ID);
+
+/** Units that count as taught before the end of `unitId`: none for a Listening Land unit, whatever it follows. */
+function taughtUnits(unitId: string, inclusive: boolean): readonly UnitRef[] {
+  if (findUnit(unitId)?.world.id === LISTENING_WORLD_ID) return [];
+  const index = TAUGHT_UNITS.findIndex((r) => r.unit.id === unitId);
   if (index < 0) throw new Error(`Unknown unit ${unitId}`);
-  return UNITS.slice(0, index).flatMap((r) => r.unit.words.map((w) => w.text));
+  return TAUGHT_UNITS.slice(0, inclusive ? index + 1 : index);
+}
+
+export function knownWordsBefore(unitId: string): readonly string[] {
+  return taughtUnits(unitId, false).flatMap((r) => r.unit.words.map((w) => w.text));
 }
 
 export function taughtGraphemesThrough(unitId: string): readonly string[] {
-  const index = UNITS.findIndex((r) => r.unit.id === unitId);
-  if (index < 0) throw new Error(`Unknown unit ${unitId}`);
-  return [...new Set(UNITS.slice(0, index + 1).flatMap((r) => r.unit.focus))];
+  return [...new Set(taughtUnits(unitId, true).flatMap((r) => r.unit.focus))];
 }
 
 /** Units from the first through `unitId` (inclusive), in teaching order. */
-function unitsThrough(unitId: string): readonly Unit[] {
-  const index = UNITS.findIndex((r) => r.unit.id === unitId);
-  if (index < 0) throw new Error(`Unknown unit ${unitId}`);
-  return UNITS.slice(0, index + 1).map((r) => r.unit);
-}
+const unitsThrough = (unitId: string): readonly Unit[] => taughtUnits(unitId, true).map((r) => r.unit);
 
 const wordsOf = (u: Unit): readonly Word[] => [...u.words, ...(u.uk?.words ?? [])];
 
@@ -74,7 +83,7 @@ export function wordBankThrough(unitId: string): ReadonlyMap<string, Word> {
 /** Every pictured word in the curriculum (US spellings and words only, first listing wins). */
 export function pictureBank(): ReadonlyMap<string, Word> {
   const map = new Map<string, Word>();
-  for (const { unit } of UNITS) for (const w of wordsOf(unit)) if (w.picture && !map.has(w.text)) map.set(w.text, w);
+  for (const { unit } of TAUGHT_UNITS) for (const w of wordsOf(unit)) if (w.picture && !map.has(w.text)) map.set(w.text, w);
   return map;
 }
 
@@ -82,7 +91,7 @@ export const heartWordsThrough = (unitId: string): readonly string[] =>
   [...new Set(unitsThrough(unitId).flatMap((u) => u.heartWords))];
 
 export const WORLD_UNIT_COUNT_BY_ID: Readonly<Record<number, number>> =
-  Object.fromEntries(WORLD_UNIT_COUNTS.map((count, i) => [i + 1, count]));
+  { [LISTENING_WORLD_ID]: LISTENING_UNIT_COUNT, ...Object.fromEntries(WORLD_UNIT_COUNTS.map((count, i) => [i + 1, count])) };
 
 let GRAPHEMES_BY_WORD: ReadonlyMap<string, readonly string[]> | undefined;
 

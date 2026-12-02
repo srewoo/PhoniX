@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { onboard, passParentGate, skipSpeedSounds } from './helpers';
+import { onboard, passParentGate, skipSpeedSounds, skipWelcome } from './helpers';
 
 const axe = (page: Parameters<typeof onboard>[0]) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
@@ -25,6 +25,7 @@ test('meet card has no axe violations', async ({ page }) => {
 
 test('onboarding can be completed with the keyboard only', async ({ page }) => {
   await page.goto('/');
+  await skipWelcome(page);
   // The app opens asynchronously; tabbing before it renders would just move focus off the empty body.
   await expect(page.getByRole('heading', { name: /meet your owl/i })).toBeVisible();
   await page.keyboard.press('Tab');

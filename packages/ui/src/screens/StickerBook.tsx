@@ -30,7 +30,7 @@ export function StickerBook() {
               ? <li key={u.id} className="sticker-cell"><span role="img" aria-label={`Sticker for ${spokenText(u.title)}`} className={`sticker sticker--w${world.id}`}><RichText text={u.title} /></span></li>
               : <li key={u.id} className="sticker-cell"><span className="sticker sticker--empty">not yet</span></li>)}
           </ul>
-          {worldComplete(world.id, progress) && (
+          {world.storybook && worldComplete(world.id, progress) && (
             <Button variant="soft" onClick={() => go({ name: 'story', worldId: world.id })}>Read {world.storybook.title}</Button>
           )}
         </section>

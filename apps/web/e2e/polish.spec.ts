@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { onboard } from './helpers';
+import { fullLessons, onboard } from './helpers';
 import { playLesson } from './lessonBot';
 
 // Polish round C: split digraphs drawn alone, the morphology meaning step, spoken choices without memory load.
@@ -62,6 +62,7 @@ test('a spoken choice: tap says the word and selects, arrows move, Check confirm
   const day1 = new Date('2026-12-01T09:00:00Z');
   await page.clock.setFixedTime(day1);
   await onboard(page);
+  await fullLessons(page); // Basic defaults to short lessons; this flow plays the full lesson
   await page.getByRole('button', { name: /play s a t p/i }).click();
   await playLesson(page); // Stepping Stones logs unit 1 words, so one is due tomorrow
   await page.clock.setFixedTime(new Date(day1.getTime() + 24 * 60 * 60 * 1000));

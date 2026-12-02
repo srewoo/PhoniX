@@ -5,6 +5,7 @@ import { createRng } from '@phonix/core';
 import { findUnit, GRAPHEMES, knownWordsBefore } from '@phonix/content';
 import { FakeAudio } from '../../audio/fakes';
 import { buildSlideRounds, soundSlide, type SlideRound } from './index';
+import { expectPicture } from '../../test/pictureAssert';
 
 const unit = findUnit('w1-u04')!.unit;
 const ctx = { unitId: unit.id, catalog: GRAPHEMES, rng: createRng(2), taughtGraphemes: [], knownWords: knownWordsBefore(unit.id), level: 'intermediate' as const };
@@ -73,7 +74,7 @@ describe('Sound Slide: the child does the blending (review B3)', () => {
     const pic: SlideRound = { ...sat, pictures: { sat: '🪑', pat: '🫳', sap: '🌳' } };
     render(<soundSlide.Component rounds={[pic]} audio={new FakeAudio()} level="basic" onAnswer={() => {}} onDone={() => {}} />);
     await joinAll(pic);
-    expect(screen.getByRole('button', { name: 'sat' })).toHaveTextContent('🪑');
+    expectPicture(screen.getByRole('button', { name: 'sat' }), '🪑');
     expect(screen.queryByText('sat')).toBeNull();
   });
 });

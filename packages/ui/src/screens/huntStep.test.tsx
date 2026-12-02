@@ -3,6 +3,7 @@ import { act, fireEvent, screen } from '@testing-library/react';
 import { type HuntRound, type LessonState, type Level } from '@phonix/core';
 import { renderApp } from '../test/harness';
 import { NEXT_DELAY_MS, WRONG_REPLAY_DELAY_MS } from '../games/useRoundFlow';
+import { expectPicture } from '../test/pictureAssert';
 
 const ROUNDS: HuntRound[] = [
   { itemId: 'hunt:pig:p', word: 'pig', picture: '🐷', sound: 'p', first: 'p', yes: true },
@@ -34,7 +35,7 @@ describe('sound hunt step', () => {
     const { audio } = await atHunt();
     await tick(0);
     expect(audio.played).toEqual(['instruction.hunt', 'instruction.hunt-listen', 'word.pig', 'instruction.hunt-does', 'phoneme.p']);
-    expect(screen.getByRole('img', { name: 'pig' })).toHaveTextContent('🐷');
+    expectPicture(screen.getByRole('img', { name: 'pig' }), '🐷');
   });
 
   it('a right "yes" plays the right sound effect and moves on at once, without scoring (the line would only repeat the question)', async () => {

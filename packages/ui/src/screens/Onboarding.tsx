@@ -4,10 +4,11 @@ import { Button } from '../components/Button';
 import { Owl } from '../components/Owl';
 import { SpeakButton } from '../components/SpeakButton';
 import { useApp, useDeps } from '../state/AppProvider';
+import { Welcome } from './Welcome';
 import './Onboarding.css';
 
 const LEVEL_TEXT: Record<Level, string> = {
-  basic: 'Basic: letter sounds and first words',
+  basic: 'Basic: listening and first letters',
   intermediate: 'Intermediate: magic e and vowel teams',
   advanced: 'Advanced: long words and stories',
 };
@@ -20,9 +21,13 @@ export function Onboarding() {
   const suggested = useApp((s) => s.suggestedLevel);
   const [level, setLevel] = useState<Level>(suggested ?? 'basic');
   const [name, setName] = useState('');
+  // A fresh install (no explorer yet) opens with the welcome pages; adding another child goes straight to setup.
+  const welcomed = useApp((s) => s.welcomeSeen || s.profiles.length > 0);
+  const seeWelcome = useApp((s) => s.seeWelcome);
 
-  useEffect(() => { void audio.play('instruction.welcome'); }, [audio]);
+  useEffect(() => { if (welcomed) void audio.play('instruction.welcome'); }, [audio, welcomed]);
 
+  if (!welcomed) return <Welcome onDone={seeWelcome} />;
   return (
     <main className="screen onboarding">
       <Owl colour={colour} mood="happy" size={160} label="Your owl friend" />

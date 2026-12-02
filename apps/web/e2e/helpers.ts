@@ -24,8 +24,18 @@ export async function answerUntilRight(page: Page, optionSelector = '.options__i
   throw new Error('No option produced a right answer');
 }
 
-export async function onboard(page: Page, level: 'basic' | 'intermediate' | 'advanced' = 'basic'): Promise<void> {
+/**
+ * Creates the explorer. A new Basic explorer starts in Listening Land with World 1 locked; most flows predate it and want the
+ * letters, so this taps "Skip to letters" unless `opts.listening` is true (the Listening Land specs).
+ */
+/** A fresh install opens with the three welcome pages; flows that are not about them skip straight to setup. */
+export async function skipWelcome(page: Page): Promise<void> {
+  await page.getByRole('button', { name: /^skip$/i }).click();
+}
+
+export async function onboard(page: Page, level: 'basic' | 'intermediate' | 'advanced' = 'basic', opts: { listening?: boolean } = {}): Promise<void> {
   await page.goto('/');
+  await skipWelcome(page);
   // Click, then assert: check() can race the first render and report "did not change its state".
   for (const name of [/mint owl/i, new RegExp(level, 'i')]) {
     const radio = page.getByRole('radio', { name });
@@ -36,6 +46,11 @@ export async function onboard(page: Page, level: 'basic' | 'intermediate' | 'adv
     }).toPass({ timeout: 10_000 });
   }
   await page.getByRole('button', { name: /start my adventure/i }).click();
+  if (level === 'basic' && opts.listening !== true) {
+    await page.getByRole('button', { name: /^skip to letters$/i }).click();
+    // The choice is saved before World 1 shows; later steps rewrite the profile, so do not race them.
+    await expect(page.getByRole('button', { name: /^play s a t p/i })).toBeVisible();
+  }
 }
 
 /** Holds the grown-up button for 2 seconds, then types the two-digit answer on the gate keypad. */
@@ -64,23 +79,26 @@ export async function skipSpeedSounds(page: Page): Promise<void> {
 /**
  * Test seed: marks every unit before `unitId` as done in the saved progress (IndexedDB, as the app stores it), then
  * reloads, so a late unit is open on the map. Call after `onboard`; it ends on the map of the (only) profile.
+ * Basic explorers get short lessons by default now; the profile is set to full lessons here (the e2e flows predate short
+ * lessons) unless `opts.short` is true.
  */
-export async function unlockThrough(page: Page, unitId: string): Promise<void> {
+export async function unlockThrough(page: Page, unitId: string, opts: { short?: boolean } = {}): Promise<void> {
   const dir = join(process.cwd(), 'packages/content/src/worlds');
   const all = readdirSync(dir).filter((f) => f.endsWith('.json')).sort()
     .flatMap((f) => (JSON.parse(readFileSync(join(dir, f), 'utf8')) as { units: { id: string }[] }).units.map((u) => u.id));
   const done = all.slice(0, all.indexOf(unitId));
-  await page.evaluate(async (ids) => {
+  await page.evaluate(async ([ids, short]) => {
     const db = await new Promise<IDBDatabase>((res, rej) => { const r = indexedDB.open('phonix'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
     const rows = db.transaction('kv').objectStore('kv');
     const get = (key: string) => new Promise<{ value: unknown } | undefined>((res) => { const r = rows.get(key); r.onsuccess = () => res(r.result); });
-    const profiles = (await get('profiles'))?.value as { id: string }[];
+    const profiles = (await get('profiles'))?.value as { id: string; shortLessons?: boolean }[];
     const id = profiles[0]?.id ?? '';
+    await new Promise<void>((res) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put({ key: 'profiles', value: profiles.map((p) => ({ ...p, shortLessons: short })) }); t.oncomplete = () => res(); });
     const unitResults = Object.fromEntries(ids.map((u) => [u, { bestStars: 3, attempts: 1, masteredOn: '2026-11-01' }]));
     const progress = { schemaVersion: 1, profileId: id, unitResults, srs: {}, playDays: [], lessonsByDay: {}, minutesByDay: {}, stickers: [], owlItems: [], equipped: [], badges: [], wordsRead: 0, gamesPlayed: [], memoryPlayedOn: null };
     await new Promise<void>((res) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put({ key: `progress:${id}`, value: progress }); t.oncomplete = () => res(); });
     db.close();
-  }, done);
+  }, [done, opts.short === true] as const);
   await page.reload();
   await page.getByRole('button', { name: /mint owl/i }).click();
 }
@@ -103,3 +121,20 @@ export async function finishHunt(page: Page): Promise<void> {
   for (let i = 0; i < 8 && await choices.isVisible(); i++) await solveHunt(page);
 }
 
+
+/**
+ * Switches the (only) explorer to full lessons (Basic explorers get short lessons by default), then reloads and opens the map.
+ * For the flows that play both games, the full speed-sounds drill with its finale, and so on.
+ */
+export async function fullLessons(page: Page): Promise<void> {
+  await expect(page.getByRole('button', { name: /^play/i }).first()).toBeVisible(); // the profile is saved before the map shows
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((res, rej) => { const r = indexedDB.open('phonix'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    const rows = db.transaction('kv').objectStore('kv');
+    const profiles = await new Promise<{ id: string }[]>((res) => { const r = rows.get('profiles'); r.onsuccess = () => res((r.result as { value: { id: string }[] }).value); });
+    await new Promise<void>((res) => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put({ key: 'profiles', value: profiles.map((p) => ({ ...p, shortLessons: false })) }); t.oncomplete = () => res(); });
+    db.close();
+  });
+  await page.reload();
+  await page.getByRole('button', { name: /mint owl/i }).click();
+}

@@ -27,3 +27,4 @@
 .finale__card--reveal { background: var(--butter); }
 .finale__options--wait { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .finale__card { transition: none; } }
+.speed__grownup { margin-top: var(--space-2); }

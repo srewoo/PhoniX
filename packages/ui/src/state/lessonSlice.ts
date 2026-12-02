@@ -1,7 +1,7 @@
 import type { StoreApi } from 'zustand/vanilla';
 import {
   applyLessonResult, checkScore, type ApplyResult, type ProfileProgress, createCheckRedo, createLesson, createRng, dueItems, freshCheck, type ItemInput,
-  LessonStateSchema, logAnswer, nextStep, resolveUnit, restartCheck, type LessonState,
+  LessonStateSchema, logAnswer, nextStep, resolveUnit, restartCheck, shortLessonsOn, type LessonState,
 } from '@phonix/core';
 import {
   AFFIX_MEANINGS, findUnit, GRAPHEMES, heartWordsThrough, knownWordsBefore, pictureAlternatives, pictureBank, picturesThrough, taughtGraphemesThrough, wordBankThrough, WORLD_UNIT_COUNT_BY_ID,
@@ -11,6 +11,7 @@ import type { AppDeps } from './deps';
 import { challengeFor } from './challengeWord';
 import { completedFocus } from './completedFocus';
 import { lessonAudioKeys } from './lessonAudio';
+import { lessonPictureEmoji, preloadPictures } from './lessonPictures';
 
 const RESUME_WINDOW_MS = 12 * 60 * 60 * 1000;
 /**
@@ -62,7 +63,7 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     const minutes = Math.min(MAX_LESSON_MINUTES, Math.max(1, Math.round((clock.now() - lesson.startedAt) / 60_000)));
     return applyLessonResult(from, {
       unitId: lesson.unitId, worldId: ref.world.id, correct: score.correct, total: score.total,
-      answers: lesson.log, games: ref.unit.games, minutes,
+      answers: lesson.log, games: lesson.short ? ref.unit.games.slice(0, 1) : ref.unit.games, minutes,
       seedItemIds: [...ref.unit.focus.map((id) => `g:${id}`), ...ref.unit.heartWords.map((h) => `h:${h}`)],
       checkOnly: lesson.checkOnly === true,
     }, clock.today(), WORLD_UNIT_COUNT_BY_ID);
@@ -116,6 +117,7 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     if (!get().progress || !ref || !input) return;
     set({ screen: { name: 'lesson-loading' } });
     const lesson = await build(input);
+    preloadPictures(lessonPictureEmoji(input.unit, lesson)); // fetched alongside the sounds, not waited for
     await audio.preload(lessonAudioKeys(input.unit, lesson));
     // The child may have pressed back while the sounds were loading.
     if (get().screen.name !== 'lesson-loading') return;
@@ -128,7 +130,7 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     const { profile, progress } = get();
     return (profile && (await resumable(profile.id, unitId))) ?? createLesson({
       ...input, dueItemIds: progress ? dueItems(progress.srs, clock.today(), WARMUP_DUE_LIMIT).map((i) => i.itemId) : [], now: clock.now(),
-      completedFocus: progress ? completedFocus(progress, unitId) : [],
+      completedFocus: progress ? completedFocus(progress, unitId) : [], short: profile ? shortLessonsOn(profile) : false,
     });
   });
 
@@ -154,6 +156,7 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
       const input = lesson?.step === 'check' ? itemInput(lesson.unitId) : null;
       if (!lesson || !input) return;
       const rounds = freshCheck(input);
+      preloadPictures(lessonPictureEmoji(input.unit, { ...lesson, check: rounds }));
       await audio.preload(lessonAudioKeys(input.unit, { ...lesson, check: rounds }));
       const current = get().lesson; // the child may have left while the sounds loaded
       if (current?.step !== 'check' || current.unitId !== lesson.unitId) return;

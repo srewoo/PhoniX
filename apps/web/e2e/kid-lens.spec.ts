@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, skipSpeedSounds } from './helpers';
+import { fullLessons, onboard, skipSpeedSounds, skipWelcome } from './helpers';
 import { playLesson } from './lessonBot';
 
 // Kid-lens UX fixes (docs/product/ux-review-kid-lens.md): corrective feedback, child-driven blending, voice-first Basic.
@@ -25,6 +25,9 @@ const inViewport = async (page: Page, name: RegExp): Promise<boolean> => {
 test('the primary button stays in view on a 400x850 phone (onboarding and meet card)', async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 850 });
   await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
+  expect(await inViewport(page, /^next$/i)).toBe(true); // the welcome's main button too
+  await skipWelcome(page);
   await expect(page.getByRole('button', { name: /start my adventure/i })).toBeVisible();
   expect(await inViewport(page, /start my adventure/i)).toBe(true);
   await onboard(page);
@@ -38,6 +41,7 @@ test('the primary button stays in view on a 400x850 phone (onboarding and meet c
 test('a second miss shows and says the answer, then the game moves on by itself', async ({ page }) => {
   await fastAudio(page);
   await onboard(page);
+  await fullLessons(page); // Basic defaults to short lessons; this flow plays the full lesson
   await page.getByRole('button', { name: /play s a t p/i }).click();
   await skipSpeedSounds(page);
   await page.getByRole('button', { name: /i am ready to play/i }).click();
@@ -71,6 +75,7 @@ test('Sound Slide on Basic: the child joins the sounds, the tiles go, picture op
   page.setDefaultTimeout(20_000);
   await fastAudio(page);
   await onboard(page);
+  await fullLessons(page); // Basic defaults to short lessons; this flow plays the full lesson
   for (const unit of [/play s a t p/i, /play i n/i, /play m d/i]) {
     await page.getByRole('button', { name: unit }).click();
     await playLesson(page);

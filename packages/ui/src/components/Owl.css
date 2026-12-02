@@ -1,5 +1,19 @@
 /* Motion only on feedback: the owl hops once when mood switches to happy. */
-.owl--happy { animation: owl-hop 420ms var(--ease-pop) 1; }
+.owl--happy { animation: owl-hop 350ms var(--ease-pop) 1; }
 @keyframes owl-hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-10px); } }
 /* "Hmm, listen again": the owl tilts its head (a shape cue, not a colour). */
 .owl--thinking { transform: rotate(-12deg); transition: transform 200ms var(--ease-pop); }
+/* "It is all right, try again": a warm tilt the other way, with raised brows and a smile (shape cues, not colour). */
+.owl--encourage { transform: rotate(8deg); transition: transform 200ms var(--ease-pop); }
+/* Speaking: two small nods while an instruction plays, not a loop (reduced motion turns it off globally). */
+.owl--speaking { animation: owl-nod 520ms ease-in-out 2; }
+@keyframes owl-nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+/* Idle: a quick blink every few seconds (eyes squash flat for a moment). Only while the owl is idle and motion is allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .owl--idle .owl__eyes { transform-box: fill-box; transform-origin: center; animation: owl-blink 5200ms ease-in-out infinite; }
+  @keyframes owl-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+  /* Reward screen: one gentle happy wiggle in place of the hop. */
+  .owl--happy.owl--wiggle { animation: owl-wiggle 350ms ease-in-out 1; }
+  @keyframes owl-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+}
+@media (prefers-reduced-motion: reduce) { .owl--happy, .owl--speaking { animation: none; } }

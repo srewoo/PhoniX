@@ -1,4 +1,4 @@
-import { GAME_IDS, type GameId } from '../model/games';
+import { CORE_GAME_IDS, type GameId } from '../model/games';
 import { garden } from '../learning/streak';
 import { earnedBadges, starsFor, unlockedOwlItems } from '../learning/rewards';
 import { INTERVAL_DAYS, review, type SrsItem } from '../learning/srs';
@@ -75,7 +75,7 @@ export function applyLessonResult(
   const badges = earnedBadges({
     worldsCompleted: worldsCompleted(unitResults, worldUnitCounts),
     bestRun: garden(playDays, today).run,
-    wordsRead, gamesPlayed: gamesPlayed.length, totalGames: GAME_IDS.length,
+    wordsRead, gamesPlayed: gamesPlayed.filter((g) => CORE_GAME_IDS.includes(g)).length, totalGames: CORE_GAME_IDS.length,
   });
   const next: ProfileProgress = {
     ...progress, unitResults, playDays, gamesPlayed, wordsRead, owlItems,

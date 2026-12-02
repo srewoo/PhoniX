@@ -52,5 +52,11 @@
     "accent": "us",
     "text": "Tip and Hen nap in bed.",
     "heard": "Tip and hand nap in bed."
+  },
+  {
+    "key": "word.three",
+    "accent": "us",
+    "text": "three",
+    "heard": "3."
   }
 ]

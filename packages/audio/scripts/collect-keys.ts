@@ -43,7 +43,7 @@ export function collectAudioJobs(): AudioJob[] {
   for (const world of WORLDS) {
     world.units.forEach((unit) => unit.sentences.forEach((s, i) =>
       add({ key: sentenceAudioKey(unit.id, i), kind: 'text', text: s.text })));
-    world.storybook.pages.forEach((page, i) => add({ key: storyAudioKey(world.id, i), kind: 'text', text: page.text }));
+    (world.storybook?.pages ?? []).forEach((page, i) => add({ key: storyAudioKey(world.id, i), kind: 'text', text: page.text }));
   }
   Object.entries(INSTRUCTIONS).forEach(([key, text]) => add({ key, kind: 'text', text }));
   PRAISE.forEach((text, i) => add({ key: `praise.${i + 1}`, kind: 'text', text }));

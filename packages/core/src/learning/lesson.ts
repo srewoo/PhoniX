@@ -39,22 +39,48 @@ export interface LessonState {
   readonly checkRun?: number;
   /** A redo of just the check, started from the reward screen; never resumed as a whole lesson. */
   readonly checkOnly?: boolean;
+  /**
+   * A short lesson (for the youngest children), fixed when the lesson is made so it keeps its shape if the setting changes
+   * mid-lesson: speed sounds are one pass with no "which sound is missing" finale, the hunt has at most SHORT_HUNT_MAX
+   * rounds, and only the first game is played. Meet, meaning and the five-question check are unchanged. Absent = full lesson.
+   */
+  readonly short?: boolean;
+  /**
+   * A Listening Land lesson (world 0): intro, one listening game, then a check of that game. There is no speed, warm-up, hunt,
+   * meaning or second game. The game builds its own rounds from the lesson seed (as every game does), so the check is not
+   * stored here; `checkSize` is how many questions it has, so the score has a total.
+   */
+  readonly listen?: { readonly checkSize: number };
 }
+
+/** Most hunt rounds in a short lesson. */
+export const SHORT_HUNT_MAX = 4;
 
 export interface CreateLessonInput extends ItemInput {
   readonly dueItemIds: readonly string[];
   readonly now: number;
   /** Focus of each unit the child has completed, most recent first: feeds the speed-sounds step. */
   readonly completedFocus?: readonly (readonly string[])[];
+  /** Build a short lesson (see `LessonState.short`). */
+  readonly short?: boolean;
+}
+
+/** Listening Land: starts at the owl's intro, then the game, then the check (see `LessonState.listen`). */
+function createListeningLesson(input: CreateLessonInput): LessonState {
+  return {
+    unitId: input.unit.id, step: 'meet', speed: [], warmup: [], hunt: [], meaning: [], check: [], log: [], startedAt: input.now,
+    listen: { checkSize: CHECK_SIZE }, ...(input.short ? { short: true } : {}),
+  };
 }
 
 export function createLesson(input: CreateLessonInput): LessonState {
+  if (input.unit.listen) return createListeningLesson(input);
   const warmup = buildWarmup(input.dueItemIds, input);
   const meaning = buildMeaning(input);
   const check = buildCheck(input, meaning.check);
   // Picked last so it never changes the rounds the shared rng builds above.
   const speed = pickSpeedSounds({ currentFocus: input.unit.focus, completedFocus: input.completedFocus ?? [], catalog: input.catalog, rng: input.rng });
-  const hunt = pickHuntRounds({ unit: input.unit, catalog: input.catalog, pictures: input.pictures, wordBank: input.wordBank, pictureBank: input.pictureBank, pictureAlts: input.pictureAlts, rng: input.rng });
+  const hunt = pickHuntRounds({ unit: input.unit, catalog: input.catalog, pictures: input.pictures, wordBank: input.wordBank, pictureBank: input.pictureBank, pictureAlts: input.pictureAlts, rng: input.rng, ...(input.short ? { max: SHORT_HUNT_MAX } : {}) });
   return {
     unitId: input.unit.id,
     step: speed.length > 0 ? 'speed' : warmup.length > 0 ? 'warmup' : 'meet',
@@ -65,6 +91,7 @@ export function createLesson(input: CreateLessonInput): LessonState {
     check,
     log: [],
     startedAt: input.now,
+    ...(input.short ? { short: true } : {}),
   };
 }
 
@@ -78,6 +105,9 @@ export const freshCheck = (input: ItemInput): PickRound[] => buildCheck(input, b
 
 /** A lesson that is only the check, to do the check of a finished unit again. */
 export function createCheckRedo(input: ItemInput & { readonly now: number }): LessonState {
+  if (input.unit.listen) {
+    return { unitId: input.unit.id, step: 'check', warmup: [], meaning: [], check: [], log: [], startedAt: input.now, checkOnly: true, listen: { checkSize: CHECK_SIZE } };
+  }
   return {
     unitId: input.unit.id, step: 'check', warmup: [], meaning: [], check: freshCheck(input),
     log: [], startedAt: input.now, checkOnly: true,
@@ -88,6 +118,7 @@ export function nextStep(state: LessonState): LessonState {
   let index = Math.min(ORDER.indexOf(state.step) + 1, ORDER.length - 1);
   if (ORDER[index] === 'warmup' && state.warmup.length === 0) index += 1;
   if (ORDER[index] === 'hunt' && (state.hunt?.length ?? 0) === 0) index += 1;
+  if (ORDER[index] === 'game2' && (state.short === true || state.listen !== undefined)) index += 1;
   if (ORDER[index] === 'meaning' && state.meaning.length === 0) index += 1;
   return { ...state, step: ORDER[index] as LessonStep };
 }
@@ -102,7 +133,7 @@ export function checkScore(state: LessonState): { correct: number; total: number
     if (entry.step === 'check' && !firsts.has(entry.itemId)) firsts.set(entry.itemId, entry.correct);
   }
   const correct = [...firsts.values()].filter(Boolean).length;
-  const total = state.check.length;
+  const total = state.listen?.checkSize ?? state.check.length;
   return { correct, total, mastered: total > 0 && correct / total >= 0.8 };
 }
 
@@ -135,4 +166,8 @@ export const LessonStateSchema = z.object({
   checkFrom: z.number().int().min(0).optional(),
   checkRun: z.number().int().min(0).optional(),
   checkOnly: z.boolean().optional(),
+  /** Lessons saved before short lessons existed are full lessons. */
+  short: z.boolean().optional(),
+  /** Lessons saved before Listening Land existed have none. */
+  listen: z.object({ checkSize: z.number().int().min(1).max(10) }).optional(),
 });

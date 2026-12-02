@@ -35,6 +35,8 @@ export interface HuntInput {
    * A word is not asked about a sound when one of its other names would flip the answer.
    */
   readonly pictureAlts?: ReadonlyMap<string, readonly string[]>;
+  /** Most rounds to build (default HUNT_MAX); short lessons use 4. */
+  readonly max?: number;
   readonly rng: Rng;
 }
 
@@ -101,7 +103,7 @@ export function pickHuntRounds(input: HuntInput): HuntRound[] {
   const pool = [...input.rng.shuffle(taught), ...input.rng.shuffle(collect(input.pictureBank?.values() ?? []))];
   const sounds = input.rng.shuffle(huntSounds(input, pool));
   if (sounds.length === 0) return [];
-  const kinds = input.rng.shuffle(Array.from({ length: HUNT_MAX }, (_, i) => (i % 2 === 0 ? 'yes' : 'no') as 'yes' | 'no'));
+  const kinds = input.rng.shuffle(Array.from({ length: Math.max(HUNT_MIN, Math.min(HUNT_MAX, input.max ?? HUNT_MAX)) }, (_, i) => (i % 2 === 0 ? 'yes' : 'no') as 'yes' | 'no'));
   const used = new Set<string>();
   const pics = new Set<string>();
   const rounds: HuntRound[] = [];

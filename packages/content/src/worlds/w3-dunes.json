@@ -60,6 +60,7 @@
         { "text": "thick", "graphemes": ["th", "i", "ck"] },
         { "text": "thump", "graphemes": ["th", "u", "m", "p"] },
         { "text": "thud", "graphemes": ["th", "u", "d"] },
+        { "text": "think", "graphemes": ["th", "i", "n", "k"], "picture": "🤔" },
         { "text": "bath", "graphemes": ["b", "a", "th"],
           "picture": "🛁" },
         { "text": "math", "graphemes": ["m", "a", "th"] },

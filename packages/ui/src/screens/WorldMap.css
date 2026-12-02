@@ -13,3 +13,5 @@
 .node__dot { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--cocoa); background: var(--cream); font-size: 0.9rem; cursor: pointer; }
 .node--locked .node__dot { border-style: dashed; background: transparent; }
 .map__panel { display: flex; flex-direction: column; gap: var(--space-6); }
+.map__skip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); background: #fff; border: 2px dashed var(--cocoa); border-radius: var(--radius-card); padding: var(--space-3) var(--space-4); }
+.map__skip p { margin: 0; flex: 1 1 14rem; }

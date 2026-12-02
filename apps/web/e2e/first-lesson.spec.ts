@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { answerUntilRight, finishHunt, onboard, skipSpeedSounds } from './helpers';
+import { answerUntilRight, finishHunt, fullLessons, onboard, skipSpeedSounds } from './helpers';
 import { playLesson } from './lessonBot';
 
 const ORIGIN = 'http://localhost:4173';
@@ -12,6 +12,7 @@ test('a new explorer completes the first lesson and earns a sticker', async ({ p
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
   await onboard(page);
+  await fullLessons(page); // Basic defaults to short lessons; this flow plays the full lesson
   await page.getByRole('button', { name: /play s a t p/i }).click();
   await skipSpeedSounds(page);
   await page.getByRole('button', { name: /i am ready to play/i }).click();

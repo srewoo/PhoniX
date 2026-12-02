@@ -7,7 +7,7 @@ import { FakeAudio } from '../audio/fakes';
 import { createAppStore } from '../state/appStore';
 import { AppProvider } from '../state/AppProvider';
 
-export async function renderApp(ui?: ReactElement, opts: { seed?: (repo: ProgressRepo) => Promise<void>; day?: string; persistent?: boolean } = {}) {
+export async function renderApp(ui?: ReactElement, opts: { seed?: (repo: ProgressRepo) => Promise<void>; day?: string; persistent?: boolean; welcome?: boolean } = {}) {
   const kv = new MemoryKv();
   const clock = fixedClock(opts.day ?? '2026-11-30', 1_000);
   const diagnostics = createDiagnostics(kv, clock);
@@ -17,6 +17,8 @@ export async function renderApp(ui?: ReactElement, opts: { seed?: (repo: Progres
   let n = 0;
   const deps = { repo, diagnostics, audio, clock, persistent: opts.persistent ?? true, newId: () => `p${++n}` };
   const store = createAppStore(deps);
+  // Most tests predate the first-run welcome pages; they start at setup unless a test asks for the welcome.
+  if (opts.welcome !== true) store.setState({ welcomeSeen: true });
   const user = userEvent.setup();
   render(<AppProvider deps={deps} store={store}>{ui ?? <App />}</AppProvider>);
   return { store, deps, audio, user };

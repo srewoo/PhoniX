@@ -3,6 +3,7 @@ import { screen, waitFor } from '@testing-library/react';
 import type { PickRound } from '@phonix/core';
 import { renderApp } from '../test/harness';
 import { PickStep } from './PickStep';
+import { expectPicture } from '../test/pictureAssert';
 
 const round: PickRound = { itemId: 'w:ship', prompt: 'word.ship', options: ['ship', 'sip'], answer: 'ship', display: 'word' };
 
@@ -33,7 +34,7 @@ describe('PickStep second miss (review M1)', () => {
   it('shows pictures, not words, for a picture round', async () => {
     const r: PickRound = { ...round, display: 'picture', pictures: { ship: '🚢', sip: '🥤' } };
     await renderApp(<PickStep rounds={[r]} instructionKey="instruction.check" />);
-    expect(screen.getByRole('button', { name: 'ship' })).toHaveTextContent('🚢');
+    expectPicture(screen.getByRole('button', { name: 'ship' }), '🚢');
     expect(screen.queryByText('ship')).toBeNull();
   });
   it('writes the heart word I as a capital', async () => {

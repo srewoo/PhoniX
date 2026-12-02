@@ -1,0 +1,29 @@
+/* Listening Land: pictures and big buttons only, never a letter. */
+.listen__pics { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }
+.listen__pic { min-width: 44px; min-height: 44px; font-size: clamp(4rem, 22vw, 6.5rem); line-height: 1; padding: var(--space-3) var(--space-5); background: var(--peach);
+  border: 3px solid var(--cocoa); border-radius: var(--radius-card); cursor: pointer; }
+.listen__pic:focus-visible { outline: 4px solid var(--cocoa); outline-offset: 3px; }
+.listen__pic--target { background: var(--butter); }
+.listen__choices .options__item { font-size: clamp(3rem, 16vw, 5rem); }
+.sayit { display: grid; gap: var(--space-2); justify-items: center; }
+.sayit__prompt { margin: 0; font-size: 1.25rem; font-weight: 700; }
+/* Clap the beats */
+.drum, .drum.speak--basic { display: grid; place-items: center; width: clamp(9rem, 48vw, 12rem); aspect-ratio: 1; border-radius: 50%; border: 6px solid var(--cocoa); background: var(--coral); color: var(--cocoa);
+  font-size: clamp(4rem, 20vw, 5.5rem); cursor: pointer; touch-action: manipulation; user-select: none; }
+.drum .speak__icon { font-size: inherit; }
+.drum:focus-visible { outline: 5px solid var(--cocoa); outline-offset: 4px; }
+.drum:active { transform: scale(0.96); }
+.drum:disabled { opacity: 0.5; cursor: default; }
+.beats { display: flex; gap: var(--space-3); justify-content: center; align-items: center; list-style: none; padding: 0; margin: 0; min-height: 2.5rem; }
+.beats__dot { width: 2rem; height: 2rem; border-radius: 50%; background: var(--cocoa); }
+.beats--answer .beats__dot { background: var(--mint); border: 3px solid var(--cocoa); }
+@media (prefers-reduced-motion: no-preference) { .beats__dot { animation: beat-pop 220ms var(--ease-pop); } }
+@keyframes beat-pop { from { transform: scale(0.3); } to { transform: scale(1); } }
+.beats__count { margin: 0; font-size: 1.25rem; font-weight: 700; text-align: center; }
+.beats__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+/* Intro card */
+.listen-intro { display: grid; gap: var(--space-4); justify-items: center; text-align: center; }
+.listen-intro__text { margin: 0; font-size: 1.25rem; max-width: 32rem; }
+.listen-intro__examples { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-5); }
+.listen-intro__example { display: grid; justify-items: center; gap: var(--space-2); font-size: clamp(3rem, 16vw, 4.5rem); line-height: 1; }
+.listen-intro__controls { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); }

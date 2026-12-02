@@ -2,6 +2,8 @@ import { graphemeAudioKey, sentenceAudioKey, wordAudioKey, type LessonState, typ
 import { GRAPHEMES, storyForUnit, storyKey, tipKey, tipsForFocus } from '@phonix/content';
 import { FINALE_MIN } from '../screens/finaleRounds';
 import { CHECK_INSTRUCTION_KEYS } from './checkInstruction';
+import { listeningAudioKeys } from './listeningAudio';
+import { TRACE_AUDIO_KEYS, traceLetter } from '../tracing/traceLogic';
 
 /** Feedback, teaching and spoken-label clips any lesson can play. */
 const LESSON_EXTRAS = [
@@ -13,7 +15,7 @@ const LESSON_EXTRAS = [
 ];
 
 /** What the speed-sounds step plays: its instructions and button labels, plus each sound it drills. */
-const SPEED_EXTRAS = ['instruction.speed', 'instruction.speed-faster', 'instruction.label-skip', 'instruction.label-hear-it'];
+const SPEED_EXTRAS = ['instruction.speed', 'instruction.speed-faster', 'instruction.say-it', 'instruction.label-skip', 'instruction.label-hear-it'];
 
 /** What the sound-hunt step says besides the words and sounds of its rounds. */
 const HUNT_EXTRAS = [
@@ -30,6 +32,7 @@ function storyKeys(unit: Unit): string[] {
 
 /** Every clip a lesson can need, decoded up front so no first sound is clipped. */
 export function lessonAudioKeys(unit: Unit, lesson: LessonState): string[] {
+  if (unit.listen) return listeningAudioKeys(unit);
   const rounds = [...lesson.warmup, ...lesson.meaning, ...lesson.check];
   const speed = lesson.speed ?? [];
   const hunt = lesson.hunt ?? [];
@@ -47,17 +50,19 @@ export function lessonAudioKeys(unit: Unit, lesson: LessonState): string[] {
     ...rounds.flatMap((r) => Object.values(r.phrases ?? {}).flatMap((p) => p.keys)),
     ...(lesson.meaning.length > 0 ? ['instruction.meaning'] : []),
     ...(speed.length > 0 ? SPEED_EXTRAS : []),
-    ...(speed.length >= FINALE_MIN ? FINALE_EXTRAS : []),
+    ...(speed.length >= FINALE_MIN && lesson.short !== true ? FINALE_EXTRAS : []),
     ...hunt.map((h) => wordAudioKey(h.word)),
     ...(hunt.length > 0 ? HUNT_EXTRAS : []),
-    'instruction.label-next-sound', 'instruction.label-previous-sound',
+    'instruction.label-next-sound', 'instruction.label-previous-sound', 'instruction.say-it',
     // The end-of-lesson challenge card's spoken lines and labels.
     'instruction.challenge-intro', 'instruction.label-challenge', 'instruction.label-hear-word', 'instruction.label-close',
     // "How to say it" tips on the meet card, and the control that says one again.
     ...tipsForFocus(unit.focus.map((id) => GRAPHEMES.get(id))).flatMap((t) => (t ? [tipKey(t.phoneme)] : [])),
     'instruction.label-hear-tip', 'instruction.label-read-chunks',
     ...storyKeys(unit),
-    ...unit.games.map((g) => `instruction.${g}`),
+    ...(lesson.short ? unit.games.slice(0, 1) : unit.games).map((g) => `instruction.${g}`),
+    // Letter tracing on the meet card (single letters only).
+    ...(unit.focus.some((id) => { const g = GRAPHEMES.get(id); return g !== undefined && traceLetter(g) !== undefined; }) ? TRACE_AUDIO_KEYS : []),
     'instruction.warmup', 'instruction.meet', 'instruction.check', ...CHECK_INSTRUCTION_KEYS, ...LESSON_EXTRAS,
   ];
 }

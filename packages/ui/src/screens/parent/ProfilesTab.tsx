@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button } from '../../components/Button';
 import { useApp } from '../../state/AppProvider';
+import { ChildSettings } from './ChildSettings';
 import { useGuarded } from './useGuarded';
 
 export function ProfilesTab() {
@@ -16,6 +17,7 @@ export function ProfilesTab() {
       {profiles.map((p) => (
         <li key={p.id}>
           <span>{p.name || `${p.owlColour} owl`}, {p.level}</span>
+          <ChildSettings profile={p} />
           {confirming === p.id ? (
             <span className="row">
               <span>Delete this explorer and all their progress? This cannot be undone.</span>

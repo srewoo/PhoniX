@@ -1,11 +1,13 @@
 import { GAME_LEVELS, type GameId } from '../model/games';
 import type { Unit, Word, World } from '../model/schema';
 import type { GraphemeCatalog, Level } from '../model/types';
+import { LISTENING_UNIT_COUNT } from './listening';
 import { rimeOf, spell, tokenize } from './spell';
 
+/** Units in worlds 1 to 8 (index = world id - 1). World 0, Listening Land, has LISTENING_UNIT_COUNT. */
 export const WORLD_UNIT_COUNTS = [10, 8, 9, 7, 14, 10, 10, 8] as const;
 export const WORLD_LEVELS: Readonly<Record<number, Level>> = {
-  1: 'basic', 2: 'basic', 3: 'basic', 4: 'intermediate', 5: 'intermediate', 6: 'intermediate', 7: 'advanced', 8: 'advanced',
+  0: 'basic', 1: 'basic', 2: 'basic', 3: 'basic', 4: 'intermediate', 5: 'intermediate', 6: 'intermediate', 7: 'advanced', 8: 'advanced',
 };
 
 const DOUBLED_CONSONANTS: ReadonlySet<string> = new Set(['bb', 'dd', 'gg', 'mm', 'nn', 'pp', 'rr', 'tt']);
@@ -14,7 +16,8 @@ const DOUBLED_CONSONANTS: ReadonlySet<string> = new Set(['bb', 'dd', 'gg', 'mm',
 const isTaught = (id: string, known: ReadonlySet<string>): boolean =>
   known.has(id) || (DOUBLED_CONSONANTS.has(id) && known.has(id.slice(0, 1)));
 
-export function checkWord(unitId: string, word: Word, known: ReadonlySet<string>, catalog: GraphemeCatalog): string[] {
+/** `taughtOnly: false` (Listening Land): the word must still be spelled by real graphemes, but none needs to be taught. */
+export function checkWord(unitId: string, word: Word, known: ReadonlySet<string>, catalog: GraphemeCatalog, taughtOnly = true): string[] {
   const missing = word.graphemes.filter((id) => !catalog.has(id));
   if (missing.length > 0) return missing.map((id) => `${unitId}: word "${word.text}" has unknown grapheme "${id}"`);
   const errors: string[] = [];
@@ -25,7 +28,7 @@ export function checkWord(unitId: string, word: Word, known: ReadonlySet<string>
     const reason = err instanceof Error ? err.message : String(err);
     errors.push(`${unitId}: word "${word.text}" cannot be spelled: ${reason}`);
   }
-  for (const id of word.graphemes) {
+  for (const id of taughtOnly ? word.graphemes : []) {
     if (!isTaught(id, known)) errors.push(`${unitId}: word "${word.text}" uses untaught grapheme "${id}"`);
   }
   return errors;
@@ -60,6 +63,8 @@ function checkSorting(unit: Unit): string | null {
 }
 
 const GAME_RULES: Readonly<Record<GameId, GameRule>> = {
+  // Listening Land's own games are checked by `checkListeningUnit`.
+  'rhyme-time': () => null, 'clap-beats': () => null, 'sound-talk': () => null, 'i-spy': () => null,
   'sound-pop': (u) => (u.focus.length > 0 ? null : 'sound-pop needs focus graphemes'),
   'sound-slide': (u, level) => {
     // Basic answers are pictures (the child blends by ear), so Basic needs 4 pictured words to pick from.
@@ -107,11 +112,11 @@ export function checkWorldSet(worlds: readonly World[], requireAll: boolean): st
   if (new Set(ids).size !== ids.length) errors.push('curriculum: duplicate world ids');
   for (const world of worlds) {
     if (WORLD_LEVELS[world.id] !== world.level) errors.push(`${world.slug}: level must be ${WORLD_LEVELS[world.id]}`);
-    const expected = WORLD_UNIT_COUNTS[world.id - 1];
+    const expected = world.id === 0 ? LISTENING_UNIT_COUNT : WORLD_UNIT_COUNTS[world.id - 1];
     if (requireAll && world.units.length !== expected) errors.push(`${world.slug}: expected ${expected} units, found ${world.units.length}`);
   }
   if (requireAll) {
-    for (let id = 1; id <= 8; id++) if (!ids.includes(id)) errors.push(`curriculum: missing world ${id}`);
+    for (let id = 0; id <= 8; id++) if (!ids.includes(id)) errors.push(`curriculum: missing world ${id}`);
   }
   return errors;
 }

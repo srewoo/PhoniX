@@ -1,7 +1,8 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { graphemeAudioKey, letterLayout, wordAudioKey } from '@phonix/core';
 import { GRAPHEMES } from '@phonix/content';
 import { GameShell } from '../../components/GameShell';
+import { Picture } from '../../components/Picture';
 import { LetterRow } from '../../components/LetterRow';
 import { OptionGrid } from '../../components/OptionGrid';
 import { SpeakButton } from '../../components/SpeakButton';
@@ -14,6 +15,9 @@ import { buildSlideRounds, type SlideRound } from './logic';
 import '../games.css';
 
 export { buildSlideRounds, type SlideRound };
+
+/** A picture option shows its illustration; an option with no picture shows the word. */
+const slideLabel = (emoji: string | undefined, word: string): ReactNode => (emoji ? <Picture emoji={emoji} /> : word);
 
 interface BodyProps {
   readonly round: SlideRound;
@@ -56,7 +60,7 @@ function SlideBody({ round, props, feedback, wrongPicks, submit }: BodyProps) {
           <SpeakButton className="big-listen" audio={audio} level={level} icon="🔁" speak="instruction.label-sounds-again"
             onClick={() => void soundOut(audio, graphemes)}>Hear the sounds again</SpeakButton>
           <OptionGrid disabled={feedback === 'right' || feedback === 'reveal'} marks={marksFor(wrongPicks, feedback, round.word.text)}
-            options={round.options.map((o) => ({ id: o, label: round.pictures?.[o] ?? o, ariaLabel: o }))}
+            options={round.options.map((o) => ({ id: o, label: slideLabel(round.pictures?.[o], o), ariaLabel: o }))}
             onPick={(id) => submit(id === round.word.text, id)} />
         </>
       )}

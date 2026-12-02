@@ -1,6 +1,6 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import {
-  defaultHousehold, parseMemoryBoard, type ApplyResult, type Household, type LessonState, type Level, type MemoryBoard,
+  clearPractise, defaultHousehold, notePractise, parseMemoryBoard, type ApplyResult, type Household, type LessonState, type Level, type MemoryBoard,
   type Profile, type ProfileProgress,
 } from '@phonix/core';
 import type { AppDeps } from './deps';
@@ -24,11 +24,14 @@ export interface CoreState {
   storageNoticeDismissed: boolean;
   memory: MemoryBoard | null;
   suggestedLevel: Level | null;
+  /** The first-run welcome pages were seen or skipped this session (so the sound check does not bring them back). */
+  welcomeSeen: boolean;
   lesson: LessonState | null;
   /** `challenge`: the stretch word offered after a full lesson (absent after a check-only redo). */
   lastResult: (ApplyResult & { unitId: string; challenge?: string }) | null;
   go(screen: Screen): void;
   setSuggestedLevel(level: Level | null): void;
+  seeWelcome(): void;
   init(): Promise<void>;
   createProfile(input: { name: string; owlColour: Profile['owlColour']; level: Level }): Promise<void>;
   selectProfile(id: string): Promise<void>;
@@ -37,6 +40,14 @@ export interface CoreState {
   setLevel(level: Level): Promise<void>;
   updateHousehold(patch: Partial<Household>): Promise<void>;
   equip(itemIds: string[]): Promise<void>;
+  /** Grown-up settings for one explorer (short lessons, "I sit with my child"). */
+  updateProfile(id: string, patch: Partial<Pick<Profile, 'shortLessons' | 'grownUpListening' | 'listeningFirst'>>): Promise<void>;
+  /** "Skip to letters": World 1 opens for the current explorer without finishing Listening Land. */
+  skipToLetters(): Promise<void>;
+  /** A grown-up tapped "Try again" on a sound: remember it for the "Sounds to practise" list. Never scored. */
+  noteTryAgain(graphemeId: string): void;
+  /** Empties an explorer's "Sounds to practise" list. */
+  clearPractise(id: string): Promise<void>;
   deleteProfile(id: string): Promise<void>;
   deleteAllData(): Promise<void>;
   /** Storage stopped working: keep playing in memory and show the grown-up notice (spec section 12). */
@@ -55,9 +66,10 @@ export function coreSlice(deps: AppDeps, set: Set, get: Get): CoreState {
   return {
     screen: { name: 'loading' }, household: defaultHousehold(), profiles: [], profile: null, progress: null,
     sessionStartedAt: clock.now(), persistent: deps.persistent, storageNoticeDismissed: false, memory: null,
-    suggestedLevel: null, lesson: null, lastResult: null,
+    suggestedLevel: null, welcomeSeen: false, lesson: null, lastResult: null,
     go: (screen) => set({ screen }),
     setSuggestedLevel: (level) => set({ suggestedLevel: level }),
+    seeWelcome: () => set({ welcomeSeen: true }),
     async init() {
       try {
         const [household, profiles] = await Promise.all([repo.household(), repo.profiles()]);
@@ -71,7 +83,8 @@ export function coreSlice(deps: AppDeps, set: Set, get: Get): CoreState {
     },
     async createProfile({ name, owlColour, level }) {
       try {
-        const profile: Profile = { id: deps.newId(), name: name.trim().slice(0, 20), owlColour, level, createdAt: clock.today() };
+        // A new Basic explorer starts in Listening Land (World 1 waits until it is done or skipped).
+        const profile: Profile = { id: deps.newId(), name: name.trim().slice(0, 20), owlColour, level, createdAt: clock.today(), ...(level === 'basic' ? { listeningFirst: true } : {}) };
         await repo.saveProfile(profile);
         set({ profiles: await repo.profiles() });
         await get().selectProfile(profile.id);
@@ -127,6 +140,29 @@ export function coreSlice(deps: AppDeps, set: Set, get: Get): CoreState {
       const next = await repo.updateProgress(profile.id, (p) => ({ ...p, equipped: itemIds.filter((id) => p.owlItems.includes(id)) }));
       set({ progress: next });
     },
+    async updateProfile(id, patch) {
+      const current = get().profiles.find((p) => p.id === id);
+      if (!current) return;
+      const next = { ...current, ...patch };
+      await repo.saveProfile(next);
+      const profiles = await repo.profiles();
+      set(get().profile?.id === id ? { profiles, profile: next } : { profiles });
+    },
+    async skipToLetters() {
+      const id = get().profile?.id;
+      if (id) await get().updateProfile(id, { listeningFirst: false });
+    },
+    noteTryAgain(graphemeId) {
+      const id = get().profile?.id;
+      if (!id) return;
+      repo.updateProgress(id, (p) => notePractise(p, graphemeId, clock.now()))
+        .then((progress) => { if (get().profile?.id === id) set({ progress }); })
+        .catch((e: unknown) => { void safeRecord(deps, 'practise-save-failed', e); });
+    },
+    async clearPractise(id) {
+      const progress = await repo.updateProgress(id, clearPractise);
+      if (get().profile?.id === id) set({ progress });
+    },
     async deleteProfile(id) {
       await repo.deleteProfile(id);
       const profiles = await repo.profiles();
@@ -137,7 +173,8 @@ export function coreSlice(deps: AppDeps, set: Set, get: Get): CoreState {
     async deleteAllData() {
       await repo.clearAll();
       audio.stopMusic();
-      set({ profiles: [], profile: null, progress: null, memory: null, lesson: null, household: defaultHousehold(), screen: { name: 'onboarding' } });
+      // A wiped device is a fresh install again: the welcome pages come back.
+      set({ profiles: [], profile: null, progress: null, memory: null, lesson: null, household: defaultHousehold(), welcomeSeen: false, screen: { name: 'onboarding' } });
     },
     async storageLost(error) {
       console.error('PhoniX storage failed; continuing in memory for this session', error);

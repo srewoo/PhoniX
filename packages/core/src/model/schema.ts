@@ -15,6 +15,8 @@ export const WordSchema = z
     from: lowerWord.optional(),
     /** Magic Wand: label on the wand, e.g. "e" or "ing". */
     wand: z.string().min(1).max(6).optional(),
+    /** Clap the beats (Listening Land): how many beats the spoken word has, when `syllables` does not say (sun is 1). */
+    beats: z.number().int().min(1).max(4).optional(),
   })
   .strict();
 
@@ -27,9 +29,22 @@ export const SentenceSchema = z
   })
   .strict();
 
+/**
+ * Listening Land units teach by ear only: no letters are shown and nothing is taught, so `focus` is empty.
+ * rhyme: groups of pictured words that rhyme (every word is one of the unit's words). spy: the first sounds asked about
+ * (consonant grapheme ids, chosen because they are easy to hear, not because they were taught).
+ */
+export const ListenSchema = z
+  .object({
+    kind: z.enum(['rhyme', 'beats', 'blend', 'spy']),
+    rhymes: z.array(z.array(lowerWord).min(2)).optional(),
+    sounds: z.array(z.string().min(1)).optional(),
+  })
+  .strict();
+
 export const UnitSchema = z
   .object({
-    id: z.string().regex(/^w[1-8]-u\d{2}$/),
+    id: z.string().regex(/^w[0-8]-u\d{2}$/),
     title: z.string().min(2).max(40),
     focus: z.array(z.string().min(1)),
     rule: z.string().min(4).max(120).optional(),
@@ -41,6 +56,8 @@ export const UnitSchema = z
     /** Meaning round (prefix/suffix units): words of this unit built from a taught base + the unit's affix. */
     meanings: z.array(lowerWord).optional(),
     uk: z.object({ words: z.array(WordSchema).min(6) }).strict().optional(),
+    /** Present only on Listening Land (world 0) units. */
+    listen: ListenSchema.optional(),
   })
   .strict();
 
@@ -55,15 +72,17 @@ export const StorybookSchema = z
 
 export const WorldSchema = z
   .object({
-    id: z.number().int().min(1).max(8),
+    id: z.number().int().min(0).max(8),
     slug: z.string().regex(/^[a-z-]+$/),
     title: z.string().min(2).max(40),
     level: z.enum(LEVELS),
     units: z.array(UnitSchema).min(1),
-    storybook: StorybookSchema,
+    /** Listening Land has no storybook (nothing is read there). */
+    storybook: StorybookSchema.optional(),
   })
   .strict();
 
+export type Listen = z.output<typeof ListenSchema>;
 export type Word = z.output<typeof WordSchema>;
 export type Sentence = z.output<typeof SentenceSchema>;
 export type Unit = z.output<typeof UnitSchema>;

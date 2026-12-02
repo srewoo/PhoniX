@@ -9,7 +9,7 @@ describe('game registry', () => {
   });
   it('builds valid rounds for every game in every unit of the curriculum', () => {
     const units = allUnits();
-    expect(units.length).toBe(76);
+    expect(units.length).toBe(80); // 76 that teach letters and the 4 of Listening Land
     const exercised = new Set<string>();
     for (const { world, unit } of units) {
       for (const gameId of unit.games) {

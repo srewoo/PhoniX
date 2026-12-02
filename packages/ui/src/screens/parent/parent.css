@@ -9,3 +9,9 @@
 .parent__form label { display: flex; gap: var(--space-2); align-items: center; min-height: var(--tap-min); }
 .parent__list { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
 .parent__prose { max-width: 60ch; }
+.parent__pointer { margin: 0 0 var(--space-3); }
+.parent__link { background: none; border: 0; padding: 0; min-height: var(--tap-min); color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.parent__tips { display: grid; gap: var(--space-3); padding-left: 1.25rem; line-height: 1.5; }
+.parent__child-settings { border: 0; padding: 0; display: grid; gap: var(--space-2); }
+.parent__child-settings label { display: flex; gap: var(--space-2); align-items: flex-start; min-height: var(--tap-min); }
+.parent__child-settings small { display: block; opacity: 0.8; }

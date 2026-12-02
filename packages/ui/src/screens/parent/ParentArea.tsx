@@ -1,6 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react';
 import { Button } from '../../components/Button';
 import { useApp } from '../../state/AppProvider';
+import { HelpTab } from './HelpTab';
 import { DiagnosticsTab } from './DiagnosticsTab';
 import { PrivacyTab } from './PrivacyTab';
 import { ProfilesTab } from './ProfilesTab';
@@ -12,6 +13,7 @@ const TABS = [
   { id: 'progress', label: 'Progress', Panel: ProgressTab },
   { id: 'settings', label: 'Settings', Panel: SettingsTab },
   { id: 'profiles', label: 'Explorers', Panel: ProfilesTab },
+  { id: 'help', label: 'How to help', Panel: HelpTab },
   { id: 'privacy', label: 'Privacy', Panel: PrivacyTab },
   { id: 'diagnostics', label: 'Diagnostics', Panel: DiagnosticsTab },
 ] as const;
@@ -41,6 +43,7 @@ export function ParentArea() {
   return (
     <main className="screen parent">
       <header className="row"><h1>For grown-ups</h1><Button variant="quiet" size="md" onClick={() => go({ name: 'profiles' })}>Done</Button></header>
+      <p className="parent__pointer">Sitting with your child? <button type="button" className="parent__link" onClick={() => setActive(TABS.findIndex((t) => t.id === 'help'))}>Read How to help</button> for a few quick tips.</p>
       <div role="tablist" aria-label="Parent sections" className="parent__tabs">
         {TABS.map((t, i) => (
           <button key={t.id} ref={(el) => { tabRefs.current[i] = el; }} role="tab" id={`tab-${t.id}`} aria-selected={i === active}

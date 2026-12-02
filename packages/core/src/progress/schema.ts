@@ -19,6 +19,15 @@ export const ProfileSchema = z.object({
   owlColour: z.enum(OWL_COLOURS),
   level: z.enum(LEVELS),
   createdAt: isoDay,
+  /** Short lessons on/off. Absent = follow the level (on for Basic); see `shortLessonsOn`. */
+  shortLessons: z.boolean().optional(),
+  /** "I sit with my child": the grown-up marks sounds the child says. Absent = off. */
+  grownUpListening: z.boolean().optional(),
+  /**
+   * A new Basic explorer starts in Listening Land: World 1 stays locked until Listening Land is finished or skipped ("Skip to
+   * letters" sets this false). Absent (every profile made before Listening Land) = World 1 is open, nobody is sent back.
+   */
+  listeningFirst: z.boolean().optional(),
 }).strict();
 
 const SrsItemSchema = z.object({
@@ -46,7 +55,12 @@ export const ProgressSchema = z.object({
   wordsRead: z.number().int().min(0),
   gamesPlayed: z.array(z.enum(GAME_IDS)),
   memoryPlayedOn: isoDay.nullable(),
+  /** Sounds a grown-up asked to try again, by grapheme id (local only; not scored). Absent in older saves. */
+  practise: z.record(z.string(), z.object({ count: z.number().int().min(1), lastAt: z.number().min(0) }).strict()).optional(),
 }).strict();
+
+/** Short lessons: the grown-up's choice if they made one, else on for Basic children only (no stored migration needed). */
+export const shortLessonsOn = (p: Pick<Profile, 'level' | 'shortLessons'>): boolean => p.shortLessons ?? p.level === 'basic';
 
 export type Household = z.output<typeof HouseholdSchema>;
 export type Profile = z.output<typeof ProfileSchema>;

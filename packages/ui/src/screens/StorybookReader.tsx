@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { displayTokens, storyAudioKey, wordAudioKey } from '@phonix/core';
 import { WORLDS } from '@phonix/content';
+import { preloadPictures } from '../state/lessonPictures';
 import { SpeakButton } from '../components/SpeakButton';
+import { Picture } from '../components/Picture';
 import { useApp, useDeps } from '../state/AppProvider';
 import './collection.css';
 
@@ -11,13 +13,15 @@ export function StorybookReader({ worldId }: { readonly worldId: number }) {
   const level = useApp((s) => s.profile?.level ?? 'basic');
   const [page, setPage] = useState(0);
   const book = WORLDS.find((w) => w.id === worldId)?.storybook;
+  const upcoming = book?.pages[page + 1]?.picture;
+  useEffect(() => { if (upcoming) preloadPictures([upcoming]); }, [upcoming]);
   if (!book) return null;
   const current = book.pages[page];
   const turn = (next: number) => { audio.stopVoice(); setPage(next); };
   return (
     <main className="screen story">
       <h1>{book.title}</h1>
-      {current?.picture && <p className="story__picture" aria-hidden="true">{current.picture}</p>}
+      {current?.picture && <p className="story__picture" aria-hidden="true"><Picture emoji={current.picture} /></p>}
       <p className="story__text">
         {/* The page keeps its capitals and punctuation (concepts of print); the token only picks the word clip. */}
         {displayTokens(current?.text ?? '').map((t, i) => (

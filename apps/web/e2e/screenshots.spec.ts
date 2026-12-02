@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { finishHunt, onboard, skipSpeedSounds } from './helpers';
+import { finishHunt, onboard, skipSpeedSounds, skipWelcome } from './helpers';
 
 /** Saves a full-page PNG and fails if the page scrolls sideways at this viewport width. */
 async function shoot(page: Page, path: string): Promise<void> {
@@ -22,6 +22,9 @@ for (const width of [400, 1280]) {
     test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
+    await page.getByRole('heading', { name: 'Welcome to PhoniX' }).waitFor();
+    await shoot(page, `docs/screenshots/${width}-welcome.png`);
+    await skipWelcome(page);
     await page.getByRole('button', { name: /start my adventure/i }).waitFor();
     await shoot(page, `docs/screenshots/${width}-onboarding.png`);
     await onboard(page);
@@ -35,7 +38,7 @@ for (const width of [400, 1280]) {
       await shoot(page, `docs/screenshots/${width}-${name}-meet.png`);
       await page.getByRole('button', { name: /i am ready to play/i }).click();
       await finishHunt(page);
-      await expect(page.getByRole('list', { name: /step [3-5] of [5-7]/i })).toBeVisible();
+      await expect(page.getByRole('list', { name: /step [2-5] of [4-7]/i })).toBeVisible();
       await shoot(page, `docs/screenshots/${width}-${name}-game1.png`);
       await page.getByRole('button', { name: /back to the map/i }).click();
     }

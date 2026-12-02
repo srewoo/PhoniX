@@ -34,7 +34,7 @@ export function RewardScreen() {
   const best = Math.max(result.stars, progress.unitResults[result.unitId]?.bestStars ?? 1) as 1 | 2 | 3;
   return (
     <main className="screen screen--centre">
-      <Owl colour={profile.owlColour} mood="happy" items={progress.equipped} size={180} label="Your owl is happy" />
+      <Owl colour={profile.owlColour} mood="happy" wiggle items={progress.equipped} size={180} label="Your owl is happy" />
       <h1>You finished <RichText text={title} /></h1>
       {/* The saved best: a redo that scores lower never looks like the stars were lost. */}
       <Stars count={best} />

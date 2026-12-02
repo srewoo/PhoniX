@@ -7,7 +7,8 @@ import { findUnit, taughtGraphemesThrough } from '@phonix/content';
  */
 export function challengeFor(lesson: LessonState, accent: Accent): string | undefined {
   const ref = findUnit(lesson.unitId);
-  if (!ref || lesson.checkOnly) return undefined;
+  // Listening Land teaches no letters, so there is nothing to stretch to.
+  if (!ref || lesson.checkOnly || ref.unit.listen) return undefined;
   return pickChallengeWord({
     unit: resolveUnit(ref.unit, accent),
     worldUnits: ref.world.units.map((u) => resolveUnit(u, accent)),

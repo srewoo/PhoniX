@@ -1,6 +1,6 @@
 # PhoniX
 
-PhoniX is a phonics app for children aged 4 to 12. A child picks an owl, chooses a starting level (Basic, Intermediate or Advanced) and works through short lessons: review earlier sounds, meet a sound or spelling pattern, play two small games, then a five question check (see "How a lesson teaches" below). Finished lessons earn stickers, owl clothes and badges. A grown-ups area (behind a hold-and-answer gate) shows progress, settings and data controls.
+PhoniX is a phonics app for children aged 4 to 12. A child picks an owl, chooses a starting level (Basic, Intermediate or Advanced) and works through short lessons: review earlier sounds, meet a sound or spelling pattern, play two small games, then a five question check (see "How a lesson teaches" below). Finished lessons earn stickers, owl clothes and badges. A grown-ups area (behind a hold-and-answer gate) shows progress, settings and data controls. On a fresh install, three short welcome pages explain what PhoniX is, how to use it and how it helps (each can be read aloud, and Skip goes straight to setup).
 
 It ships as one web app that runs in three places:
 
@@ -8,7 +8,9 @@ It ships as one web app that runs in three places:
 - a Chrome extension (`apps/extension`, Manifest V3)
 - an Android app (`apps/android`, a Capacitor wrapper around the same web bundle)
 
-The 76 units are split over 8 worlds: Basic (worlds 1 to 3), Intermediate (worlds 4 to 6) and Advanced (worlds 7 and 8). A child can switch level at any time.
+The 80 units are split over 9 worlds: Basic (Listening Land, then worlds 1 to 3), Intermediate (worlds 4 to 6) and Advanced (worlds 7 and 8). A child can switch level at any time.
+
+**Listening Land (world 0)** comes first for Basic and teaches no letters at all: everything is by ear and pictures, as in the listening ("phase 1") work UK schools do before letters. Its four units are Rhyme time (do two words rhyme? which picture rhymes?), Clap the beats (tap a drum once per syllable, then Check; the beats show as dots), Sound talk (hear a word's sounds one by one and pick the picture, the same blend-by-ear round the Basic check uses) and I spy (the sound hunt on easy first sounds: s, m, f, sh, l). A new Basic explorer starts there with World 1 locked and a "Skip to letters" button on the map (a child or a grown-up can press it). Existing explorers are not sent back: World 1 stays open and Listening Land is an optional place on the map. Intermediate and Advanced explorers never start there.
 
 ## How a lesson teaches
 
@@ -18,14 +20,31 @@ The teaching methods follow common UK synthetic phonics practice. The wording, c
 |---|---|---|
 | Speed sounds | A quick flash of letter sounds already taught: the child says each one, then hears it. A second, faster pass follows, then "Which sound is missing?" (four sounds are shown, one is hidden). Not scored; Skip ends it. | From the second lesson, when 3 or more sounds have been taught (the finale needs 4). Not in worlds 7 and 8, which teach word parts and sentences. |
 | Warm-up | A few spaced-repetition review questions. | When items are due. |
-| Meet | The new sound or pattern. Words carry **sound buttons**: a dot under each single-letter sound and a dash under a multi-letter sound (sh, igh); tap one to hear it. The unit's focus spelling is coloured and bold. Longer words have **Read it in chunks** (the end is covered, then uncovered: st, op, stop). Easily confused sounds have a **how-to-say-it tip** ("hand on your throat: buzz or no buzz?"). Spelling rules have a short **rule story** with before/after words (cap → cape). Units with more than 4 sounds show one sound at a time. | Every lesson. Sound buttons, colour and chunks at Basic and Intermediate. |
+| Meet | The new sound or pattern. Single letters have **Trace it** (follow the path from the green dot with a finger, mouse or pen; **Show me** demonstrates the strokes). Words carry **sound buttons**: a dot under each single-letter sound and a dash under a multi-letter sound (sh, igh); tap one to hear it. The unit's focus spelling is coloured and bold. Longer words have **Read it in chunks** (the end is covered, then uncovered: st, op, stop). Easily confused sounds have a **how-to-say-it tip** ("hand on your throat: buzz or no buzz?"). Spelling rules have a short **rule story** with before/after words (cap → cape). Units with more than 4 sounds show one sound at a time. | Every lesson. Sound buttons, colour and chunks at Basic and Intermediate. |
 | Sound hunt | "Does it start with /p/?" picture questions, answered Yes or No, to practise hearing the first sound. Not scored. | Units in worlds 1 to 3 whose consonant starts enough pictured words. |
 | Two games | The unit's games. | Every lesson. |
 | Meaning | Prefix and suffix meanings. | World 7 units that have them. |
 | Check | Five scored questions. Blending questions say the sounds twice before the choices appear. The focus colour is off here so it cannot give away answers. | Every lesson; can be restarted (with an "Are you sure?" step) or redone from the reward screen. |
 | Reward | Stars (the saved best), stickers, and an optional **challenge word**: a harder word to read with sound buttons, checked with "Hear the word". | After a full lesson; the challenge word at Basic and Intermediate. |
 
-Where the pieces live: `packages/core/src/learning/` (`speed`, `hunt`, `challenge` and the lesson step order in `lesson.ts`), `packages/content/src/` (`tips.ts`, `stories.ts`, `chunks.ts`) and `packages/ui/src/` (`components/SoundButtons.tsx`, screens and games).
+**Grown-up settings per child** (grown-ups area, Explorers tab):
+
+- **Short lessons** (on by default for Basic, off for Intermediate and Advanced; a grown-up's choice, once made, wins). A short lesson has one pass of speed sounds with no "Which sound is missing?" finale, at most 4 sound hunt rounds and only the first game. Meet, meaning and the five-question check are unchanged. The lesson records that it is short when it starts, so changing the setting mid-lesson does not change its shape. Profiles saved before the setting existed have no stored value and simply follow the level.
+- **I sit with my child** (off by default). In the first pass of speed sounds and on the meet card, after a sound plays the child hears "Your turn. Say it!" (spoken on Basic) and a dashed "For grown-ups" strip offers "Said it" and "Try again". It never blocks (it moves on after a few seconds, and Next and Skip always work). "Try again" replays the sound and is remembered, on the device only, in the "Sounds to practise" list on the Progress tab (with a Clear button). Nothing is scored; stars and spaced repetition are unaffected. The microphone is not used.
+
+The grown-ups area also has a **How to help** tab: a short page of tips for sitting with a 4 to 6 year old.
+
+**Listening Land lessons** are shorter: the owl's spoken intro (instead of a meet card), one listening game (6 rounds, 4 in a short lesson), then a 5-question check made of that game's own round type, scored into stars like any unit. No speed sounds, warm-up, sound hunt, second game or challenge word, and nothing is added to spaced repetition or "words read" (its item ids start `l:`). With "I sit with my child" on, Sound talk and the "which one rhymes" rounds say "Your turn, say it!" after the word (a grown-up marks it; it never blocks and is not asked in the check). The lesson records `listen: { checkSize }` when it starts; the game builds its rounds from the lesson seed, so only the size is stored.
+
+**Listening Land (world 0)** comes before any letters, for Basic: Rhyme time, Clap the beats (syllables), Sound talk (blending whole words by ear) and I spy (first sounds), using pictures and audio only. A new Basic child starts there and can press "Skip to letters" on the map; existing children see it as optional.
+
+**Short lessons** (grown-ups area, per child; on by default at Basic): one game instead of two, one speed-sounds pass with no finale, at most 4 sound-hunt rounds. The 5-question check is unchanged, so stars stay comparable. A world 1 lesson is about 3.5 minutes instead of 5.
+
+**For grown-ups:** a "How to help" tab with tips for sitting with a child, and an optional "I sit with my child" mode. After a sound plays, the child is asked to say it and the grown-up taps "Said it" or "Try again"; "Try again" sounds build a "Sounds to practise" list on the Progress tab. Nothing in it is scored, and it never blocks the child (it times out).
+
+**Owl guide:** a small owl in the lesson header shows the instruction being spoken and reacts to answers.
+
+Where the pieces live: `packages/core/src/learning/` (`speed`, `hunt`, `challenge` and the lesson step order in `lesson.ts`), `packages/content/src/` (`tips.ts`, `stories.ts`, `chunks.ts`, `letterStrokes.ts`, `pictureNames.ts`, `listeningInstructions.ts`) and `packages/ui/src/` (`components/SoundButtons.tsx`, screens and games).
 
 ## Privacy: what is actually implemented
 
@@ -41,7 +60,7 @@ Where the pieces live: `packages/core/src/learning/` (`speed`, `hunt`, `challeng
 
 - **Draft audio.** Every word, sentence, story page and instruction is made with ElevenLabs (Matilda for US, Alice for UK) and was checked with Whisper; the 1,008 word clips were also checked by ear. They were made on the ElevenLabs free plan, which does not allow commercial use, so re-render them on a paid plan before a release (`packages/audio/README.md`). The 94 phoneme clips use the same voices: held sounds, long vowels and most stops are spoken by ElevenLabs; k, b, ch, dh, ng, ks and the short vowels are cut from the word clips (see `packages/audio/README.md`). All are `draft`; have the phonemes checked by a phonics teacher first, because they matter most for teaching. Check them by ear with `packages/audio/listen.html`.
 - **Placeholder icons.** The extension icons in `apps/extension/icons/` are placeholders until a logo is commissioned.
-- **Emoji pictures.** Word pictures are emoji, used as interim pictures until illustrations exist.
+- **Pictures.** Word pictures are bundled illustrations (Microsoft Fluent Emoji, 3D style, MIT) in `packages/audio/public/pictures/`, served next to the audio in every build. Content still stores the emoji (`picture: "🐱"`); `pictureSrc(emoji)` in `packages/content/src/pictures.ts` maps it to the file, and the `Picture` component falls back to the emoji if a file fails to load. These are third-party stock art, not commissioned illustrations: swap the files (same names) when original art exists.
 - **The owl** is a simple original SVG drawn in the palette from `DESIGN.md`.
 
 ## Develop
@@ -139,6 +158,8 @@ Worlds live in `packages/content/src/worlds/w<N>-<slug>.json`. Each unit has an 
 
 The rules for each level (what may be taught, in which order, and which words may appear) are in tasks 5 to 7 of `docs/superpowers/plans/2026-11-30-phonix-v1.md`. They are enforced by `validateCurriculum` in `packages/core/src/curriculum/validate.ts`: words may only use graphemes taught so far, each word's graphemes must spell it, unit ids must follow the world order, units from world 2 on need at least 8 words, and sentences and storybooks may only use words and heart words already taught.
 
+Listening Land (`w0-listening-land.json`) is the one world that teaches nothing. Its units have an empty `focus`, a `listen` block (`kind` rhyme, beats, blend or spy; rhyme lists its `rhymes` groups, spy its first `sounds`) and the matching listening game twice. Every word needs a picture and a word clip (words are checked for spelling, never for "taught"), and its words never count as taught: they are left out of the known words, word bank and sound hunt of later units. Beats come from a word's stored `syllables`, otherwise its explicit `beats` count (1 to 3). Pictures for rhyme and blend answers must not have another common name (see `pictureNames.ts`).
+
 To check your changes:
 
 ```bash
@@ -147,11 +168,15 @@ npx vitest run packages/content packages/core/src/curriculum
 
 If you add words, regenerate their audio (`npm run audio:generate`) so the clips exist.
 
-- **Pictures** (`picture` on a word) also feed the sound hunt: a consonant unit gets a hunt only when enough pictured words start with its sound. `packages/content/src/huntSweep.test.ts` lists which units must have one.
+- **Pictures** (`picture` on a word, an emoji) must have a bundled file: `packages/content/src/pictures.test.ts` fails if a used emoji has no PNG in `packages/audio/public/pictures/` or a PNG is unused. They also feed the sound hunt: a consonant unit gets a hunt only when enough pictured words start with its sound. `packages/content/src/huntSweep.test.ts` lists which units must have one.
 - **Tips** (`tips.ts`) are attached by phoneme, so every spelling of a sound gets its tip. **Rule stories** (`stories.ts`) are attached by unit; their before/after words must have word clips.
 - **Chunks** (`chunks.ts`) are computed, not authored: words with 4 or more graphemes split at stored syllables or at onset and rime.
 - New spoken lines go in `instructions.ts`; `npm run audio:generate` makes placeholder clips, then render them with ElevenLabs (`packages/audio/README.md`).
 
 ## Licences
 
-Andika (SIL Open Font License) is bundled locally so the app works offline. This repository has no licence file yet for the app itself.
+Andika (SIL Open Font License) is bundled locally so the app works offline.
+
+Pictures: Microsoft Fluent Emoji, MIT (3D style, copyright Microsoft Corporation). The files and the licence text are in `packages/audio/public/pictures/`.
+
+This repository has no licence file yet for the app itself.

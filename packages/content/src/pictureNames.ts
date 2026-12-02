@@ -17,7 +17,7 @@ const ALTERNATIVES: Readonly<Record<string, readonly string[]>> = {
   truck: ['lorry:l', 'van:v'], van: ['bus:b'], cookie: ['biscuit:b'], phone: ['mobile:m'], chip: ['fries:f'],
   // The picture shows a bigger idea.
   jet: ['plane:p', 'airplane:a'], airplane: ['plane:p', 'jet:j'], globe: ['world:w', 'planet:p'], map: ['world:w'],
-  camp: ['tent:t'], tent: ['camp:c'], rain: ['cloud:c'], gem: ['diamond:d', 'jewel:j'], third: ['bronze:b', 'medal:m'],
+  camp: ['tent:t'], tent: ['camp:c'], rain: ['cloud:c'], gem: ['diamond:d', 'jewel:j'], third: ['bronze:b', 'medal:m'], thunder: ['storm:s', 'lightning:l'],
 };
 
 /** Word to the first-sound grapheme ids of its other names (see ALTERNATIVES). */

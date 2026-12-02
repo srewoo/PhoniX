@@ -66,7 +66,7 @@ describe('validateCurriculum', () => {
   });
   it('flags storybook tokens that are not decodable yet', () => {
     const bad = world();
-    bad.storybook.pages[0] = { text: 'The ship sat.' };
+    bad.storybook!.pages[0] = { text: 'The ship sat.' };
     expect(run([bad])).toContain('meadow storybook: "the" is not a taught word or heart word');
   });
   it('requires all 8 worlds when asked', () => {

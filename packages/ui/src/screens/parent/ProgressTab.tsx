@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import type { Profile, ProfileProgress } from '@phonix/core';
+import { practiseList, type Profile, type ProfileProgress } from '@phonix/core';
 import { WORLDS } from '@phonix/content';
 import { Grapheme } from '../../components/GraphemeLabel';
+import { PractiseList } from './PractiseList';
 import { useApp, useDeps } from '../../state/AppProvider';
 
 type Row = { profile: Profile; progress: ProfileProgress };
@@ -10,7 +11,14 @@ export function ProgressTab() {
   const { repo, clock } = useDeps();
   const profiles = useApp((s) => s.profiles);
   const [rows, setRows] = useState<Row[] | null>(null);
+  const clearPractise = useApp((s) => s.clearPractise);
   const [failed, setFailed] = useState(false);
+  const clear = async (id: string) => {
+    try {
+      await clearPractise(id);
+      setRows((r) => r?.map((row) => (row.profile.id === id ? { ...row, progress: { ...row.progress, practise: undefined } } : row)) ?? r);
+    } catch { setFailed(true); }
+  };
   useEffect(() => {
     let live = true;
     Promise.all(profiles.map(async (profile) => ({ profile, progress: await repo.progress(profile.id) })))
@@ -38,6 +46,7 @@ export function ProgressTab() {
             </ul>
             <p>Sounds to revisit: {revisit.length ? revisit.map((id, i) => <span key={id}>{i > 0 && ', '}<Grapheme id={id} /></span>) : 'none right now'}</p>
             {words.length > 0 && <p>Words to revisit: {words.join(', ')}</p>}
+            <PractiseList entries={practiseList(progress)} name={profile.name || `${profile.owlColour} owl`} onClear={() => void clear(profile.id)} />
             <p>Minutes in the last 7 days: {last7.reduce((sum, d) => sum + (progress.minutesByDay[d] ?? 0), 0)}</p>
           </article>
         );

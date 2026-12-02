@@ -1,0 +1,8 @@
+/* Deliberately small, dashed and muted: a grown-up control, not one of the child's answer choices. */
+.grownup { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-2) var(--space-3);
+  border: 2px dashed var(--cocoa); border-radius: 12px; background: transparent; opacity: 0.85; font-size: 0.9rem; }
+.grownup__label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.grownup__btn { min-height: var(--tap-min); padding: 0 var(--space-3); border: 1px solid var(--cocoa); border-radius: 8px; background: #fff; color: var(--cocoa);
+  font: inherit; cursor: pointer; }
+.grownup__btn:focus-visible { outline: 3px solid var(--cocoa); outline-offset: 2px; }
+.grownup__btn:disabled { opacity: 0.5; cursor: default; }

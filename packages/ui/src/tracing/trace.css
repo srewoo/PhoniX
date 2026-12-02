@@ -1,0 +1,24 @@
+/* Letter tracing: an inline card like the challenge word, so nothing traps the child. */
+.trace { background: var(--peach); border-radius: var(--radius-card); padding: var(--space-4) var(--space-6); display: grid; gap: var(--space-3); justify-items: center; text-align: center; width: min(100%, 420px); box-sizing: border-box; }
+.trace__title { margin: 0; font-size: 1.25rem; }
+.trace__title:focus { outline: none; }
+.trace__hint { margin: 0; font-size: 1rem; }
+.trace__msg { margin: 0; min-height: 1.5em; font-weight: 700; }
+.trace__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+/* The canvas: square, as wide as the card allows. touch-action none so a finger traces instead of scrolling the page. */
+.trace__svg { width: min(100%, 340px); aspect-ratio: 1; background: var(--cream); border-radius: var(--radius-card); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; display: block; }
+.trace__rule { stroke: #D9C8AE; stroke-width: 0.6; stroke-dasharray: 2 2; }
+.trace__rule--base { stroke: #BFA98A; stroke-dasharray: none; }
+.trace__guide { fill: none; stroke: #E8DCC6; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.trace__guide.is-now { stroke: #DCCBAE; }
+.trace__guide.is-done { stroke: #8CCBA8; }
+.trace__guide-dot { fill: #E8DCC6; }
+.trace__guide-dot.is-done { fill: #8CCBA8; }
+.trace__start { fill: #2E7D4F; stroke: var(--cocoa); stroke-width: 1; }
+.trace__arrow { fill: var(--cocoa); }
+.trace__num { font: 700 6px var(--font); fill: var(--cocoa); }
+.trace__num--later { opacity: 0.7; }
+.trace__trail { fill: none; stroke: var(--coral); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.trace__demo { fill: none; stroke: var(--cocoa); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.trace__demo-dot { fill: var(--cocoa); }
+.trace__finger { fill: var(--coral); stroke: var(--cocoa); stroke-width: 1; }
