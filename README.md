@@ -10,6 +10,10 @@ It ships as one web app that runs in three places:
 
 The 80 units are split over 9 worlds: Basic (Listening Land, then worlds 1 to 3), Intermediate (worlds 4 to 6) and Advanced (worlds 7 and 8). A child can switch level at any time.
 
+**Mastery gate.** A finished unit opens the next one when its check is mastered (4 of 5 or better) or after it has been played twice, so a child is never stuck. Until then the map shows the big "Play again" button with the line "Play once more to open the next one." (`packages/ui/src/screens/mapLogic.ts`).
+
+**Placement ("two minute sound check").** Seven letter-sound items, then, if the sounds reach World 4, two reading items (a written CVC word and a magic-e word, each with three pictures). Intermediate needs the CVC word right and Advanced needs both, so a child who knows sounds but cannot blend is not placed too high.
+
 **Listening Land (world 0)** comes first for Basic and teaches no letters at all: everything is by ear and pictures, as in the listening ("phase 1") work UK schools do before letters. Its four units are Rhyme time (do two words rhyme? which picture rhymes?), Clap the beats (tap a drum once per syllable, then Check; the beats show as dots), Sound talk (hear a word's sounds one by one and pick the picture, the same blend-by-ear round the Basic check uses) and I spy (the sound hunt on easy first sounds: s, m, f, sh, l). A new Basic explorer starts there with World 1 locked and a "Skip to letters" button on the map (a child or a grown-up can press it). Existing explorers are not sent back: World 1 stays open and Listening Land is an optional place on the map. Intermediate and Advanced explorers never start there.
 
 ## How a lesson teaches
@@ -30,9 +34,16 @@ The teaching methods follow common UK synthetic phonics practice. The wording, c
 **Grown-up settings per child** (grown-ups area, Explorers tab):
 
 - **Short lessons** (on by default for Basic, off for Intermediate and Advanced; a grown-up's choice, once made, wins). A short lesson has one pass of speed sounds with no "Which sound is missing?" finale, at most 4 sound hunt rounds and only the first game. Meet, meaning and the five-question check are unchanged. The lesson records that it is short when it starts, so changing the setting mid-lesson does not change its shape. Profiles saved before the setting existed have no stored value and simply follow the level.
-- **I sit with my child** (off by default). In the first pass of speed sounds and on the meet card, after a sound plays the child hears "Your turn. Say it!" (spoken on Basic) and a dashed "For grown-ups" strip offers "Said it" and "Try again". It never blocks (it moves on after a few seconds, and Next and Skip always work). "Try again" replays the sound and is remembered, on the device only, in the "Sounds to practise" list on the Progress tab (with a Clear button). Nothing is scored; stars and spaced repetition are unaffected. The microphone is not used.
+- **I sit with my child** (off by default). In the first pass of speed sounds and on the meet card, after a sound plays the child hears "Your turn. Say it!" (spoken on Basic) and a dashed "For grown-ups" strip offers "Said it" and "Try again". It never blocks (it moves on after a few seconds, and Next and Skip always work). "Try again" replays the sound and is remembered, on the device only, in the "Sounds to practise" list on the Progress tab (with a Clear button). Nothing is scored; stars and spaced repetition are unaffected. This mode does not use the microphone.
+- **Read-aloud check with the microphone (on this device only)** (off by default; needs Chrome 139+ with an on-device speech pack). Adds a "Read it to me" button on the challenge word and on a tapped story word. Matching is lenient and feedback is always encouraging (praise, or "Good try! Listen:" and the word). A grown-up first presses "Check this device for on-device speech"; the switch can be turned on only if that check finds on-device recognition. The check never runs by itself, because `SpeechRecognition.available()` crashed the page in headless Chromium 159; the child's button never calls it either and hides itself if listening fails. When the language pack is downloadable there is a "Download the speech pack (about 50 MB, once)" button.
+- **Look** (Playful for ages 4-8, Calm for ages 9-12; Calm is the default for Advanced). Calm uses plainer shapes, paler colours, less motion and more neutral wording ("Progress" instead of "Stickers"). Spoken clips are the same.
+- **Look**: Playful (ages 4-8) or Calm (ages 9-12). Defaults to Calm for Advanced, Playful otherwise.
 
 The grown-ups area also has a **How to help** tab: a short page of tips for sitting with a 4 to 6 year old.
+
+**Progress and Report tabs.** Progress shows, per world, each unit played with best stars, the last check score ("4 of 5"), times played and the mastered date, plus sounds secure, sounds and words to revisit, the grown-up "Sounds to practise" list and the read-aloud summary. **Report** is a one-page summary of one explorer for a teacher or tutor, with "Print or save as PDF".
+
+**Backup.** The Privacy tab can save every explorer, all progress and the settings as `phonix-backup-YYYY-MM-DD.json`, and restore it (validated, at most 5 MB and 20 explorers, with an "This replaces everything" confirmation). Saving does not work inside the Android app yet (it needs a Capacitor file plugin), so the button is hidden there; restoring works.
 
 **Listening Land lessons** are shorter: the owl's spoken intro (instead of a meet card), one listening game (6 rounds, 4 in a short lesson), then a 5-question check made of that game's own round type, scored into stars like any unit. No speed sounds, warm-up, sound hunt, second game or challenge word, and nothing is added to spaced repetition or "words read" (its item ids start `l:`). With "I sit with my child" on, Sound talk and the "which one rhymes" rounds say "Your turn, say it!" after the word (a grown-up marks it; it never blocks and is not asked in the check). The lesson records `listen: { checkSize }` when it starts; the game builds its rounds from the lesson seed, so only the size is stored.
 
@@ -52,14 +63,14 @@ Where the pieces live: `packages/core/src/learning/` (`speed`, `hunt`, `challeng
 - Progress is stored on the device only (IndexedDB, through Dexie). Nothing is uploaded.
 - The app makes no network requests of its own. Sounds are audio files packaged with the app and loaded from the same origin. The e2e tests fail if any request leaves the origin.
 - If a clip is missing, the app may fall back to the browser's text-to-speech, but only with a voice marked `localService` (on-device). It never picks a network voice. If there is no local voice, it stays silent.
-- The microphone is never used.
+- The microphone is off by default. A grown-up can turn on "Read it to me" for one explorer. It uses the browser's on-device speech recognition only (`processLocally = true`, unprefixed `SpeechRecognition`, never `webkitSpeechRecognition`). If on-device recognition is unavailable (for example Android WebView, or Chrome without the language pack) the feature is hidden; it never falls back to server-based recognition. No audio is recorded or stored, and only counts (`spoken`: tries and times heard per word) are kept.
 - On Android, `allowBackup` is `false`, so progress is not copied to cloud backups.
 - The grown-ups area has "Delete all data" and per-explorer delete, each with a confirmation step.
 
 ## Placeholders you should know about
 
 - **Draft audio.** Every word, sentence, story page and instruction is made with ElevenLabs (Matilda for US, Alice for UK) and was checked with Whisper; the 1,008 word clips were also checked by ear. They were made on the ElevenLabs free plan, which does not allow commercial use, so re-render them on a paid plan before a release (`packages/audio/README.md`). The 94 phoneme clips use the same voices: held sounds, long vowels and most stops are spoken by ElevenLabs; k, b, ch, dh, ng, ks and the short vowels are cut from the word clips (see `packages/audio/README.md`). All are `draft`; have the phonemes checked by a phonics teacher first, because they matter most for teaching. Check them by ear with `packages/audio/listen.html`.
-- **Placeholder icons.** The extension icons in `apps/extension/icons/` are placeholders until a logo is commissioned.
+- **Icons.** The extension, store and Android launcher icons are an original owl generated with Google Gemini (Nano Banana) in the app palette (master: `release/chrome-web-store/src/owl-logo-1024.png`). Check the generator's terms for commercial use before release. The store screenshots and promo tiles still use the in-app SVG owl.
 - **Pictures.** Word pictures are bundled illustrations (Microsoft Fluent Emoji, 3D style, MIT) in `packages/audio/public/pictures/`, served next to the audio in every build. Content still stores the emoji (`picture: "🐱"`); `pictureSrc(emoji)` in `packages/content/src/pictures.ts` maps it to the file, and the `Picture` component falls back to the emoji if a file fails to load. These are third-party stock art, not commissioned illustrations: swap the files (same names) when original art exists.
 - **The owl** is a simple original SVG drawn in the palette from `DESIGN.md`.
 
@@ -77,7 +88,7 @@ Layout:
 | Path | What it holds |
 | --- | --- |
 | `packages/core` | Types, schemas, curriculum validator, lesson, spaced repetition, streak and reward logic |
-| `packages/content` | Graphemes, phonemes, instructions, praise and the 8 world JSON files |
+| `packages/content` | Graphemes, phonemes, instructions, praise and the world JSON files, as the English content pack (`contentFor('en')`; see `docs/adding-a-language.md`) |
 | `packages/audio` | Audio manifest and the generation scripts |
 | `packages/ui` | React screens, games, audio engine, storage |
 | `apps/web`, `apps/extension`, `apps/android` | The three shells |

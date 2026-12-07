@@ -1,6 +1,6 @@
 import { createStore, type StoreApi } from 'zustand/vanilla';
 import {
-  clearPractise, defaultHousehold, notePractise, parseMemoryBoard, type ApplyResult, type Household, type LessonState, type Level, type MemoryBoard,
+  clearPractise, defaultHousehold, notePractise, noteSpoken, themeOf, parseMemoryBoard, type ApplyResult, type Household, type LessonState, type Level, type MemoryBoard,
   type Profile, type ProfileProgress,
 } from '@phonix/core';
 import type { AppDeps } from './deps';
@@ -41,7 +41,13 @@ export interface CoreState {
   updateHousehold(patch: Partial<Household>): Promise<void>;
   equip(itemIds: string[]): Promise<void>;
   /** Grown-up settings for one explorer (short lessons, "I sit with my child"). */
-  updateProfile(id: string, patch: Partial<Pick<Profile, 'shortLessons' | 'grownUpListening' | 'listeningFirst'>>): Promise<void>;
+  updateProfile(id: string, patch: Partial<Pick<Profile, 'shortLessons' | 'grownUpListening' | 'listeningFirst' | 'theme' | 'micCheck'>>): Promise<void>;
+  /** The on-device microphone check finished one try at `word` (`heard`: the recogniser heard the word). Counts only. */
+  noteSpoken(word: string, heard: boolean): void;
+  /** Every explorer, their progress and the settings, as a JSON backup string for a grown-up to save. */
+  exportData(): Promise<string>;
+  /** Replaces all data on this device with a backup made by `exportData`. Throws (and changes nothing) if it is not valid. */
+  importData(json: string): Promise<void>;
   /** "Skip to letters": World 1 opens for the current explorer without finishing Listening Land. */
   skipToLetters(): Promise<void>;
   /** A grown-up tapped "Try again" on a sound: remember it for the "Sounds to practise" list. Never scored. */
@@ -54,6 +60,12 @@ export interface CoreState {
   storageLost(error: unknown): Promise<void>;
   dismissStorageNotice(): void;
   back(): 'handled' | 'exit';
+}
+
+/** Level and theme drive the CSS (`html[data-level]`, `html[data-theme]`). */
+function applyLook(profile: Profile): void {
+  document.documentElement.dataset.level = profile.level;
+  document.documentElement.dataset.theme = themeOf(profile);
 }
 
 export type AppState = CoreState & LessonActions & MemoryActions;
@@ -74,6 +86,7 @@ export function coreSlice(deps: AppDeps, set: Set, get: Get): CoreState {
       try {
         const [household, profiles] = await Promise.all([repo.household(), repo.profiles()]);
         audio.setAccent(household.accent);
+      audio.setLanguage?.(household.language ?? 'en');
         audio.setVolumes({ music: household.musicVolume, sfx: household.sfxVolume });
         set({ household, profiles, screen: { name: profiles.length ? 'profiles' : 'onboarding' } });
       } catch (e) {
@@ -98,7 +111,7 @@ export function coreSlice(deps: AppDeps, set: Set, get: Get): CoreState {
       if (!profile) return;
       try {
         const [progress, memory] = await Promise.all([repo.progress(id), repo.memoryBoard(id)]);
-        document.documentElement.dataset.level = profile.level;
+        applyLook(profile);
         set({ profile, progress, memory: parseMemoryBoard(memory), screen: { name: 'map' } });
       } catch (e) {
         await safeRecord(deps, 'select-profile-failed', e);
@@ -124,13 +137,14 @@ export function coreSlice(deps: AppDeps, set: Set, get: Get): CoreState {
       if (!profile) return;
       const next = { ...profile, level };
       await repo.saveProfile(next);
-      document.documentElement.dataset.level = level;
+      applyLook(next);
       set({ profile: next, profiles: await repo.profiles() });
     },
     async updateHousehold(patch) {
       const household = { ...get().household, ...patch };
       await repo.saveHousehold(household);
       audio.setAccent(household.accent);
+      audio.setLanguage?.(household.language ?? 'en');
       audio.setVolumes({ music: household.musicVolume, sfx: household.sfxVolume });
       set({ household });
     },
@@ -146,7 +160,26 @@ export function coreSlice(deps: AppDeps, set: Set, get: Get): CoreState {
       const next = { ...current, ...patch };
       await repo.saveProfile(next);
       const profiles = await repo.profiles();
-      set(get().profile?.id === id ? { profiles, profile: next } : { profiles });
+      const isCurrent = get().profile?.id === id;
+      if (isCurrent) applyLook(next);
+      set(isCurrent ? { profiles, profile: next } : { profiles });
+    },
+    noteSpoken(word, heard) {
+      const id = get().profile?.id;
+      if (!id) return;
+      repo.updateProgress(id, (p) => noteSpoken(p, word, heard, clock.now()))
+        .then((progress) => { if (get().profile?.id === id) set({ progress }); })
+        .catch((e: unknown) => { void safeRecord(deps, 'spoken-save-failed', e); });
+    },
+    exportData: () => repo.exportAll(),
+    async importData(json) {
+      await repo.importAll(json);
+      audio.stopMusic();
+      const [household, profiles] = await Promise.all([repo.household(), repo.profiles()]);
+      audio.setAccent(household.accent);
+      audio.setLanguage?.(household.language ?? 'en');
+      audio.setVolumes({ music: household.musicVolume, sfx: household.sfxVolume });
+      set({ household, profiles, profile: null, progress: null, memory: null, lesson: null, screen: { name: profiles.length ? 'profiles' : 'onboarding' } });
     },
     async skipToLetters() {
       const id = get().profile?.id;

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { fullLessons, onboard } from './helpers';
+import { fullLessons, onboard, backToMapPastGate } from './helpers';
 import { playLesson } from './lessonBot';
 
 // Polish round C: split digraphs drawn alone, the morphology meaning step, spoken choices without memory load.
@@ -39,7 +39,7 @@ test('a World 7 prefix lesson has a meaning step: hear and see the word, pick wh
   await page.getByRole('tab', { name: /^advanced/i }).click();
   await page.getByRole('button', { name: /play compound words/i }).click();
   await playLesson(page);
-  await page.getByRole('button', { name: /back to the map/i }).click();
+  await backToMapPastGate(page, () => playLesson(page));
   await page.getByRole('button', { name: /play un re/i }).click();
   await playLesson(page, { stopAt: '.meaning' });
   await expect(page.locator('.meaning')).toBeVisible();
@@ -65,6 +65,7 @@ test('a spoken choice: tap says the word and selects, arrows move, Check confirm
   await fullLessons(page); // Basic defaults to short lessons; this flow plays the full lesson
   await page.getByRole('button', { name: /play s a t p/i }).click();
   await playLesson(page); // Stepping Stones logs unit 1 words, so one is due tomorrow
+  await backToMapPastGate(page, () => playLesson(page));
   await page.clock.setFixedTime(new Date(day1.getTime() + 24 * 60 * 60 * 1000));
   await page.reload();
   await page.getByRole('button', { name: /mint owl/i }).click();

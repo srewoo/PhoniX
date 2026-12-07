@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { worldsForLevel } from '@phonix/content';
 import { lettersGated, nodeStates } from './mapLogic';
 
-const done = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, { bestStars: 3 as const, attempts: 1, masteredOn: null }]));
+const done = (...ids: string[]) => Object.fromEntries(ids.map((id) => [id, { bestStars: 3 as const, attempts: 1, masteredOn: '2026-11-02' }]));
 const LISTENING = ['w0-u01', 'w0-u02', 'w0-u03', 'w0-u04'];
 const basic = worldsForLevel('basic');
 
@@ -18,6 +18,21 @@ describe('lettersGated: when World 1 waits for Listening Land', () => {
   it('opens once Listening Land is finished, or any later lesson has been played', () => {
     expect(lettersGated({ listeningFirst: true }, { unitResults: done(...LISTENING) }, LISTENING)).toBe(false);
     expect(lettersGated({ listeningFirst: true }, { unitResults: done('w1-u01') }, LISTENING)).toBe(false);
+  });
+});
+
+describe('nodeStates with Listening Land: the same mastery gate', () => {
+  it('a Listening Land unit played once without a pass keeps the next one locked (practise)', () => {
+    const s = nodeStates(basic, { 'w0-u01': { bestStars: 1, attempts: 1, masteredOn: null } }, true);
+    expect(['w0-u01', 'w0-u02'].map((id) => s.get(id))).toEqual(['practise', 'locked']);
+  });
+  it('playing it a second time opens the next one', () => {
+    const s = nodeStates(basic, { 'w0-u01': { bestStars: 1, attempts: 2, masteredOn: null } }, true);
+    expect(['w0-u01', 'w0-u02'].map((id) => s.get(id))).toEqual(['done', 'next']);
+  });
+  it('a practise unit in Listening Land does not hold up the letters path', () => {
+    const s = nodeStates(basic, { 'w0-u01': { bestStars: 1, attempts: 1, masteredOn: null } });
+    expect(s.get('w1-u01')).toBe('next');
   });
 });
 

@@ -1,4 +1,4 @@
-# Chrome Web Store listing: PhoniX 0.1.0
+# Chrome Web Store listing: PhoniX 0.2.0
 
 Copy each field into the Chrome Web Store Developer Dashboard. Character limits are the store's.
 
@@ -44,7 +44,7 @@ PRIVATE BY DESIGN
 • No ads, no analytics, no tracking.
 • Progress is stored only on this device. Nothing is uploaded.
 • Works offline. The extension makes no network requests and asks for no browser permissions.
-• The microphone is never used.
+• Optional "Read it to me" check: off unless a grown-up turns it on, speech is recognised on the device only, nothing is recorded or sent.
 • Grown-ups can delete one child's data or everything, from the grown-ups area.
 
 Click the PhoniX icon to open it in a full tab.

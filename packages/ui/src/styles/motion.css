@@ -22,5 +22,7 @@
   /* Map: the next lesson's button breathes a few times, then rests. */
   .node--next > .btn { animation: node-pulse 2400ms ease-in-out 3; }
   .node--next > .btn:active { animation: none; }
+  .node--practise > .btn { animation: node-pulse 2400ms ease-in-out 3; }
+  .node--practise > .btn:active { animation: none; }
   @keyframes node-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 }

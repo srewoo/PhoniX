@@ -35,3 +35,19 @@ describe('palette contrast (WCAG AA)', () => {
     expect(ratio(token('focus'), token('cream'))).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('calm theme palette (WCAG AA)', () => {
+  const calm = readFileSync(join(__dirname, 'calm.css'), 'utf8');
+  const tint = (name: string): string => {
+    const match = new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6})`).exec(calm);
+    if (!match?.[1]) throw new Error(`calm token --${name} missing`);
+    return match[1];
+  };
+  it.each(['peach', 'butter', 'mint'])('cocoa text on calm %s >= 4.5', (bg) => {
+    expect(ratio(token('cocoa'), tint(bg))).toBeGreaterThanOrEqual(4.5);
+  });
+  it('never uses pure black and is loaded by the base stylesheet', () => {
+    expect(calm).not.toMatch(/#000(000)?\b|\bblack\b/i);
+    expect(readFileSync(join(__dirname, 'base.css'), 'utf8')).toContain("@import './calm.css'");
+  });
+});

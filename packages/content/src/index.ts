@@ -1,5 +1,12 @@
 import { LISTENING_UNIT_COUNT, LISTENING_WORLD_ID, WORLD_UNIT_COUNTS, WorldSchema, type Level, type Unit, type Word, type World } from '@phonix/core';
 import { chunkGraphemeIds } from './chunks';
+import { GRAPHEMES } from './graphemes';
+import { PHONEMES } from './phonemes';
+import { INSTRUCTIONS, PRAISE } from './instructions';
+import { HEART_WORDS } from './heartWords';
+import { SOUND_TIPS } from './tips';
+import { RULE_STORIES } from './stories';
+import { registerPack } from './pack';
 import w0 from './worlds/w0-listening-land.json';
 import w1 from './worlds/w1-meadow.json';
 import w2 from './worlds/w2-brook.json';
@@ -13,6 +20,7 @@ import w8 from './worlds/w8-skyline.json';
 export { PHONEMES, PHONEME_BY_ID } from './phonemes';
 export { GRAPHEMES } from './graphemes';
 export { INSTRUCTIONS, PRAISE } from './instructions';
+export { contentFor, registerPack, type ContentPack } from './pack';
 export { chunkGraphemeIds, CHUNK_MIN_GRAPHEMES } from './chunks';
 export { pictureSlug, pictureSrc } from './pictures';
 export { PICTURE_ALTERNATIVES, pictureAlternatives } from './pictureNames';
@@ -32,6 +40,10 @@ const RAW: readonly unknown[] = [w0, w1, w2, w3, w4, w5, w6, w7, w8];
 
 /** Parsed at module load: invalid JSON fails loudly at startup and in tests. */
 export const WORLDS: readonly World[] = RAW.map((raw) => WorldSchema.parse(raw));
+
+/** The English pack: the named exports above stay the English content so existing callers do not change. */
+registerPack({ language: 'en', worlds: WORLDS, graphemes: GRAPHEMES, phonemes: PHONEMES, instructions: INSTRUCTIONS, praise: PRAISE,
+  heartWords: HEART_WORDS, soundTips: SOUND_TIPS, ruleStories: RULE_STORIES });
 
 const UNITS: readonly UnitRef[] = WORLDS.flatMap((world) => world.units.map((unit) => ({ world, unit })));
 

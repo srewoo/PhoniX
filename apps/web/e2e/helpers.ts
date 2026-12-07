@@ -138,3 +138,32 @@ export async function fullLessons(page: Page): Promise<void> {
   await page.reload();
   await page.getByRole('button', { name: /mint owl/i }).click();
 }
+
+/**
+ * Back to the map after a lesson, past the mastery gate: a unit not mastered on its check (the bots guess, so scores vary)
+ * shows "Play again" and holds the next unit until it is played a second time. `replay` plays that second round.
+ */
+export async function backToMapPastGate(page: Page, replay: () => Promise<void>): Promise<void> {
+  await page.getByRole('button', { name: /back to the map/i }).click();
+  await page.locator('.map__path').first().waitFor();
+  const again = page.getByRole('button', { name: /^play again/i });
+  if (await again.count() === 0) return;
+  await again.click();
+  await replay();
+  await page.getByRole('button', { name: /back to the map/i }).click();
+  await page.locator('.map__path').first().waitFor();
+  await expect(page.getByRole('button', { name: /^play again/i })).toHaveCount(0);
+}
+
+/** Whether the stored progress marks `unitId` mastered (80%+ on its check). */
+export async function isMastered(page: Page, unitId: string): Promise<boolean> {
+  return page.evaluate(async (id) => {
+    const db = await new Promise<IDBDatabase>((res, rej) => { const r = indexedDB.open('phonix'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+    const rows = db.transaction('kv').objectStore('kv');
+    const get = (key: string) => new Promise<{ value: unknown } | undefined>((res) => { const r = rows.get(key); r.onsuccess = () => res(r.result); });
+    const profiles = (await get('profiles'))?.value as { id: string }[];
+    const progress = (await get(`progress:${profiles[0]?.id ?? ''}`))?.value as { unitResults: Record<string, { masteredOn: string | null }> };
+    db.close();
+    return progress.unitResults[id]?.masteredOn != null;
+  }, unitId);
+}

@@ -66,7 +66,8 @@ function useBasicPresentation(audio: AudioPort, basic: boolean, unit: Unit, exam
     };
     const run = async () => {
       const first = only === null || only === 0;
-      if (!basic) { if (first) await audio.play('instruction.meet'); return; }
+      // "Here is a new sound. Tap the card…" only fits a unit that has sound cards (not compound words or sentences).
+      if (!basic) { if (first && unit.focus.length > 0) await audio.play('instruction.meet'); return; }
       // The rule story, if the unit has one, comes first (once), then the sounds.
       if (first && story && !(await say(storyKey(story)))) return;
       if (first && unit.focus.length > 0 && !(await say('instruction.letters-make-sounds'))) return;

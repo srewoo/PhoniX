@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { answerUntilRight, onboard, unlockThrough } from './helpers';
+import { answerUntilRight, onboard, unlockThrough, backToMapPastGate } from './helpers';
 
 const SHOTS = '/private/tmp/claude-502/-Users-sharajrewoo-DemoReposQA-PhoniX/cd99bbc4-0680-43ad-913f-fadd9b0e9b69/scratchpad/teaching/shots';
 const RIGHT = '.shell__feedback--right';
@@ -98,7 +98,7 @@ test('a new Basic child starts in Listening Land; World 1 waits; "Skip to letter
 });
 
 test('Rhyme time: intro, yes/no pairs, which-one-rhymes, check, reward and a sticker', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(360_000); // the mastery gate may need it played twice
   await page.setViewportSize({ width: 400, height: 900 });
   await speedUpAudio(page);
   await onboard(page, 'basic', { listening: true });
@@ -115,8 +115,8 @@ test('Rhyme time: intro, yes/no pairs, which-one-rhymes, check, reward and a sti
   await expect(page.getByRole('button', { name: /redo|do the check again/i })).toBeVisible();
   await expect(page.getByRole('button', { name: /try the challenge word/i })).toHaveCount(0);
   await shoot(page, 'reward');
-  await page.getByRole('button', { name: /back to the map/i }).click();
-  // The next unit unlocked; the sticker is in the book.
+  await backToMapPastGate(page, () => playListening(page));
+  // The next unit unlocked (after a second play if the check was not mastered); the sticker is in the book.
   await expect(page.getByRole('button', { name: /^play clap the beats/i })).toBeVisible();
   await page.getByRole('button', { name: /^stickers$/i }).click();
   await expect(page.getByRole('img', { name: /sticker for rhyme time/i })).toBeVisible();
@@ -146,7 +146,7 @@ test('Clap the beats: drum, dots, double tap counts once, Check', async ({ page 
 });
 
 test('Sound talk and I spy open with the owl and play their games', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000); // the mastery gate may need a unit played twice
   await page.setViewportSize({ width: 400, height: 900 });
   await speedUpAudio(page);
   await onboard(page, 'basic', { listening: true });
@@ -159,7 +159,7 @@ test('Sound talk and I spy open with the owl and play their games', async ({ pag
   expect(await page.locator('.options__item').count()).toBe(3);
   await shoot(page, 'blend');
   await playListening(page);
-  await page.getByRole('button', { name: /back to the map/i }).click();
+  await backToMapPastGate(page, () => playListening(page));
   await page.getByRole('button', { name: /^play i spy/i }).click();
   await shoot(page, 'spy-intro');
   await page.getByRole('button', { name: /i am ready to play/i }).click();

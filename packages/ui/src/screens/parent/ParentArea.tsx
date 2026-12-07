@@ -6,6 +6,7 @@ import { DiagnosticsTab } from './DiagnosticsTab';
 import { PrivacyTab } from './PrivacyTab';
 import { ProfilesTab } from './ProfilesTab';
 import { ProgressTab } from './ProgressTab';
+import { ReportTab } from './ReportTab';
 import { SettingsTab } from './SettingsTab';
 import './parent.css';
 
@@ -15,6 +16,7 @@ const TABS = [
   { id: 'profiles', label: 'Explorers', Panel: ProfilesTab },
   { id: 'help', label: 'How to help', Panel: HelpTab },
   { id: 'privacy', label: 'Privacy', Panel: PrivacyTab },
+  { id: 'report', label: 'Report', Panel: ReportTab },
   { id: 'diagnostics', label: 'Diagnostics', Panel: DiagnosticsTab },
 ] as const;
 

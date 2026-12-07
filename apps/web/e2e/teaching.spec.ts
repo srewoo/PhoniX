@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { onboard, skipSpeedSounds, unlockThrough } from './helpers';
+import { onboard, skipSpeedSounds, unlockThrough, backToMapPastGate } from './helpers';
 import { playLesson } from './lessonBot';
 
 const SHOTS = '/private/tmp/claude-502/-Users-sharajrewoo-DemoReposQA-PhoniX/cd99bbc4-0680-43ad-913f-fadd9b0e9b69/scratchpad/teaching/shots';
@@ -17,14 +17,14 @@ async function speedUpAudio(page: Page): Promise<void> {
 }
 
 test('a first lesson has no speed sounds (nothing is taught yet); the second one reviews only taught sounds', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(360_000); // the mastery gate may need unit 1 played twice
   await speedUpAudio(page);
   await onboard(page);
   await page.getByRole('button', { name: /play s a t p/i }).click();
   await expect(page.getByRole('region', { name: 'Speed sounds' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /i am ready to play/i })).toBeVisible();
   await playLesson(page);
-  await page.getByRole('button', { name: /back to the map/i }).click();
+  await backToMapPastGate(page, async () => { await skipSpeedSounds(page); await playLesson(page); });
   await page.getByRole('button', { name: /^play i n/i }).click();
   const speed = page.getByRole('region', { name: 'Speed sounds' });
   await expect(speed).toBeVisible();

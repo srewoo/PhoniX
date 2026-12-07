@@ -1,9 +1,19 @@
-import { describe, expect, it } from 'vitest';
-import { act, screen, within } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { notePractise, type Level } from '@phonix/core';
 import { renderApp } from '../../test/harness';
+import * as rec from '../../speech/onDeviceRecognition';
 
-interface Seed { readonly level: Level; readonly shortLessons?: boolean; readonly grownUpListening?: boolean }
+vi.mock('../../speech/onDeviceRecognition', async (orig) => ({
+  ...(await orig<typeof import('../../speech/onDeviceRecognition')>()),
+  micCheckSupport: vi.fn(),
+  installSpeechPack: vi.fn(),
+}));
+const support = vi.mocked(rec.micCheckSupport);
+const install = vi.mocked(rec.installSpeechPack);
+beforeEach(() => { support.mockReset().mockResolvedValue('unavailable'); install.mockReset(); });
+
+interface Seed { readonly level: Level; readonly micCheck?: boolean; readonly theme?: 'playful' | 'calm'; readonly shortLessons?: boolean; readonly grownUpListening?: boolean }
 async function openParent(seed: Seed = { level: 'basic' }, practise = false) {
   const ctx = await renderApp(undefined, {
     seed: async (repo) => {
@@ -83,5 +93,76 @@ describe('grown-ups area: sounds to practise', () => {
     await openParent();
     await screen.findByText(/sounds to revisit/i);
     expect(screen.queryByText(/sounds to practise/i)).toBeNull();
+  });
+});
+
+describe('grown-ups area: microphone check', () => {
+  const MIC = /read-aloud check with the microphone \(on this device only\)/i;
+  it('is off by default, and a grown-up can turn it on when the device supports it', async () => {
+    support.mockResolvedValue('available');
+    const { user, deps } = await openParent({ level: 'intermediate' });
+    await user.click(screen.getByRole('tab', { name: /explorers/i }));
+    const box = screen.getByRole('checkbox', { name: MIC });
+    expect(box).not.toBeChecked();
+    expect(box).toBeDisabled(); // nothing is asked until the grown-up checks the device
+    expect(support).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: /check this device for on-device speech/i }));
+
+    await waitFor(() => expect(box).toBeEnabled());
+    await user.click(box);
+    expect((await deps.repo.profiles())[0]?.micCheck).toBe(true);
+    expect(support).toHaveBeenCalledWith('en-US');
+  });
+  it('is disabled with the reason shown when the device cannot recognise speech on the device', async () => {
+    const { user } = await openParent({ level: 'intermediate' });
+    await user.click(screen.getByRole('tab', { name: /explorers/i }));
+    await user.click(screen.getByRole('button', { name: /check this device for on-device speech/i }));
+    expect(await screen.findByText(/not available: .*nothing is ever sent away/i)).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: MIC })).toBeDisabled();
+    expect(screen.queryByRole('button', { name: /download the speech pack/i })).toBeNull();
+  });
+  it('a switch that is already on can always be turned off', async () => {
+    const { user, deps } = await openParent({ level: 'intermediate', micCheck: true });
+    await user.click(screen.getByRole('tab', { name: /explorers/i }));
+    await user.click(screen.getByRole('checkbox', { name: MIC }));
+    expect((await deps.repo.profiles())[0]?.micCheck).toBe(false);
+  });
+  it('downloadable: offers the pack, installs it, then re-checks and enables the switch', async () => {
+    support.mockResolvedValueOnce('downloadable').mockResolvedValue('available');
+    install.mockResolvedValue(true);
+    const { user } = await openParent({ level: 'intermediate' });
+    await user.click(screen.getByRole('tab', { name: /explorers/i }));
+    await user.click(screen.getByRole('button', { name: /check this device for on-device speech/i }));
+    expect(screen.getByRole('checkbox', { name: MIC })).toBeDisabled();
+    await user.click(await screen.findByRole('button', { name: /download the speech pack \(about 50 mb, once\)/i }));
+    expect(install).toHaveBeenCalledWith('en-US');
+    await waitFor(() => expect(screen.getByRole('checkbox', { name: MIC })).toBeEnabled());
+    expect(screen.queryByRole('button', { name: /download the speech pack/i })).toBeNull();
+  });
+  it('a failed download says so and keeps the button', async () => {
+    support.mockResolvedValue('downloadable');
+    install.mockResolvedValue(false);
+    const { user } = await openParent({ level: 'intermediate' });
+    await user.click(screen.getByRole('tab', { name: /explorers/i }));
+    await user.click(screen.getByRole('button', { name: /check this device for on-device speech/i }));
+    await user.click(await screen.findByRole('button', { name: /download the speech pack/i }));
+    expect(await screen.findByText(/did not finish/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /download the speech pack/i })).toBeEnabled();
+  });
+});
+
+describe('grown-ups area: look (theme)', () => {
+  it('shows the level default (Playful for Basic, Calm for Advanced) and saves a choice', async () => {
+    const { user, deps } = await openParent({ level: 'advanced' });
+    await user.click(screen.getByRole('tab', { name: /explorers/i }));
+    expect(screen.getByRole('radio', { name: /calm \(ages 9-12\)/i })).toBeChecked();
+    await user.click(screen.getByRole('radio', { name: /playful \(ages 4-8\)/i }));
+    expect((await deps.repo.profiles())[0]?.theme).toBe('playful');
+    expect(screen.getByRole('radio', { name: /playful/i })).toBeChecked();
+  });
+  it('an explicit choice wins over the level', async () => {
+    const { user } = await openParent({ level: 'basic', theme: 'calm' });
+    await user.click(screen.getByRole('tab', { name: /explorers/i }));
+    expect(screen.getByRole('radio', { name: /calm/i })).toBeChecked();
   });
 });

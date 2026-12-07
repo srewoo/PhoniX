@@ -1,10 +1,10 @@
-# Chrome Web Store package: PhoniX 0.1.0
+# Chrome Web Store package: PhoniX 0.2.0
 
 Everything needed to submit the extension.
 
 | File | What it is |
 |---|---|
-| `phonix-extension-0.1.0.zip` | The upload: the built extension (`apps/extension/dist`), `manifest.json` at the top level |
+| `phonix-extension-0.2.0.zip` | The upload: the built extension (`apps/extension/dist`), `manifest.json` at the top level |
 | `listing.md` | Text for every dashboard field: name, summary, description, category, privacy practices, distribution |
 | `store/` | Store icon, five 1280×800 screenshots, small and marquee promo tiles, icons 16/32/48/128 |
 | `privacy-policy.md`, `privacy-policy.html` | Privacy policy to host at a public URL (contact and date filled in) |
@@ -32,7 +32,7 @@ From the repo root:
 npm run build:extension
 STORE_ASSETS=1 npx playwright test apps/web/e2e/store-assets.spec.ts --project=desktop   # phone captures + owl artwork
 node release/chrome-web-store/src/render.mjs                                            # store images and icons
-cd apps/extension/dist && zip -qr -X ../../../release/chrome-web-store/phonix-extension-0.1.0.zip . -x ".*"
+cd apps/extension/dist && zip -qr -X ../../../release/chrome-web-store/phonix-extension-0.2.0.zip . -x ".*"
 ```
 
 Bump `version` in `apps/extension/manifest.json` for every new upload; the store rejects a repeated version.

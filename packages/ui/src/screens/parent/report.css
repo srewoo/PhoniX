@@ -1,0 +1,9 @@
+.report-tab__controls { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin-bottom: var(--space-4); }
+.report { background: #fff; border-radius: var(--radius-card); padding: var(--space-4); max-width: 700px; }
+
+@media print {
+  body * { visibility: hidden; }
+  .report, .report * { visibility: visible; }
+  .report { position: absolute; left: 0; top: 0; width: 100%; max-width: none; padding: 0; border-radius: 0; background: none; color: var(--cocoa, #3b2a20); }
+  .report-tab__controls, [role='tablist'], button { display: none; }
+}

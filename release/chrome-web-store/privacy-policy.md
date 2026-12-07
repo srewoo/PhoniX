@@ -19,7 +19,7 @@ This information never leaves the device. PhoniX has no servers, no accounts and
 - It does not collect, upload, sell or share any personal information.
 - It has no advertising, analytics, tracking, cookies or third-party services.
 - It makes no network requests: sounds, pictures and fonts are packaged with the app.
-- It never uses the microphone, camera or location.
+- The microphone is off unless a grown-up turns on the optional "Read it to me" check for one explorer. It then listens only when the child taps the button, and the speech is recognised on the device itself. No audio is recorded, stored or sent anywhere, and only a count of tries and times heard is kept. If the device cannot recognise speech on the device, the check is hidden. It never uses an online speech service. It never uses the camera or location.
 - The Chrome extension asks for no browser permissions.
 - On Android, app data is excluded from cloud backups.
 

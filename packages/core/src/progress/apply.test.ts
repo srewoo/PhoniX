@@ -14,11 +14,17 @@ describe('applyLessonResult', () => {
     const r = applyLessonResult(emptyProgress('p1'), { ...outcome, games: [...outcome.games] }, '2026-11-30', counts);
     expect(r.stars).toBe(3);
     expect(r.newSticker).toBe(true);
-    expect(r.progress.unitResults['w1-u01']).toEqual({ bestStars: 3, attempts: 1, masteredOn: '2026-11-30' });
+    expect(r.progress.unitResults['w1-u01']).toEqual({ bestStars: 3, attempts: 1, masteredOn: '2026-11-30', lastScore: { correct: 5, total: 5 } });
     expect(Object.keys(r.progress.srs).sort()).toEqual(['g:a', 'g:s', 'w:sat']);
     expect(r.progress.playDays).toEqual(['2026-11-30']);
     expect(r.progress.lessonsByDay['2026-11-30']).toBe(1);
     expect(r.progress.wordsRead).toBe(1);
+  });
+  it('keeps the latest check score, and none when nothing was asked', () => {
+    const first = applyLessonResult(emptyProgress('p1'), { ...outcome, correct: 4, games: [...outcome.games] }, '2026-11-30', counts);
+    expect(first.progress.unitResults['w1-u01']?.lastScore).toEqual({ correct: 4, total: 5 });
+    const empty = applyLessonResult(emptyProgress('p1'), { ...outcome, correct: 0, total: 0, answers: [], games: [] }, '2026-11-30', counts);
+    expect(empty.progress.unitResults['w1-u01']).not.toHaveProperty('lastScore');
   });
   it('awards the first-world badge when every unit of the world has a result', () => {
     const r = applyLessonResult(emptyProgress('p1'), { ...outcome, games: [...outcome.games] }, '2026-11-30', counts);
@@ -36,7 +42,7 @@ describe('applyLessonResult', () => {
     const answers = [{ itemId: 'g:s', correct: false }];
     const redo = applyLessonResult(first.progress, { ...outcome, correct: 1, answers, games: [], checkOnly: true }, '2026-11-30', counts);
     expect(redo.stars).toBe(1);
-    expect(redo.progress.unitResults['w1-u01']).toEqual({ bestStars: 3, attempts: 2, masteredOn: '2026-11-30' });
+    expect(redo.progress.unitResults['w1-u01']).toEqual({ bestStars: 3, attempts: 2, masteredOn: '2026-11-30', lastScore: { correct: 1, total: 5 } });
     expect(redo.progress.lessonsByDay['2026-11-30']).toBe(1);
     expect(redo.progress.srs['g:s']?.box).toBeLessThanOrEqual(first.progress.srs['g:s']?.box ?? 0);
     expect(redo.progress.srs['g:s']).not.toEqual(first.progress.srs['g:s']);

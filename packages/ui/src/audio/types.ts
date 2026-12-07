@@ -1,4 +1,4 @@
-import type { Accent } from '@phonix/core';
+import type { Accent, Language } from '@phonix/core';
 
 export type SfxName = 'tap' | 'right' | 'gentle' | 'done';
 /** 'interrupted': a newer play() or stopVoice() cut this one off (or it never started). */
@@ -13,4 +13,6 @@ export interface AudioPort {
   stopMusic(): void;
   setVolumes(v: { readonly music: number; readonly sfx: number }): void;
   setAccent(accent: Accent): void;
+  /** Optional so existing ports need no change; absent means English only. */
+  setLanguage?(language: Language): void;
 }
