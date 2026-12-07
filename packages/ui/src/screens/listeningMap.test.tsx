@@ -56,12 +56,12 @@ describe('the map with Listening Land', () => {
     expect(screen.getByRole('button', { name: /rhyme time, play when you like/i })).toBeEnabled();
     expect(screen.queryByRole('button', { name: /^skip to letters$/i })).toBeNull();
     // Later units unlock in order, as before.
-    expect(screen.getByRole('button', { name: /i n, finish the one before first/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /i n, opens after the one before/i })).toBeDisabled();
   });
   it('an existing child far into the course keeps their next lesson and their stars', async () => {
     await onMap({}, async (repo) => {
       const p = await repo.progress('a');
-      await repo.saveProgress({ ...p, unitResults: { 'w1-u01': { bestStars: 3, attempts: 1, masteredOn: '2026-11-02' }, 'w1-u02': { bestStars: 2, attempts: 1, masteredOn: null } } });
+      await repo.saveProgress({ ...p, unitResults: { 'w1-u01': { bestStars: 3, attempts: 1, masteredOn: '2026-11-02' }, 'w1-u02': { bestStars: 2, attempts: 1, masteredOn: '2026-11-03' } } });
     });
     expect(await screen.findByRole('button', { name: /play m d/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /s a t p, 3 stars, play again/i })).toBeInTheDocument();
@@ -69,17 +69,17 @@ describe('the map with Listening Land', () => {
   it('Listening Land units show stars once played and the next one unlocks', async () => {
     await onMap({ listeningFirst: true }, async (repo) => {
       const p = await repo.progress('a');
-      await repo.saveProgress({ ...p, unitResults: { 'w0-u01': { bestStars: 2, attempts: 1, masteredOn: null } } });
+      await repo.saveProgress({ ...p, unitResults: { 'w0-u01': { bestStars: 2, attempts: 1, masteredOn: '2026-11-02' } } });
     });
     const world = (await screen.findByRole('heading', { name: 'Listening Land' })).closest('section')!;
     expect(within(world).getByRole('button', { name: /rhyme time, 2 stars, play again/i })).toBeInTheDocument();
     expect(within(world).getByRole('button', { name: /play clap the beats/i })).toBeInTheDocument();
-    expect(within(world).getByRole('button', { name: /sound talk, finish the one before first/i })).toBeDisabled();
+    expect(within(world).getByRole('button', { name: /sound talk, opens after the one before/i })).toBeDisabled();
   });
   it('finishing Listening Land opens World 1 without skipping, and the skip banner goes', async () => {
     await onMap({ listeningFirst: true }, async (repo) => {
       const p = await repo.progress('a');
-      const results = Object.fromEntries(['w0-u01', 'w0-u02', 'w0-u03', 'w0-u04'].map((id) => [id, { bestStars: 3 as const, attempts: 1, masteredOn: null }]));
+      const results = Object.fromEntries(['w0-u01', 'w0-u02', 'w0-u03', 'w0-u04'].map((id) => [id, { bestStars: 3 as const, attempts: 1, masteredOn: '2026-11-02' }]));
       await repo.saveProgress({ ...p, unitResults: results });
     });
     expect(await screen.findByRole('button', { name: /play s a t p/i })).toBeInTheDocument();

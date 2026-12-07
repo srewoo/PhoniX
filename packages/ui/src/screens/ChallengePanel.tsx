@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { wordAudioKey } from '@phonix/core';
 import { findUnit } from '@phonix/content';
 import { ChunkedWord } from '../components/ChunkedWord';
+import { MicCheck } from '../components/MicCheck';
 import { focusQuietly, SpeakButton } from '../components/SpeakButton';
 import { useApp, useDeps } from '../state/AppProvider';
 import './ChallengePanel.css';
@@ -31,6 +32,7 @@ function ChallengeCard({ word, focus, onClose }: PanelProps) {
       <h2 id="challenge-title" ref={heading} tabIndex={-1} className="challenge__title">Challenge word</h2>
       <p className="challenge__hint">Tap the sounds, then read it. No score, just for fun.</p>
       <ChunkedWord word={word} audio={audio} level={level} focus={focus} className="challenge__word" />
+      <MicCheck word={word} />
       <div className="challenge__actions">
         <SpeakButton className="btn btn--soft btn--md" audio={audio} level={level} icon="👂" speak="instruction.label-hear-word"
           onClick={() => void audio.play(wordAudioKey(word))}>Hear the word</SpeakButton>

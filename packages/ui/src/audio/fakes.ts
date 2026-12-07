@@ -1,4 +1,4 @@
-import type { Accent } from '@phonix/core';
+import type { Accent, Language } from '@phonix/core';
 import type { AudioPort, PlayResult, SfxName } from './types';
 
 export class FakeAudio implements AudioPort {
@@ -9,6 +9,7 @@ export class FakeAudio implements AudioPort {
   missing = new Set<string>();
   interrupted = new Set<string>();
   accent: Accent | null = null;
+  language: Language | null = null;
   volumes: { readonly music: number; readonly sfx: number } | null = null;
   async preload(keys: readonly string[]): Promise<void> { this.preloaded.push(...keys); }
   /**
@@ -42,4 +43,5 @@ export class FakeAudio implements AudioPort {
   stopMusic(): void { this.musicWorld = null; }
   setVolumes(v: { readonly music: number; readonly sfx: number }): void { this.volumes = v; }
   setAccent(a: Accent): void { this.accent = a; }
+  setLanguage(l: Language): void { this.language = l; }
 }

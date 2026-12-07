@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { GAME_IDS } from '../model/games';
 import { LEVELS } from '../model/types';
+import { LANGUAGE_IDS } from '../model/language';
 
 const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 export const OWL_COLOURS = ['peach', 'butter', 'mint', 'coral'] as const;
@@ -11,6 +12,8 @@ export const HouseholdSchema = z.object({
   sessionMinutes: z.number().int().min(5).max(120).nullable(),
   musicVolume: z.number().min(0).max(1),
   sfxVolume: z.number().min(0).max(1),
+  /** Teaching language. Only 'en' has content today; absent = 'en' (saves made before languages existed). */
+  language: z.enum(LANGUAGE_IDS).optional(),
 }).strict();
 
 export const ProfileSchema = z.object({
@@ -28,6 +31,13 @@ export const ProfileSchema = z.object({
    * letters" sets this false). Absent (every profile made before Listening Land) = World 1 is open, nobody is sent back.
    */
   listeningFirst: z.boolean().optional(),
+  /** Look and wording: 'calm' is the plainer theme for older children (9-12). Absent = 'playful'. */
+  theme: z.enum(['playful', 'calm']).optional(),
+  /**
+   * Opt-in "read it aloud" check with the microphone, on-device speech recognition only (never a cloud service). A grown-up
+   * turns it on per explorer. Absent = off.
+   */
+  micCheck: z.boolean().optional(),
 }).strict();
 
 const SrsItemSchema = z.object({
@@ -43,6 +53,8 @@ export const ProgressSchema = z.object({
     bestStars: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     attempts: z.number().int().min(1),
     masteredOn: isoDay.nullable(),
+    /** Score of the latest check (first try per question). Absent in saves made before it was kept. */
+    lastScore: z.object({ correct: z.number().int().min(0), total: z.number().int().min(1) }).strict().optional(),
   }).strict()),
   srs: z.record(z.string(), SrsItemSchema),
   playDays: z.array(isoDay),
@@ -57,9 +69,17 @@ export const ProgressSchema = z.object({
   memoryPlayedOn: isoDay.nullable(),
   /** Sounds a grown-up asked to try again, by grapheme id (local only; not scored). Absent in older saves. */
   practise: z.record(z.string(), z.object({ count: z.number().int().min(1), lastAt: z.number().min(0) }).strict()).optional(),
+  /**
+   * Words read aloud to the on-device microphone check, by word: tries and how many the recogniser heard as the word.
+   * Never audio, only counts. Absent when the check was never used.
+   */
+  spoken: z.record(z.string(), z.object({ tries: z.number().int().min(1), heard: z.number().int().min(0), lastAt: z.number().min(0) }).strict()).optional(),
 }).strict();
 
 /** Short lessons: the grown-up's choice if they made one, else on for Basic children only (no stored migration needed). */
+/** The 'calm' theme: the grown-up's choice if made, else calm for Advanced explorers only. */
+export const themeOf = (p: Pick<Profile, 'level' | 'theme'>): 'playful' | 'calm' => p.theme ?? (p.level === 'advanced' ? 'calm' : 'playful');
+
 export const shortLessonsOn = (p: Pick<Profile, 'level' | 'shortLessons'>): boolean => p.shortLessons ?? p.level === 'basic';
 
 export type Household = z.output<typeof HouseholdSchema>;

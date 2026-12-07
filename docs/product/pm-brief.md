@@ -61,7 +61,7 @@ MVP is fully playable with no microphone.
 - COPPA/GDPR-K/UK Children's Code by design: data minimisation, no persistent identifiers, no third-party analytics or ad SDKs on child data; only aggregate, anonymous, opt-in crash reporting self-hosted or privacy-first. Every network call listed in a public data inventory.
 - Parent gate (hold-to-confirm or adult-level maths) in front of settings, purchases, links out. No LLM or cloud API calls from the client, ever; no keys in the bundle.
 - Android: Designed for Families, target "Kids" category, no ads SDKs. Chrome: minimal permissions (storage, alarms only), no host permissions, no remote code, no page reading.
-- **Speech recognition in MVP: no.** Accuracy on 4-7-year-old voices and isolated phonemes is poor, false negatives frustrate kids, and cloud ASR breaks the privacy promise. Revisit in v2 with on-device models behind a lenient "encourage, never fail" design.
+- **Speech recognition in MVP: no.** Accuracy on 4-7-year-old voices and isolated phonemes is poor, false negatives frustrate kids, and cloud ASR breaks the privacy promise. Revisit in v2 with on-device models behind a lenient "encourage, never fail" design. *Update (v0.2.0): built as an opt-in, grown-up-enabled "Read it to me" check using Chrome's on-device recognition only (never cloud), counts only, never scored; see README.*
 
 ## 7. Parent area (gated)
 Progress: sounds mastered per world, "to revisit" list, time on task, 7-day activity. Settings: daily session timer with gentle wind-down (not hard cut mid-lesson), sound/music sliders, accent US/UK, daily goal, reset progress, delete all data, multiple child profiles (name and avatar only). Printable weekly summary (v2).

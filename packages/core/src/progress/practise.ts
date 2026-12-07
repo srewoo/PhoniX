@@ -28,3 +28,14 @@ export function clearPractise(progress: ProfileProgress): ProfileProgress {
   const { practise: _drop, ...rest } = progress;
   return rest;
 }
+
+/** The spoken-words record keeps the most recent words only, so a long-lived profile stays small. */
+export const SPOKEN_MAX = 200;
+
+/** One try at reading `word` aloud to the on-device microphone check: counts only, never audio. */
+export function noteSpoken(progress: ProfileProgress, word: string, heard: boolean, at: number): ProfileProgress {
+  const prev = progress.spoken?.[word];
+  const merged = { ...progress.spoken, [word]: { tries: (prev?.tries ?? 0) + 1, heard: (prev?.heard ?? 0) + (heard ? 1 : 0), lastAt: at } };
+  const kept = Object.entries(merged).sort((a, b) => b[1].lastAt - a[1].lastAt).slice(0, SPOKEN_MAX);
+  return { ...progress, spoken: Object.fromEntries(kept) };
+}

@@ -2,6 +2,7 @@ import { BADGES, spokenText } from '@phonix/core';
 import { WORLDS } from '@phonix/content';
 import { Button } from '../components/Button';
 import { RichText } from '../components/GraphemeLabel';
+import { useTone } from '../components/tone';
 import { useApp } from '../state/AppProvider';
 import { worldComplete } from './placementLogic';
 import './collection.css';
@@ -9,10 +10,11 @@ import './collection.css';
 export function StickerBook() {
   const progress = useApp((s) => s.progress);
   const go = useApp((s) => s.go);
+  const tone = useTone();
   if (!progress) return null;
   return (
     <main className="screen collection">
-      <h1>Sticker book</h1>
+      <h1>{tone('stickerBookTitle')}</h1>
       <section aria-labelledby="badges">
         <h2 id="badges">Badges</h2>
         <ul className="row badges">

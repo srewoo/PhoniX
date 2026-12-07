@@ -15,3 +15,6 @@
 .map__panel { display: flex; flex-direction: column; gap: var(--space-6); }
 .map__skip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); background: #fff; border: 2px dashed var(--cocoa); border-radius: var(--radius-card); padding: var(--space-3) var(--space-4); }
 .map__skip p { margin: 0; flex: 1 1 14rem; }
+/* A finished unit that has not opened the way yet: the big Play again button, with a gentle line under it (never failure wording). */
+.node--practise { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.node__hint { margin: 0; font-size: 1rem; }

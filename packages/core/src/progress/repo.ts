@@ -1,3 +1,4 @@
+import { parseBackup, serializeBackup } from './backup';
 import type { Diagnostics } from './diagnostics';
 import type { KeyValue } from './memoryKv';
 import { migrateRecord, PROGRESS_MIGRATIONS, type MigrationMap } from './migrate';
@@ -174,4 +175,25 @@ export class ProgressRepo {
   memoryBoard(profileId: string): Promise<unknown> { return this.kv.get(keys.memory(profileId)); }
   saveMemoryBoard(profileId: string, board: unknown): Promise<void> { return this.kv.set(keys.memory(profileId), board); }
   clearAll(): Promise<void> { return this.kv.clear(); }
+
+  /** Everything a grown-up needs to move to another device: household, explorers and their progress. Nothing else. */
+  async exportAll(): Promise<string> {
+    const profiles = await this.profiles();
+    const entries = await Promise.all(profiles.map(async (p) => [p.id, await this.progress(p.id)] as const));
+    const data = { household: await this.household(), profiles, progress: Object.fromEntries(entries) };
+    return serializeBackup(data, new Date(this.now()).toISOString());
+  }
+
+  /**
+   * Replaces everything on the device with a backup. The whole file is validated first (a bad file throws before any
+   * write, leaving existing data untouched); only then is the store cleared and rewritten. A write failure after the
+   * clear is thrown as is, never swallowed.
+   */
+  async importAll(json: string): Promise<void> {
+    const data = parseBackup(json, this.migrations);
+    await this.kv.clear();
+    await this.kv.set(keys.household, data.household);
+    await this.kv.set(keys.profiles, data.profiles);
+    for (const p of Object.values(data.progress)) await this.kv.set(keys.progress(p.profileId), p);
+  }
 }

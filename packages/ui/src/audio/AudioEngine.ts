@@ -1,5 +1,5 @@
-import type { Accent, Diagnostics } from '@phonix/core';
-import { clipFile, isPhonemeKey, type Manifest } from '@phonix/audio';
+import { DEFAULT_LANGUAGE, type Accent, type Diagnostics, type Language } from '@phonix/core';
+import { clipFile, clipFolder, isPhonemeKey, type Manifest } from '@phonix/audio';
 import { createMusicBox } from './musicBox';
 import { playSfx } from './sfx';
 import type { AudioPort, PlayResult, SfxName } from './types';
@@ -7,6 +7,8 @@ import type { AudioPort, PlayResult, SfxName } from './types';
 interface Options {
   readonly manifest: Manifest;
   readonly accent: Accent;
+  /** Teaching language; absent means English. */
+  readonly language?: Language;
   readonly baseUrl: string;
   readonly diagnostics: Diagnostics;
   readonly createContext?: () => AudioContext;
@@ -23,10 +25,11 @@ export class AudioEngine implements AudioPort {
   private current: AudioBufferSourceNode | null = null;
   private music: ReturnType<typeof createMusicBox> | null = null;
   private accent: Accent;
+  private language: Language;
   private volumes = { music: 0.3, sfx: 0.7 };
   private playToken = 0;
 
-  constructor(private readonly opts: Options) { this.accent = opts.accent; }
+  constructor(private readonly opts: Options) { this.accent = opts.accent; this.language = opts.language ?? DEFAULT_LANGUAGE; }
 
   private ensure() {
     if (!this.ctx) {
@@ -39,10 +42,10 @@ export class AudioEngine implements AudioPort {
   }
 
   private load(key: string): Promise<AudioBuffer | null> {
-    const cacheKey = `${this.accent}:${key}`;
+    const cacheKey = `${clipFolder(this.language, this.accent)}:${key}`; // English: `us:` / `uk:` as before
     const cached = this.cache.get(cacheKey);
     if (cached) return cached;
-    const file = clipFile(this.opts.manifest, key, this.accent);
+    const file = clipFile(this.opts.manifest, key, this.accent, this.language);
     const fetchFn = this.opts.fetchFn ?? fetch;
     const pending = file ? this.fetchClip(key, file, cacheKey, fetchFn) : Promise.resolve(null);
     this.cache.set(cacheKey, pending);
@@ -138,4 +141,7 @@ export class AudioEngine implements AudioPort {
   }
 
   setAccent(accent: Accent): void { this.accent = accent; }
+
+  /** Switches the clip folder; clips cached for the previous language stay cached under their own key. */
+  setLanguage(language: Language): void { this.language = language; }
 }

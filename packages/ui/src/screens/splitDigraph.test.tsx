@@ -33,8 +33,8 @@ describe('split digraphs are never shown as "a_e" or "a e" (polish C1, C2)', () 
   });
   it('map: other nodes name split digraphs the spoken way in their aria labels (fix round 1)', async () => {
     await intermediate();
-    expect(await screen.findByRole('button', { name: 'i, consonant, e, finish the one before first' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'e, consonant, e and open e, finish the one before first' })).toBeDisabled();
+    expect(await screen.findByRole('button', { name: 'i, consonant, e, opens after the one before' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'e, consonant, e and open e, opens after the one before' })).toBeDisabled();
   });
   it('meet card: the a_e card is vowel, gap box, e with an arc, named "a, consonant, e"', async () => {
     const { store } = await intermediate();

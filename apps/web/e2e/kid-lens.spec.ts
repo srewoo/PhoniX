@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { fullLessons, onboard, skipSpeedSounds, skipWelcome } from './helpers';
+import { fullLessons, onboard, skipSpeedSounds, skipWelcome, backToMapPastGate } from './helpers';
 import { playLesson } from './lessonBot';
 
 // Kid-lens UX fixes (docs/product/ux-review-kid-lens.md): corrective feedback, child-driven blending, voice-first Basic.
@@ -79,7 +79,7 @@ test('Sound Slide on Basic: the child joins the sounds, the tiles go, picture op
   for (const unit of [/play s a t p/i, /play i n/i, /play m d/i]) {
     await page.getByRole('button', { name: unit }).click();
     await playLesson(page);
-    await page.getByRole('button', { name: /back to the map/i }).click();
+    await backToMapPastGate(page, () => playLesson(page));
   }
   await page.getByRole('button', { name: /play g o/i }).click();
   await skipSpeedSounds(page);

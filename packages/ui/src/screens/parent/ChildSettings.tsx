@@ -1,6 +1,7 @@
-import { shortLessonsOn, type Profile } from '@phonix/core';
+import { shortLessonsOn, themeOf, type Profile } from '@phonix/core';
 import { useApp } from '../../state/AppProvider';
 import { useGuarded } from './useGuarded';
+import { MicCheckSetting } from './MicCheckSetting';
 
 /** Per-explorer lesson settings: short lessons, and "I sit with my child" (the grown-up marks what the child says). */
 export function ChildSettings({ profile }: { readonly profile: Profile }) {
@@ -18,6 +19,17 @@ export function ChildSettings({ profile }: { readonly profile: Profile }) {
         <input type="checkbox" checked={profile.grownUpListening === true} onChange={(e) => void run(() => updateProfile(profile.id, { grownUpListening: e.target.checked }))} />
         <span>I sit with my child — let me mark what they say <small>(adds "Your turn — say it!" with Said it and Try again buttons for you. Nothing is scored.)</small></span>
       </label>
+      <MicCheckSetting profile={profile} />
+      <fieldset className="parent__theme">
+        <legend>Look</legend>
+        {([['playful', 'Playful (ages 4-8)'], ['calm', 'Calm (ages 9-12)']] as const).map(([value, label]) => (
+          <label key={value}>
+            <input type="radio" name={`theme-${profile.id}`} checked={themeOf(profile) === value}
+              onChange={() => void run(() => updateProfile(profile.id, { theme: value }))} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
       {alert}
     </fieldset>
   );

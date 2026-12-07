@@ -15,3 +15,6 @@
 .parent__child-settings { border: 0; padding: 0; display: grid; gap: var(--space-2); }
 .parent__child-settings label { display: flex; gap: var(--space-2); align-items: flex-start; min-height: var(--tap-min); }
 .parent__child-settings small { display: block; opacity: 0.8; }
+.parent__table { width: 100%; border-collapse: collapse; margin: var(--space-3) 0; font-size: 0.9rem; }
+.parent__table caption { text-align: left; font-weight: 700; padding-bottom: var(--space-2); }
+.parent__table th, .parent__table td { text-align: left; padding: 4px 8px; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }

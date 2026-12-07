@@ -7,6 +7,7 @@ import { Owl } from '../components/Owl';
 import { Stars } from '../components/Stars';
 import { ChallengeOffer } from './ChallengePanel';
 import { useApp, useDeps } from '../state/AppProvider';
+import { useTone } from '../components/tone';
 import { sessionOver } from '../state/selectors';
 
 export function RewardScreen() {
@@ -16,6 +17,7 @@ export function RewardScreen() {
   const progress = useApp((s) => s.progress);
   const go = useApp((s) => s.go);
   const redoCheck = useApp((s) => s.redoCheck);
+  const tone = useTone();
   const over = useApp((s) => sessionOver(s, clock.now()));
   // Say what was earned, not only "You did it": a non-reader cannot read the lines below.
   useEffect(() => {
@@ -34,12 +36,12 @@ export function RewardScreen() {
   const best = Math.max(result.stars, progress.unitResults[result.unitId]?.bestStars ?? 1) as 1 | 2 | 3;
   return (
     <main className="screen screen--centre">
-      <Owl colour={profile.owlColour} mood="happy" wiggle items={progress.equipped} size={180} label="Your owl is happy" />
+      <Owl colour={profile.owlColour} mood="happy" wiggle items={progress.equipped} size={180} label={tone('owlHappy')} />
       <h1>You finished <RichText text={title} /></h1>
       {/* The saved best: a redo that scores lower never looks like the stars were lost. */}
       <Stars count={best} />
       {result.stars < best && <p>This try: {result.stars} {result.stars === 1 ? 'star' : 'stars'}. Your best stars stay.</p>}
-      {result.newSticker && <p><span className="reward__sticker" aria-hidden="true">🌟</span> A new sticker is in your sticker book.</p>}
+      {result.newSticker && <p><span className="reward__sticker" aria-hidden="true">🌟</span> {tone('newSticker')}</p>}
       {result.newOwlItems.map((id) => <p key={id}>Your owl can now wear the {OWL_ITEMS.find((i) => i.id === id)?.label}.</p>)}
       {result.newBadges.map((id) => <p key={id}>New badge: {BADGES.find((b) => b.id === id)?.label}.</p>)}
       <ChallengeOffer unitId={result.unitId} word={result.challenge} />

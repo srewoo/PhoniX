@@ -1,4 +1,4 @@
-{ "name": "@phonix/extension", "version": "0.1.0", "private": true, "type": "module",
+{ "name": "@phonix/extension", "version": "0.2.0", "private": true, "type": "module",
   "scripts": { "build": "vite build" },
-  "dependencies": { "@phonix/ui": "0.1.0" },
+  "dependencies": { "@phonix/ui": "0.2.0" },
   "devDependencies": { "vite": "^5.4.11", "@vitejs/plugin-react": "^4.3.4", "@types/chrome": "^0.0.287" } }

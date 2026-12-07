@@ -1,0 +1,32 @@
+/*
+ * Calm theme (children 9-12 and anyone a grown-up picks it for). Same palette family and the same rules as DESIGN.md
+ * (cocoa text, AA contrast on every surface); plainer surfaces, tighter shapes, a smaller owl and no bounce. Set by the store as
+ * html[data-theme='calm'].
+ */
+html[data-theme='calm'] {
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --ease-pop: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* Softer, paler tints of the same hues: plain surfaces instead of bright blocks. Text stays cocoa (>= 4.5:1). */
+  --peach: #F3E6DB;
+  --butter: #F4EBCB;
+  --mint: #DCEBE2;
+}
+html[data-theme='calm'] .owl { max-width: 96px; height: auto; }
+html[data-theme='calm'] .map__world { border: 1px solid rgb(61 44 46 / 0.18); }
+html[data-theme='calm'] .map__world:nth-of-type(n) { background: #fff; }
+html[data-theme='calm'] .map__done { border: 1px solid rgb(61 44 46 / 0.18); }
+html[data-theme='calm'] .node:nth-child(odd) { transform: none; }
+html[data-theme='calm'] .node__dot { border-width: 2px; border-radius: 12px; }
+html[data-theme='calm'] .sticker { border-radius: 12px; }
+html[data-theme='calm'] .plant { border-radius: 8px 8px 4px 4px; }
+/* Less bouncy: no idle pulse, no hop or wiggle, no shake or pop on cards (the colour and the text still say what happened). */
+html[data-theme='calm'] .node--next > .btn,
+html[data-theme='calm'] .node--practise > .btn,
+html[data-theme='calm'] .owl--happy,
+html[data-theme='calm'] .owl--happy.owl--wiggle,
+html[data-theme='calm'] .owl--speaking,
+html[data-theme='calm'] .options__item--answer,
+html[data-theme='calm'] .is-answer,
+html[data-theme='calm'] .options__item--wrong,
+html[data-theme='calm'] .is-wrong { animation: none; }

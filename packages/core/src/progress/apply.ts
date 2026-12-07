@@ -64,6 +64,7 @@ export function applyLessonResult(
       bestStars: Math.max(prev?.bestStars ?? 1, stars) as 1 | 2 | 3,
       attempts: (prev?.attempts ?? 0) + 1,
       masteredOn: prev?.masteredOn ?? (mastered ? today : null),
+      ...(outcome.total > 0 ? { lastScore: { correct: outcome.correct, total: outcome.total } } : prev?.lastScore ? { lastScore: prev.lastScore } : {}),
     },
   };
   const newSticker = !progress.stickers.includes(outcome.unitId);

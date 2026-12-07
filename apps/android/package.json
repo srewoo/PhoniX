@@ -1,4 +1,4 @@
-{ "name": "@phonix/android", "version": "0.1.0", "private": true, "type": "module",
+{ "name": "@phonix/android", "version": "0.2.0", "private": true, "type": "module",
   "scripts": { "sync": "npm run build -w @phonix/web && cap sync android", "open": "cap open android" },
   "dependencies": { "@capacitor/android": "^6.2.4", "@capacitor/app": "^6.0.3", "@capacitor/core": "^6.2.4" },
   "devDependencies": { "@capacitor/cli": "^6.2.4" } }

@@ -3,6 +3,7 @@ import { LEVELS, spokenText, type Level } from '@phonix/core';
 import { findUnit, worldsForLevel } from '@phonix/content';
 import { Button } from '../components/Button';
 import { RichText } from '../components/GraphemeLabel';
+import { useTone } from '../components/tone';
 import { Owl } from '../components/Owl';
 import { SpeakButton } from '../components/SpeakButton';
 import { useApp, useDeps } from '../state/AppProvider';
@@ -17,7 +18,7 @@ const LEVEL_LABEL: Record<Level, string> = { basic: 'Basic', intermediate: 'Inte
 
 function nodeLabel(title: string, state: 'done' | 'open' | 'locked', stars: number, waitingForListening: boolean): string {
   const name = spokenText(title);
-  if (state === 'locked') return waitingForListening ? `${name}, play Listening Land first, or skip to letters` : `${name}, finish the one before first`;
+  if (state === 'locked') return waitingForListening ? `${name}, play Listening Land first, or skip to letters` : `${name}, opens after the one before`;
   if (state === 'open') return `${name}, play when you like`;
   return `${name}, ${stars} ${stars === 1 ? 'star' : 'stars'}, play again`;
 }
@@ -33,6 +34,7 @@ export function WorldMap() {
   const switchProfile = useApp((s) => s.switchProfile);
   const startLesson = useApp((s) => s.startLesson);
   const skipToLetters = useApp((s) => s.skipToLetters);
+  const tone = useTone();
   const done = useApp((s) => goalMet(s, today));
   const plants = useApp((s) => gardenOf(s, today).plants);
   const over = useApp((s) => sessionOver(s, clock.now()));
@@ -63,7 +65,7 @@ export function WorldMap() {
         <Owl colour={profile.owlColour} mood="idle" items={progress.equipped} size={72} label="Your owl" />
         <nav className="map__nav" aria-label="Your things">
           <Button variant="soft" size="md" onClick={() => go({ name: 'garden' })}>Garden ({plants})</Button>
-          <Button variant="soft" size="md" onClick={() => go({ name: 'stickers' })}>Stickers</Button>
+          <Button variant="soft" size="md" onClick={() => go({ name: 'stickers' })}>{tone('stickersNav')}</Button>
           <Button variant="quiet" size="md" onClick={switchProfile}>Switch explorer</Button>
         </nav>
       </header>
@@ -76,7 +78,7 @@ export function WorldMap() {
       </div>
       {done && (
         <section className="map__done" aria-live="polite">
-          <p>Today's adventure is done. Your owl is proud of you.</p>
+          <p>{tone('mapDone')}</p>
           {(progress.memoryPlayedOn !== today || (memory?.day === today && !memory.finished)) && <Button variant="soft" onClick={() => go({ name: 'memory' })}>Play Owl's Memory Garden</Button>}
         </section>
       )}
@@ -97,7 +99,15 @@ export function WorldMap() {
               const stars = progress.unitResults[unit.id]?.bestStars ?? 0;
               return (
                 <li key={unit.id} className={`node node--${state}`}>
-                  {state === 'next' ? (
+                  {state === 'practise' ? (
+                    <>
+                      <SpeakButton className="btn btn--primary btn--lg" audio={audio} level={level} icon="↺" speak="instruction.label-next-lesson"
+                        aria-label={`Play again ${spokenText(unit.title)}, play once more to open the next one`} onClick={() => play(unit.id)}>
+                        Play again <RichText text={unit.title} />
+                      </SpeakButton>
+                      <p className="node__hint">{tone('playAgainHint')}</p>
+                    </>
+                  ) : state === 'next' ? (
                     <SpeakButton className="btn btn--primary btn--lg" audio={audio} level={level} icon="▶" speak="instruction.label-next-lesson"
                       onClick={() => play(unit.id)}>Play <RichText text={unit.title} /></SpeakButton>
                   ) : (

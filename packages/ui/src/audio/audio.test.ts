@@ -96,4 +96,24 @@ describe('AudioEngine', () => {
     await expect(engine.play('word.sat')).resolves.toBe('tts');
     expect(speak).toHaveBeenCalledWith('sat');
   });
+
+  it('setLanguage changes the clip folder and the cache key; English stays on us/', async () => {
+    created.length = 0;
+    const es = ManifestSchema.parse({ version: 1, clips: {
+      'phoneme.s': { us: { file: 'us/phoneme.s.m4a', status: 'draft' }, 'es-us': { file: 'es-us/phoneme.s.m4a', status: 'draft' } },
+    } });
+    const fetchFn = vi.fn(async () => new Response(new ArrayBuffer(8)));
+    const speak = vi.fn(async () => undefined);
+    const diagnostics = createDiagnostics(new MemoryKv(), fixedClock('2026-11-30'));
+    const engine = new AudioEngine({ manifest: es, accent: 'us', baseUrl: './', diagnostics,
+      createContext: () => new FakeContext() as unknown as AudioContext, fetchFn: fetchFn as unknown as typeof fetch, speak });
+    await engine.preload(['phoneme.s']);
+    expect(fetchFn).toHaveBeenLastCalledWith('./audio/us/phoneme.s.m4a');
+    engine.setLanguage('es' as 'en');
+    await engine.preload(['phoneme.s']);
+    expect(fetchFn).toHaveBeenLastCalledWith('./audio/es-us/phoneme.s.m4a');
+    engine.setLanguage('en');
+    await engine.preload(['phoneme.s']); // cached under the English key: no new fetch
+    expect(fetchFn).toHaveBeenCalledTimes(2);
+  });
 });

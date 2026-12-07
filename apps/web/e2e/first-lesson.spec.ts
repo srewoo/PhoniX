@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { answerUntilRight, finishHunt, fullLessons, onboard, skipSpeedSounds } from './helpers';
+import { answerUntilRight, finishHunt, fullLessons, onboard, skipSpeedSounds, isMastered } from './helpers';
 import { playLesson } from './lessonBot';
 
 const ORIGIN = 'http://localhost:4173';
@@ -34,7 +34,12 @@ test('a new explorer completes the first lesson and earns a sticker', async ({ p
   await page.getByRole('button', { name: /start the check again/i }).click();
   await expect(page.locator('.shell__dots li').first()).toHaveClass(/is-now/);
   await page.getByRole('button', { name: /back to the map/i }).click();
-  await expect(page.getByRole('button', { name: /play i n/i })).toBeVisible();
+  // Mastery gate: a mastered first check opens "i n"; otherwise "s a t p" waits for one more play.
+  if (await isMastered(page, 'w1-u01')) await expect(page.getByRole('button', { name: /play i n/i })).toBeVisible();
+  else {
+    await expect(page.getByRole('button', { name: /^play again s a t p/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: /play i n/i })).toHaveCount(0);
+  }
   expect(external).toEqual([]);
   expect(errors).toEqual([]);
 });

@@ -29,6 +29,12 @@ describe('Meet step (review M7, M2)', () => {
     await waitFor(() => expect(audio.played).toContain('instruction.meet'));
     expect(audio.played).not.toContain('phoneme.ih');
   });
+  it('does not say "tap the card" on a unit with no sound cards (compound words): there is no card to tap', async () => {
+    const { audio } = await meet('w7-u01', 'advanced');
+    await screen.findByRole('button', { name: /i am ready to play/i });
+    await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+    expect(audio.played).not.toContain('instruction.meet');
+  });
   it('teaches heart words: the tricky part carries a heart, and the word is said', async () => {
     const { audio, user } = await meet('w1-u10', 'basic');
     // The five-vowel unit shows one sound at a time; the heart words come with the last sound.

@@ -1,1 +1,1 @@
-Owl icons rendered from the app's own owl (release/chrome-web-store/src/render.mjs). Replace with a commissioned logo if one is made.
+Owl icons cut from an original owl generated with Google Gemini (Nano Banana) in the app palette, then trimmed, made transparent and resized by a one-off script. The 1024 px master is `release/chrome-web-store/src/owl-logo-1024.png`; the same owl is used for the Android launcher icons.
