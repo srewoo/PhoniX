@@ -110,6 +110,9 @@ export const INSTRUCTIONS: Readonly<Record<string, string>> = {
   'instruction.meaning-way': 'way',
   'instruction.meaning-full-of': 'full of',
   'instruction.meaning-without': 'without',
+  'instruction.meaning-being': 'being',
+  'instruction.meaning-someone-who-can': 'someone who can',
+  'instruction.meaning-the-wrong-way': 'the wrong way',
   // Reward screen: say what was earned.
   'instruction.reward-sticker': 'You earned a new sticker for your sticker book!',
   'instruction.reward-owl': 'Your owl has something new to wear!',

@@ -1,20 +1,25 @@
-.map__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
-.map__nav { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.map__levels { display: flex; gap: var(--space-2); background: #fff; padding: var(--space-1); border-radius: var(--radius-control); align-self: flex-start; max-width: 100%; }
-.map__tab { min-height: var(--tap-min); flex: 1 1 auto; min-width: 0; padding: 0 var(--space-2); white-space: nowrap; font-size: 1rem; border: 0; border-radius: 12px; background: transparent; font-weight: 700; cursor: pointer; }
+.screen.map { padding: 0 0 var(--space-12); gap: 0; }
+.map__body { display: grid; gap: var(--space-6); width: 100%; max-width: calc(var(--page) + 8vw); margin: 0 auto; padding: var(--space-6) max(var(--space-4), 4vw) 0; }
+.map__levels { display: flex; gap: var(--space-1); background: #fff; padding: var(--space-1); border-radius: var(--radius-control); justify-self: start; max-width: 100%; }
+.map__tab { min-height: var(--tap-min); flex: 1 1 auto; min-width: 0; padding: 0 var(--space-3); white-space: nowrap; font-size: var(--text-small); border: 0; border-radius: calc(var(--radius-control) - var(--space-1)); background: transparent; font-weight: 700; cursor: pointer; }
 .map__tab[aria-selected='true'] { background: var(--butter); }
-.map__done { background: var(--mint); border-radius: var(--radius-card); padding: var(--space-4) var(--space-6); }
-.map__world { border-radius: var(--radius-card); padding: var(--space-6); }
+.map__done { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); background: var(--mint); border-radius: var(--radius-card); padding: var(--space-4) var(--space-6); }
+.map__skip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); background: #fff; border: 2px dashed var(--cocoa); border-radius: var(--radius-card); padding: var(--space-4) var(--space-6); }
+.map__skip p { flex: 1 1 14rem; }
+.map__panel { display: grid; gap: var(--space-4); }
+.map__world { display: grid; gap: var(--space-4); border-radius: var(--radius-card); padding: var(--space-6); }
 .map__world:nth-of-type(3n + 1) { background: var(--peach); }
 .map__world:nth-of-type(3n + 2) { background: var(--mint); }
 .map__world:nth-of-type(3n) { background: var(--butter); }
-.map__path { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
-.node:nth-child(odd) { transform: translateY(6px); }
-.node__dot { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--cocoa); background: var(--cream); font-size: 0.9rem; cursor: pointer; }
-.node--locked .node__dot { border-style: dashed; background: transparent; }
-.map__panel { display: flex; flex-direction: column; gap: var(--space-6); }
-.map__skip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); background: #fff; border: 2px dashed var(--cocoa); border-radius: var(--radius-card); padding: var(--space-3) var(--space-4); }
-.map__skip p { margin: 0; flex: 1 1 14rem; }
-/* A finished unit that has not opened the way yet: the big Play again button, with a gentle line under it (never failure wording). */
-.node--practise { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
-.node__hint { margin: 0; font-size: 1rem; }
+.map__world-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.map__world-top p { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.map__path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, 64px); justify-content: space-between; gap: var(--space-4) var(--space-2); }
+.node__dot { width: 64px; height: 64px; display: grid; place-content: center; justify-items: center; padding: 0; border-radius: 50%; border: 3px solid var(--cocoa); background: var(--cream); color: var(--cocoa); cursor: pointer; }
+.node__number { font-size: var(--text-lead); font-weight: 700; line-height: 1; }
+.node__stars { font-size: 0.75rem; line-height: 1; margin-top: var(--space-1); }
+.node--locked .node__dot { border: 2px dashed currentcolor; background: transparent; cursor: default; }
+.node--locked .node__number { font-weight: 400; }
+/* Where the child is now: filled, so it is found without relying on colour. */
+.node--next .node__dot, .node--practise .node__dot { background: var(--cocoa); color: var(--cream); }
+
+@media (min-width: 720px) { .map__path { justify-content: start; gap: var(--space-4); } }

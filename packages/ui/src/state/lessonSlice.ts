@@ -94,6 +94,10 @@ export function lessonSlice(deps: AppDeps, set: Set, get: Get): LessonActions {
     if (!result) return;
     audio.stopMusic();
     audio.sfx('done');
+    // The lesson a grown-up picked has been played. Failing to clear it only means it is offered once more.
+    if (profile.assignedUnit === lesson.unitId) {
+      await get().updateProfile(profile.id, { assignedUnit: undefined }).catch((e: unknown) => report('clear-assigned-failed', e));
+    }
     set({ progress: result.progress, lesson: null, lastResult: { ...result, unitId: lesson.unitId, challenge: challengeFor(lesson, get().household.accent) }, screen: { name: 'reward' } });
   }
 

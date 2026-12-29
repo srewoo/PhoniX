@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../components/Button';
 import { Owl } from '../components/Owl';
+import { TEACHER } from '../components/OwlItems';
 import { useDeps } from '../state/AppProvider';
 import './Welcome.css';
 
@@ -59,7 +60,7 @@ export function Welcome({ onDone }: { readonly onDone: () => void }) {
 
   return (
     <main className="screen welcome" aria-labelledby="welcome-title">
-      <Owl colour="peach" mood="happy" size={120} label="" />
+      <Owl colour="peach" mood="happy" size={144} items={TEACHER} label="" />
       <p className="welcome__step">Page {index + 1} of {WELCOME_PAGES.length}</p>
       <h1 id="welcome-title" ref={heading} tabIndex={-1}>{page.title}</h1>
       <ul className="welcome__points">{page.points.map((p) => <li key={p}>{p}</li>)}</ul>

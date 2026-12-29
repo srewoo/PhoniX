@@ -48,4 +48,10 @@ describe('openOrFocusApp', () => {
     await openOrFocusApp(api);
     expect(tabs.create).toHaveBeenCalledWith({ url: URL_ });
   });
+  it('sends an open tab to the word without opening another', async () => {
+    const { api, tabs } = fake(async () => [{ tabId: 7, windowId: 3 }]);
+    await openOrFocusApp(api, '#word=ship');
+    expect(tabs.update).toHaveBeenCalledWith(7, { active: true, url: `${URL_}#word=ship` });
+    expect(tabs.create).not.toHaveBeenCalled();
+  });
 });

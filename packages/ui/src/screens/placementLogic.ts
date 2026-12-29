@@ -80,5 +80,14 @@ export function suggestLevel(results: readonly boolean[]): Level {
   return level === 'advanced' && magicE !== true ? 'intermediate' : level;
 }
 
-export const worldComplete = (worldId: number, progress: Pick<ProfileProgress, 'unitResults'>): boolean =>
-  WORLDS.find((w) => w.id === worldId)?.units.every((u) => progress.unitResults[u.id]) ?? false;
+/**
+ * Lessons of a world to play before its storybook opens, where that is not all of them. These worlds grew after their books were
+ * written; the books use only the earlier lessons' words, so a child who already earned one keeps it.
+ */
+const STORY_OPENS_AFTER: Readonly<Record<number, number>> = { 3: 9, 4: 7, 6: 10, 7: 10 };
+
+/** True when the child has played every lesson a world's storybook is built from. */
+export function storyOpen(worldId: number, progress: Pick<ProfileProgress, 'unitResults'>): boolean {
+  const units = WORLDS.find((w) => w.id === worldId)?.units;
+  return units?.slice(0, STORY_OPENS_AFTER[worldId]).every((u) => progress.unitResults[u.id]) ?? false;
+}

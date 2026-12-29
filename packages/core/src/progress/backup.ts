@@ -4,7 +4,8 @@ import { HouseholdSchema, ProfileSchema, ProgressSchema, type Household, type Pr
 
 /** A backup file is read whole into memory, so both bounds are checked before and after parsing. */
 export const BACKUP_MAX_BYTES = 5 * 1024 * 1024;
-export const BACKUP_MAX_PROFILES = 20;
+/** Room for a class and more: a device with more explorers than this could save a backup it cannot read back. */
+export const BACKUP_MAX_PROFILES = 60;
 export const BACKUP_APP = 'phonix';
 export const BACKUP_FORMAT = 1;
 

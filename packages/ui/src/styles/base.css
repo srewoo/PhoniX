@@ -1,5 +1,8 @@
-@import '@fontsource/andika/400.css';
-@import '@fontsource/andika/700.css';
+/* Only the scripts the app writes in: the full package adds Cyrillic and Vietnamese files nobody here downloads for. */
+@import '@fontsource/andika/latin-400.css';
+@import '@fontsource/andika/latin-700.css';
+@import '@fontsource/andika/latin-ext-400.css';
+@import '@fontsource/andika/latin-ext-700.css';
 @import './tokens.css';
 @import './motion.css';
 @import './calm.css';
@@ -7,6 +10,12 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
 body { background: var(--cream); color: var(--cocoa); font-family: var(--font); font-size: var(--text-body); line-height: 1.5; }
+/* Spacing comes from the layout's gaps, on the 8-point grid (4 inside a control), never from browser default margins. */
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+h1 { font-size: var(--text-display); }
+h2 { font-size: var(--text-title); }
+h3 { font-size: var(--text-lead); }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; border-radius: 8px; }
 .big-listen { min-height: 72px; padding: 0 var(--space-8); border-radius: var(--radius-control); border: 3px solid var(--cocoa); background: var(--butter); color: var(--cocoa); font: inherit; font-weight: 700; cursor: pointer; }

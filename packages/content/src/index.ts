@@ -16,6 +16,7 @@ import w5 from './worlds/w5-forest.json';
 import w6 from './worlds/w6-city.json';
 import w7 from './worlds/w7-castle.json';
 import w8 from './worlds/w8-skyline.json';
+import w9 from './worlds/w9-peaks.json';
 
 export { PHONEMES, PHONEME_BY_ID } from './phonemes';
 export { GRAPHEMES } from './graphemes';
@@ -36,7 +37,7 @@ export interface UnitRef {
   readonly unit: Unit;
 }
 
-const RAW: readonly unknown[] = [w0, w1, w2, w3, w4, w5, w6, w7, w8];
+const RAW: readonly unknown[] = [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9];
 
 /** Parsed at module load: invalid JSON fails loudly at startup and in tests. */
 export const WORLDS: readonly World[] = RAW.map((raw) => WorldSchema.parse(raw));

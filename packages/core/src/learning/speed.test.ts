@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { TEST_CATALOG } from '../curriculum/testCatalog';
 import { createRng } from '../util/rng';
 import { createLesson, LessonStateSchema, nextStep } from './lesson';
 import { pickSpeedSounds, SPEED_MAX, SPEED_RECENT } from './speed';

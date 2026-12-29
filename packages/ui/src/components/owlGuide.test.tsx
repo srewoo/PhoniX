@@ -94,7 +94,7 @@ describe('OwlGuide', () => {
     expect(owl()).toHaveClass('owl--idle');
     act(() => guideBus.emit({ kind: 'mood', mood: 'wrong' }));
     expect(owl()).toHaveClass('owl--encourage');
-    expect(owl().querySelector('path[d^="M40 34"]')).not.toBeNull(); // raised brows: a shape cue, not only a tilt
+    expect(owl().querySelector('[data-brows]')).not.toBeNull(); // raised brows: a shape cue, not only a tilt
     act(() => { vi.advanceTimersByTime(ENCOURAGE_MS + 10); });
     expect(owl()).toHaveClass('owl--idle');
   });

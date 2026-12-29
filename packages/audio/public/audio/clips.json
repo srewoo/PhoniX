@@ -16558,6 +16558,5466 @@
         "status": "draft",
         "source": "elevenlabs-draft"
       }
+    },
+    "instruction.story-w-magic": {
+      "us": {
+        "file": "us/instruction.story-w-magic.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-w-magic.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.ture": {
+      "us": {
+        "file": "us/morpheme.ture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/morpheme.ture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.voatable": {
+      "us": {
+        "file": "us/word.voatable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.voatable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wasp": {
+      "us": {
+        "file": "us/word.wasp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.wasp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "instruction.meaning-someone-who-can": {
+      "us": {
+        "file": "us/instruction.meaning-someone-who-can.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.meaning-someone-who-can.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "instruction.meaning-the-wrong-way": {
+      "uk": {
+        "file": "uk/instruction.meaning-the-wrong-way.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/instruction.meaning-the-wrong-way.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "instruction.story-drop-e": {
+      "us": {
+        "file": "us/instruction.story-drop-e.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-drop-e.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "instruction.story-n-before-k": {
+      "uk": {
+        "file": "uk/instruction.story-n-before-k.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/instruction.story-n-before-k.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "instruction.story-v-needs-e": {
+      "us": {
+        "file": "us/instruction.story-v-needs-e.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/instruction.story-v-needs-e.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "instruction.story-y-to-i": {
+      "uk": {
+        "file": "uk/instruction.story-y-to-i.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/instruction.story-y-to-i.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.ous": {
+      "us": {
+        "file": "us/morpheme.ous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/morpheme.ous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.ssion": {
+      "uk": {
+        "file": "uk/morpheme.ssion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/morpheme.ssion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.suf-able": {
+      "us": {
+        "file": "us/morpheme.suf-able.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/morpheme.suf-able.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.suf-er-who": {
+      "uk": {
+        "file": "uk/morpheme.suf-er-who.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/morpheme.suf-er-who.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.suf-ness": {
+      "us": {
+        "file": "us/morpheme.suf-ness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/morpheme.suf-ness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.tion": {
+      "uk": {
+        "file": "uk/morpheme.tion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/morpheme.tion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "sentence.w9-u12.1": {
+      "us": {
+        "file": "us/sentence.w9-u12.1.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/sentence.w9-u12.1.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "sentence.w9-u12.2": {
+      "uk": {
+        "file": "uk/sentence.w9-u12.2.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/sentence.w9-u12.2.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "sentence.w9-u12.4": {
+      "us": {
+        "file": "us/sentence.w9-u12.4.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/sentence.w9-u12.4.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "sentence.w9-u12.5": {
+      "uk": {
+        "file": "uk/sentence.w9-u12.5.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/sentence.w9-u12.5.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "story.w9.p1": {
+      "us": {
+        "file": "us/story.w9.p1.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/story.w9.p1.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "story.w9.p2": {
+      "uk": {
+        "file": "uk/story.w9.p2.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/story.w9.p2.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "story.w9.p4": {
+      "us": {
+        "file": "us/story.w9.p4.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/story.w9.p4.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "story.w9.p5": {
+      "uk": {
+        "file": "uk/story.w9.p5.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/story.w9.p5.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "story.w9.p7": {
+      "us": {
+        "file": "us/story.w9.p7.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/story.w9.p7.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.above": {
+      "uk": {
+        "file": "uk/word.above.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.above.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.adventure": {
+      "us": {
+        "file": "us/word.adventure.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.adventure.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.agreement": {
+      "uk": {
+        "file": "uk/word.agreement.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.agreement.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.almost": {
+      "us": {
+        "file": "us/word.almost.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.almost.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.as": {
+      "uk": {
+        "file": "uk/word.as.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.as.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.babies": {
+      "us": {
+        "file": "us/word.babies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.babies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.baking": {
+      "uk": {
+        "file": "uk/word.baking.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.baking.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.ball": {
+      "us": {
+        "file": "us/word.ball.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.ball.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.bank": {
+      "uk": {
+        "file": "uk/word.bank.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.bank.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.berry": {
+      "us": {
+        "file": "us/word.berry.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.berry.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.bexture": {
+      "uk": {
+        "file": "uk/word.bexture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.bexture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.blot": {
+      "us": {
+        "file": "us/word.blot.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.blot.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.bought": {
+      "uk": {
+        "file": "uk/word.bought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.bought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.breath": {
+      "us": {
+        "file": "us/word.breath.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.breath.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.brother": {
+      "uk": {
+        "file": "uk/word.brother.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.brother.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.bumpy": {
+      "us": {
+        "file": "us/word.bumpy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.bumpy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.byth": {
+      "uk": {
+        "file": "uk/word.byth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.byth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.camper": {
+      "us": {
+        "file": "us/word.camper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.camper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.caption": {
+      "uk": {
+        "file": "uk/word.caption.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.caption.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.caught": {
+      "us": {
+        "file": "us/word.caught.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.caught.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.chaiper": {
+      "uk": {
+        "file": "uk/word.chaiper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.chaiper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.chemist": {
+      "us": {
+        "file": "us/word.chemist.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.chemist.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.child": {
+      "uk": {
+        "file": "uk/word.child.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.child.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.chord": {
+      "us": {
+        "file": "us/word.chord.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.chord.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.chorus": {
+      "uk": {
+        "file": "uk/word.chorus.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.chorus.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.cities": {
+      "us": {
+        "file": "us/word.cities.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.cities.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.clam": {
+      "uk": {
+        "file": "uk/word.clam.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.clam.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.climb": {
+      "us": {
+        "file": "us/word.climb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.climb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.clip": {
+      "uk": {
+        "file": "uk/word.clip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.clip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "instruction.meaning-being": {
+      "uk": {
+        "file": "uk/instruction.meaning-being.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/instruction.meaning-being.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "instruction.story-double-up": {
+      "uk": {
+        "file": "uk/instruction.story-double-up.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/instruction.story-double-up.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "instruction.story-quiet-b-g": {
+      "uk": {
+        "file": "uk/instruction.story-quiet-b-g.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/instruction.story-quiet-b-g.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.mis": {
+      "uk": {
+        "file": "uk/morpheme.mis.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/morpheme.mis.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.sub": {
+      "uk": {
+        "file": "uk/morpheme.sub.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/morpheme.sub.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "morpheme.suf-ment": {
+      "uk": {
+        "file": "uk/morpheme.suf-ment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/morpheme.suf-ment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "sentence.w9-u12.0": {
+      "uk": {
+        "file": "uk/sentence.w9-u12.0.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/sentence.w9-u12.0.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "sentence.w9-u12.3": {
+      "uk": {
+        "file": "uk/sentence.w9-u12.3.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/sentence.w9-u12.3.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "story.w9.p0": {
+      "uk": {
+        "file": "uk/story.w9.p0.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/story.w9.p0.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "story.w9.p3": {
+      "uk": {
+        "file": "uk/story.w9.p3.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/story.w9.p3.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "story.w9.p6": {
+      "uk": {
+        "file": "uk/story.w9.p6.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/story.w9.p6.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.action": {
+      "uk": {
+        "file": "uk/word.action.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.action.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.all": {
+      "uk": {
+        "file": "uk/word.all.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.all.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.autumn": {
+      "uk": {
+        "file": "uk/word.autumn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.autumn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.bald": {
+      "uk": {
+        "file": "uk/word.bald.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.bald.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.berries": {
+      "uk": {
+        "file": "uk/word.berries.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.berries.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.blind": {
+      "uk": {
+        "file": "uk/word.blind.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.blind.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.bread": {
+      "uk": {
+        "file": "uk/word.bread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.bread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.brought": {
+      "uk": {
+        "file": "uk/word.brought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.brought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.call": {
+      "uk": {
+        "file": "uk/word.call.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.call.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.capture": {
+      "uk": {
+        "file": "uk/word.capture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.capture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.charge": {
+      "uk": {
+        "file": "uk/word.charge.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.charge.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.choom": {
+      "uk": {
+        "file": "uk/word.choom.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.choom.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.chrome": {
+      "uk": {
+        "file": "uk/word.chrome.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.chrome.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.cleaner": {
+      "uk": {
+        "file": "uk/word.cleaner.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.cleaner.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.column": {
+      "us": {
+        "file": "us/word.column.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.column.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.comb": {
+      "uk": {
+        "file": "uk/word.comb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.comb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.creature": {
+      "us": {
+        "file": "us/word.creature.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.creature.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.cried": {
+      "uk": {
+        "file": "uk/word.cried.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.cried.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.crumb": {
+      "us": {
+        "file": "us/word.crumb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.crumb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.crust": {
+      "uk": {
+        "file": "uk/word.crust.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.crust.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.crypt": {
+      "us": {
+        "file": "us/word.crypt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.crypt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.curve": {
+      "uk": {
+        "file": "uk/word.curve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.curve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.dangerous": {
+      "us": {
+        "file": "us/word.dangerous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.dangerous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.darkness": {
+      "uk": {
+        "file": "uk/word.darkness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.darkness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.deaf": {
+      "us": {
+        "file": "us/word.deaf.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.deaf.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.dearch": {
+      "uk": {
+        "file": "uk/word.dearch.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.dearch.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.dove": {
+      "us": {
+        "file": "us/word.dove.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.dove.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.drellous": {
+      "uk": {
+        "file": "uk/word.drellous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.drellous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.dringe": {
+      "us": {
+        "file": "us/word.dringe.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.dringe.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.drink": {
+      "uk": {
+        "file": "uk/word.drink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.drink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.drop": {
+      "us": {
+        "file": "us/word.drop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.drop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.dropped": {
+      "uk": {
+        "file": "uk/word.dropped.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.dropped.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.dusty": {
+      "us": {
+        "file": "us/word.dusty.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.dusty.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.early": {
+      "uk": {
+        "file": "uk/word.early.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.early.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.earth": {
+      "us": {
+        "file": "us/word.earth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.earth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.echo": {
+      "uk": {
+        "file": "uk/word.echo.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.echo.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.enjoyable": {
+      "us": {
+        "file": "us/word.enjoyable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.enjoyable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.enjoyment": {
+      "uk": {
+        "file": "uk/word.enjoyment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.enjoyment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.fall": {
+      "us": {
+        "file": "us/word.fall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.fall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.famb": {
+      "uk": {
+        "file": "uk/word.famb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.famb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.fence": {
+      "us": {
+        "file": "us/word.fence.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.fence.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.fepture": {
+      "uk": {
+        "file": "uk/word.fepture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.fepture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.fixable": {
+      "us": {
+        "file": "us/word.fixable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.fixable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.flap": {
+      "uk": {
+        "file": "uk/word.flap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.flap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.flop": {
+      "us": {
+        "file": "us/word.flop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.flop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.foggy": {
+      "uk": {
+        "file": "uk/word.foggy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.foggy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.fraction": {
+      "us": {
+        "file": "us/word.fraction.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.fraction.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.fracture": {
+      "uk": {
+        "file": "uk/word.fracture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.fracture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.fringe": {
+      "us": {
+        "file": "us/word.fringe.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.fringe.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.fronk": {
+      "uk": {
+        "file": "uk/word.fronk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.fronk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.frost": {
+      "us": {
+        "file": "us/word.frost.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.frost.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.funny": {
+      "uk": {
+        "file": "uk/word.funny.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.funny.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.generous": {
+      "us": {
+        "file": "us/word.generous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.generous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.give": {
+      "uk": {
+        "file": "uk/word.give.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.give.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.glynt": {
+      "us": {
+        "file": "us/word.glynt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.glynt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gnash": {
+      "uk": {
+        "file": "uk/word.gnash.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.gnash.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gnaw": {
+      "us": {
+        "file": "us/word.gnaw.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.gnaw.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gnib": {
+      "uk": {
+        "file": "uk/word.gnib.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.gnib.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gnop": {
+      "us": {
+        "file": "us/word.gnop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.gnop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gold": {
+      "uk": {
+        "file": "uk/word.gold.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.gold.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.grabbed": {
+      "us": {
+        "file": "us/word.grabbed.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.grabbed.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gread": {
+      "uk": {
+        "file": "uk/word.gread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.gread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.grip": {
+      "us": {
+        "file": "us/word.grip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.grip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.grother": {
+      "uk": {
+        "file": "uk/word.grother.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.grother.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.collection": {
+      "uk": {
+        "file": "uk/word.collection.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.collection.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.crack": {
+      "uk": {
+        "file": "uk/word.crack.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.crack.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.crop": {
+      "uk": {
+        "file": "uk/word.crop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.crop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.cry": {
+      "uk": {
+        "file": "uk/word.cry.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.cry.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.dalt": {
+      "uk": {
+        "file": "uk/word.dalt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.dalt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.daughter": {
+      "uk": {
+        "file": "uk/word.daughter.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.daughter.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.direction": {
+      "uk": {
+        "file": "uk/word.direction.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.direction.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.dried": {
+      "uk": {
+        "file": "uk/word.dried.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.dried.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.drinkable": {
+      "uk": {
+        "file": "uk/word.drinkable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.drinkable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.dust": {
+      "uk": {
+        "file": "uk/word.dust.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.dust.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.earn": {
+      "uk": {
+        "file": "uk/word.earn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.earn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.enjoy": {
+      "uk": {
+        "file": "uk/word.enjoy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.enjoy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.enormous": {
+      "uk": {
+        "file": "uk/word.enormous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.enormous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.famous": {
+      "uk": {
+        "file": "uk/word.famous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.famous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.find": {
+      "uk": {
+        "file": "uk/word.find.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.find.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.flies": {
+      "uk": {
+        "file": "uk/word.flies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.flies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.fought": {
+      "uk": {
+        "file": "uk/word.fought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.fought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.freath": {
+      "uk": {
+        "file": "uk/word.freath.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.freath.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.front": {
+      "uk": {
+        "file": "uk/word.front.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.front.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.furniture": {
+      "uk": {
+        "file": "uk/word.furniture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.furniture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.glove": {
+      "uk": {
+        "file": "uk/word.glove.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.glove.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gnat": {
+      "uk": {
+        "file": "uk/word.gnat.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.gnat.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gnome": {
+      "uk": {
+        "file": "uk/word.gnome.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.gnome.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.goodness": {
+      "uk": {
+        "file": "uk/word.goodness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.goodness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.grin": {
+      "uk": {
+        "file": "uk/word.grin.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.grin.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gym": {
+      "us": {
+        "file": "us/word.gym.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.gym.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hall": {
+      "uk": {
+        "file": "uk/word.hall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.hall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hate": {
+      "us": {
+        "file": "us/word.hate.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.hate.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.have": {
+      "uk": {
+        "file": "uk/word.have.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.have.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.health": {
+      "us": {
+        "file": "us/word.health.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.health.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.heard": {
+      "uk": {
+        "file": "uk/word.heard.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.heard.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.helper": {
+      "us": {
+        "file": "us/word.helper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.helper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hiding": {
+      "uk": {
+        "file": "uk/word.hiding.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.hiding.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.his": {
+      "us": {
+        "file": "us/word.his.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.his.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hold": {
+      "uk": {
+        "file": "uk/word.hold.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.hold.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hose": {
+      "us": {
+        "file": "us/word.hose.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.hose.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hugged": {
+      "uk": {
+        "file": "uk/word.hugged.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.hugged.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hustle": {
+      "us": {
+        "file": "us/word.hustle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.hustle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hymn": {
+      "uk": {
+        "file": "uk/word.hymn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.hymn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.invention": {
+      "us": {
+        "file": "us/word.invention.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.invention.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.jaughter": {
+      "uk": {
+        "file": "uk/word.jaughter.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.jaughter.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.joking": {
+      "us": {
+        "file": "us/word.joking.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.joking.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.junk": {
+      "uk": {
+        "file": "uk/word.junk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.junk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.kindness": {
+      "us": {
+        "file": "us/word.kindness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.kindness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.ladies": {
+      "uk": {
+        "file": "uk/word.ladies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.ladies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.large": {
+      "us": {
+        "file": "us/word.large.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.large.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.learn": {
+      "uk": {
+        "file": "uk/word.learn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.learn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.listen": {
+      "us": {
+        "file": "us/word.listen.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.listen.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.lotion": {
+      "uk": {
+        "file": "uk/word.lotion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.lotion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.lynx": {
+      "us": {
+        "file": "us/word.lynx.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.lynx.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.making": {
+      "uk": {
+        "file": "uk/word.making.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.making.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.menk": {
+      "us": {
+        "file": "us/word.menk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.menk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mess": {
+      "uk": {
+        "file": "uk/word.mess.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.mess.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mince": {
+      "us": {
+        "file": "us/word.mince.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.mince.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mind": {
+      "uk": {
+        "file": "uk/word.mind.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.mind.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.misplace": {
+      "us": {
+        "file": "us/word.misplace.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.misplace.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.misread": {
+      "uk": {
+        "file": "uk/word.misread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.misread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.misspell": {
+      "us": {
+        "file": "us/word.misspell.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.misspell.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mistreat": {
+      "uk": {
+        "file": "uk/word.mistreat.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.mistreat.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.moisture": {
+      "us": {
+        "file": "us/word.moisture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.moisture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.monstrous": {
+      "uk": {
+        "file": "uk/word.monstrous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.monstrous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mopping": {
+      "us": {
+        "file": "us/word.mopping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.mopping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.most": {
+      "uk": {
+        "file": "uk/word.most.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.most.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.motion": {
+      "us": {
+        "file": "us/word.motion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.motion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.muddy": {
+      "uk": {
+        "file": "uk/word.muddy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.muddy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.myth": {
+      "us": {
+        "file": "us/word.myth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.myth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.napping": {
+      "uk": {
+        "file": "uk/word.napping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.napping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.nature": {
+      "us": {
+        "file": "us/word.nature.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.nature.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.naughty": {
+      "uk": {
+        "file": "uk/word.naughty.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.naughty.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.nose": {
+      "us": {
+        "file": "us/word.nose.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.nose.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.nothing": {
+      "uk": {
+        "file": "uk/word.nothing.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.nothing.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.old": {
+      "us": {
+        "file": "us/word.old.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.old.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.orchid": {
+      "uk": {
+        "file": "uk/word.orchid.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.orchid.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.ought": {
+      "us": {
+        "file": "us/word.ought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.ought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.painter": {
+      "uk": {
+        "file": "uk/word.painter.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.painter.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.gruckable": {
+      "uk": {
+        "file": "uk/word.gruckable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.gruckable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.has": {
+      "uk": {
+        "file": "uk/word.has.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.has.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.head": {
+      "uk": {
+        "file": "uk/word.head.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.head.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.heavy": {
+      "uk": {
+        "file": "uk/word.heavy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.heavy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hinge": {
+      "uk": {
+        "file": "uk/word.hinge.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.hinge.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hoping": {
+      "uk": {
+        "file": "uk/word.hoping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.hoping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.hugging": {
+      "uk": {
+        "file": "uk/word.hugging.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.hugging.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.instead": {
+      "uk": {
+        "file": "uk/word.instead.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.instead.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.jealous": {
+      "uk": {
+        "file": "uk/word.jealous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.jealous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.keeper": {
+      "uk": {
+        "file": "uk/word.keeper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.keeper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.lamb": {
+      "uk": {
+        "file": "uk/word.lamb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.lamb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.limb": {
+      "uk": {
+        "file": "uk/word.limb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.limb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.love": {
+      "uk": {
+        "file": "uk/word.love.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.love.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mane": {
+      "uk": {
+        "file": "uk/word.mane.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.mane.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.messy": {
+      "uk": {
+        "file": "uk/word.messy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.messy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.miscount": {
+      "uk": {
+        "file": "uk/word.miscount.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.miscount.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mission": {
+      "uk": {
+        "file": "uk/word.mission.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.mission.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mixture": {
+      "uk": {
+        "file": "uk/word.mixture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.mixture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.month": {
+      "uk": {
+        "file": "uk/word.month.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.month.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mother": {
+      "uk": {
+        "file": "uk/word.mother.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.mother.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.mystery": {
+      "uk": {
+        "file": "uk/word.mystery.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.mystery.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.nation": {
+      "uk": {
+        "file": "uk/word.nation.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.nation.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.nervous": {
+      "uk": {
+        "file": "uk/word.nervous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.nervous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.numb": {
+      "uk": {
+        "file": "uk/word.numb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.numb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.other": {
+      "uk": {
+        "file": "uk/word.other.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.other.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.payment": {
+      "us": {
+        "file": "us/word.payment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.payment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.pearl": {
+      "uk": {
+        "file": "uk/word.pearl.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.pearl.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.picture": {
+      "us": {
+        "file": "us/word.picture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.picture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.pink": {
+      "uk": {
+        "file": "uk/word.pink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.pink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plature": {
+      "us": {
+        "file": "us/word.plature.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.plature.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.player": {
+      "uk": {
+        "file": "uk/word.player.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.player.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plech": {
+      "us": {
+        "file": "us/word.plech.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.plech.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plence": {
+      "uk": {
+        "file": "uk/word.plence.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.plence.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plinkable": {
+      "us": {
+        "file": "us/word.plinkable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.plinkable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plinter": {
+      "uk": {
+        "file": "uk/word.plinter.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.plinter.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plought": {
+      "us": {
+        "file": "us/word.plought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.plought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plove": {
+      "uk": {
+        "file": "uk/word.plove.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.plove.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plus": {
+      "us": {
+        "file": "us/word.plus.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.plus.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.poisonous": {
+      "uk": {
+        "file": "uk/word.poisonous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.poisonous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.post": {
+      "us": {
+        "file": "us/word.post.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.post.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.pralt": {
+      "uk": {
+        "file": "uk/word.pralt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.pralt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.prince": {
+      "us": {
+        "file": "us/word.prince.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.prince.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.print": {
+      "uk": {
+        "file": "uk/word.print.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.print.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.prysk": {
+      "us": {
+        "file": "us/word.prysk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.prysk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.puncture": {
+      "uk": {
+        "file": "uk/word.puncture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.puncture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.puppy": {
+      "us": {
+        "file": "us/word.puppy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.puppy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.pyramid": {
+      "uk": {
+        "file": "uk/word.pyramid.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.pyramid.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.quonk": {
+      "us": {
+        "file": "us/word.quonk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.quonk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.rainy": {
+      "uk": {
+        "file": "uk/word.rainy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.rainy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.read": {
+      "us": {
+        "file": "us/word.read.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.read.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.readable": {
+      "uk": {
+        "file": "uk/word.readable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.readable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.ready": {
+      "us": {
+        "file": "us/word.ready.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.ready.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.riding": {
+      "uk": {
+        "file": "uk/word.riding.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.riding.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.ripe": {
+      "us": {
+        "file": "us/word.ripe.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.ripe.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.rise": {
+      "uk": {
+        "file": "uk/word.rise.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.rise.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.robe": {
+      "us": {
+        "file": "us/word.robe.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.robe.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.rocky": {
+      "uk": {
+        "file": "uk/word.rocky.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.rocky.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.rust": {
+      "us": {
+        "file": "us/word.rust.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.rust.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.rustle": {
+      "uk": {
+        "file": "uk/word.rustle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.rustle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sadness": {
+      "us": {
+        "file": "us/word.sadness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.sadness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sandy": {
+      "uk": {
+        "file": "uk/word.sandy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.sandy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.scheme": {
+      "us": {
+        "file": "us/word.scheme.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.scheme.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.schib": {
+      "uk": {
+        "file": "uk/word.schib.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.schib.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.scrap": {
+      "us": {
+        "file": "us/word.scrap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.scrap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.scrig": {
+      "uk": {
+        "file": "uk/word.scrig.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.scrig.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.scrub": {
+      "us": {
+        "file": "us/word.scrub.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.scrub.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sculpture": {
+      "uk": {
+        "file": "uk/word.sculpture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.sculpture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.section": {
+      "us": {
+        "file": "us/word.section.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.section.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.serve": {
+      "uk": {
+        "file": "uk/word.serve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.serve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.shipment": {
+      "us": {
+        "file": "us/word.shipment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.shipment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.shomb": {
+      "uk": {
+        "file": "uk/word.shomb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.shomb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sick": {
+      "us": {
+        "file": "us/word.sick.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.sick.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sickness": {
+      "uk": {
+        "file": "uk/word.sickness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.sickness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.since": {
+      "us": {
+        "file": "us/word.since.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.since.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sink": {
+      "uk": {
+        "file": "uk/word.sink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.sink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.passion": {
+      "uk": {
+        "file": "uk/word.passion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.passion.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.permission": {
+      "uk": {
+        "file": "uk/word.permission.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.permission.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.planned": {
+      "uk": {
+        "file": "uk/word.planned.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.planned.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.pleath": {
+      "uk": {
+        "file": "uk/word.pleath.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.pleath.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plervous": {
+      "uk": {
+        "file": "uk/word.plervous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.plervous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plop": {
+      "uk": {
+        "file": "uk/word.plop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.plop.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.plug": {
+      "uk": {
+        "file": "uk/word.plug.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.plug.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.ponies": {
+      "uk": {
+        "file": "uk/word.ponies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.ponies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.press": {
+      "uk": {
+        "file": "uk/word.press.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.press.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.printable": {
+      "uk": {
+        "file": "uk/word.printable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.printable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.puppies": {
+      "uk": {
+        "file": "uk/word.puppies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.puppies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.quasp": {
+      "uk": {
+        "file": "uk/word.quasp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.quasp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.reachable": {
+      "uk": {
+        "file": "uk/word.reachable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.reachable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.reader": {
+      "uk": {
+        "file": "uk/word.reader.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.reader.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.rip": {
+      "uk": {
+        "file": "uk/word.rip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.rip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.rob": {
+      "uk": {
+        "file": "uk/word.rob.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.rob.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.rose": {
+      "uk": {
+        "file": "uk/word.rose.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.rose.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.rusty": {
+      "uk": {
+        "file": "uk/word.rusty.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.rusty.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.scan": {
+      "uk": {
+        "file": "uk/word.scan.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.scan.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.school": {
+      "uk": {
+        "file": "uk/word.school.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.school.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.script": {
+      "uk": {
+        "file": "uk/word.script.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.script.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.search": {
+      "uk": {
+        "file": "uk/word.search.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.search.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.session": {
+      "uk": {
+        "file": "uk/word.session.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.session.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.shopping": {
+      "uk": {
+        "file": "uk/word.shopping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.shopping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sign": {
+      "uk": {
+        "file": "uk/word.sign.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.sign.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.skid": {
+      "us": {
+        "file": "us/word.skid.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.skid.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.skies": {
+      "uk": {
+        "file": "uk/word.skies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.skies.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.skunk": {
+      "us": {
+        "file": "us/word.skunk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.skunk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.slam": {
+      "uk": {
+        "file": "uk/word.slam.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.slam.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sliding": {
+      "us": {
+        "file": "us/word.sliding.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.sliding.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.slot": {
+      "uk": {
+        "file": "uk/word.slot.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.slot.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.smell": {
+      "us": {
+        "file": "us/word.smell.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.smell.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.smid": {
+      "uk": {
+        "file": "uk/word.smid.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.smid.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.snack": {
+      "us": {
+        "file": "us/word.snack.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.snack.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.snall": {
+      "uk": {
+        "file": "uk/word.snall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.snall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.snip": {
+      "us": {
+        "file": "us/word.snip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.snip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.soft": {
+      "uk": {
+        "file": "uk/word.soft.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.soft.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.solemn": {
+      "us": {
+        "file": "us/word.solemn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.solemn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.solve": {
+      "uk": {
+        "file": "uk/word.solve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.solve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sought": {
+      "us": {
+        "file": "us/word.sought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.sought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.spag": {
+      "uk": {
+        "file": "uk/word.spag.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.spag.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.spend": {
+      "us": {
+        "file": "us/word.spend.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.spend.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.split": {
+      "uk": {
+        "file": "uk/word.split.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.split.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.spot": {
+      "us": {
+        "file": "us/word.spot.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.spot.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.spread": {
+      "uk": {
+        "file": "uk/word.spread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.spread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sprint": {
+      "us": {
+        "file": "us/word.sprint.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.sprint.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sprock": {
+      "uk": {
+        "file": "uk/word.sprock.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.sprock.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.squad": {
+      "us": {
+        "file": "us/word.squad.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.squad.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.squand": {
+      "uk": {
+        "file": "uk/word.squand.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.squand.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.stall": {
+      "us": {
+        "file": "us/word.stall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.stall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.stamp": {
+      "uk": {
+        "file": "uk/word.stamp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.stamp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.stem": {
+      "us": {
+        "file": "us/word.stem.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.stem.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.stob": {
+      "uk": {
+        "file": "uk/word.stob.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.stob.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.strelt": {
+      "us": {
+        "file": "us/word.strelt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.strelt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.string": {
+      "uk": {
+        "file": "uk/word.string.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.string.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.strong": {
+      "us": {
+        "file": "us/word.strong.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.strong.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.strub": {
+      "uk": {
+        "file": "uk/word.strub.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.strub.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.subset": {
+      "us": {
+        "file": "us/word.subset.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.subset.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.subsoil": {
+      "uk": {
+        "file": "uk/word.subsoil.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.subsoil.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.subway": {
+      "us": {
+        "file": "us/word.subway.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.subway.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.swamp": {
+      "uk": {
+        "file": "uk/word.swamp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.swamp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.swanth": {
+      "us": {
+        "file": "us/word.swanth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.swanth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.swap": {
+      "uk": {
+        "file": "uk/word.swap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.swap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.symbol": {
+      "us": {
+        "file": "us/word.symbol.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.symbol.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.syrup": {
+      "uk": {
+        "file": "uk/word.syrup.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.syrup.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.taking": {
+      "us": {
+        "file": "us/word.taking.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.taking.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.tall": {
+      "uk": {
+        "file": "uk/word.tall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.tall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.tapping": {
+      "us": {
+        "file": "us/word.tapping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.tapping.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.taught": {
+      "uk": {
+        "file": "uk/word.taught.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.taught.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.teachable": {
+      "us": {
+        "file": "us/word.teachable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.teachable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.teacher": {
+      "uk": {
+        "file": "uk/word.teacher.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.teacher.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.telve": {
+      "us": {
+        "file": "us/word.telve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.telve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.texture": {
+      "uk": {
+        "file": "uk/word.texture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.texture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.these": {
+      "us": {
+        "file": "us/word.these.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.these.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.thistle": {
+      "uk": {
+        "file": "uk/word.thistle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.thistle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.skeb": {
+      "uk": {
+        "file": "uk/word.skeb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.skeb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.skipped": {
+      "uk": {
+        "file": "uk/word.skipped.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.skipped.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sleepy": {
+      "uk": {
+        "file": "uk/word.sleepy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.sleepy.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.small": {
+      "uk": {
+        "file": "uk/word.small.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.small.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.smiling": {
+      "uk": {
+        "file": "uk/word.smiling.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.smiling.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.snep": {
+      "uk": {
+        "file": "uk/word.snep.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.snep.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.softness": {
+      "uk": {
+        "file": "uk/word.softness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.softness.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.son": {
+      "uk": {
+        "file": "uk/word.son.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.son.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.spell": {
+      "uk": {
+        "file": "uk/word.spell.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.spell.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.splom": {
+      "uk": {
+        "file": "uk/word.splom.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.splom.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.spring": {
+      "uk": {
+        "file": "uk/word.spring.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.spring.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sprove": {
+      "uk": {
+        "file": "uk/word.sprove.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.sprove.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.squash": {
+      "uk": {
+        "file": "uk/word.squash.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.squash.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.station": {
+      "uk": {
+        "file": "uk/word.station.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.station.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.strap": {
+      "uk": {
+        "file": "uk/word.strap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.strap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.strip": {
+      "uk": {
+        "file": "uk/word.strip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.strip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.submit": {
+      "uk": {
+        "file": "uk/word.submit.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.submit.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.subtract": {
+      "uk": {
+        "file": "uk/word.subtract.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.subtract.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.swan": {
+      "uk": {
+        "file": "uk/word.swan.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.swan.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.sweat": {
+      "uk": {
+        "file": "uk/word.sweat.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.sweat.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.system": {
+      "uk": {
+        "file": "uk/word.system.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.system.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.tank": {
+      "uk": {
+        "file": "uk/word.tank.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.tank.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.teach": {
+      "uk": {
+        "file": "uk/word.teach.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.teach.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.tech": {
+      "uk": {
+        "file": "uk/word.tech.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.tech.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.thank": {
+      "uk": {
+        "file": "uk/word.thank.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.thank.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.thought": {
+      "us": {
+        "file": "us/word.thought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.thought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.thread": {
+      "uk": {
+        "file": "uk/word.thread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.thread.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.thunderous": {
+      "us": {
+        "file": "us/word.thunderous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.thunderous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.told": {
+      "uk": {
+        "file": "uk/word.told.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.told.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.trap": {
+      "us": {
+        "file": "us/word.trap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.trap.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.treatment": {
+      "uk": {
+        "file": "uk/word.treatment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.treatment.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.tripped": {
+      "us": {
+        "file": "us/word.tripped.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.tripped.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.trunk": {
+      "uk": {
+        "file": "uk/word.trunk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.trunk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.twist": {
+      "us": {
+        "file": "us/word.twist.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.twist.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.vall": {
+      "uk": {
+        "file": "uk/word.vall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.vall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.varge": {
+      "us": {
+        "file": "us/word.varge.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.varge.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.vaught": {
+      "uk": {
+        "file": "uk/word.vaught.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.vaught.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.vearn": {
+      "us": {
+        "file": "us/word.vearn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.vearn.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.vecho": {
+      "uk": {
+        "file": "uk/word.vecho.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.vecho.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.vormous": {
+      "us": {
+        "file": "us/word.vormous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.vormous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.vulture": {
+      "uk": {
+        "file": "uk/word.vulture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.vulture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wamp": {
+      "us": {
+        "file": "us/word.wamp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.wamp.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wand": {
+      "uk": {
+        "file": "uk/word.wand.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.wand.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wash": {
+      "us": {
+        "file": "us/word.wash.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.wash.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.washable": {
+      "uk": {
+        "file": "uk/word.washable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.washable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.waving": {
+      "us": {
+        "file": "us/word.waving.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.waving.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whab": {
+      "uk": {
+        "file": "uk/word.whab.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.whab.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wham": {
+      "us": {
+        "file": "us/word.wham.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.wham.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.what": {
+      "uk": {
+        "file": "uk/word.what.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.what.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whep": {
+      "us": {
+        "file": "us/word.whep.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.whep.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.which": {
+      "uk": {
+        "file": "uk/word.which.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.which.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whim": {
+      "us": {
+        "file": "us/word.whim.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.whim.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whip": {
+      "uk": {
+        "file": "uk/word.whip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.whip.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whistle": {
+      "us": {
+        "file": "us/word.whistle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.whistle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whizz": {
+      "uk": {
+        "file": "uk/word.whizz.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.whizz.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whost": {
+      "us": {
+        "file": "us/word.whost.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.whost.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whud": {
+      "uk": {
+        "file": "uk/word.whud.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.whud.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.win": {
+      "us": {
+        "file": "us/word.win.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.win.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wink": {
+      "uk": {
+        "file": "uk/word.wink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.wink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wise": {
+      "us": {
+        "file": "us/word.wise.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.wise.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.won": {
+      "uk": {
+        "file": "uk/word.won.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.won.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.worb": {
+      "us": {
+        "file": "us/word.worb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.worb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.word": {
+      "uk": {
+        "file": "uk/word.word.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.word.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.world": {
+      "us": {
+        "file": "us/word.world.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.world.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.worlt": {
+      "uk": {
+        "file": "uk/word.worlt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.worlt.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.worst": {
+      "us": {
+        "file": "us/word.worst.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.worst.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.worth": {
+      "uk": {
+        "file": "uk/word.worth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.worth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zall": {
+      "us": {
+        "file": "us/word.zall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.zall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zamous": {
+      "uk": {
+        "file": "uk/word.zamous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.zamous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zeemable": {
+      "us": {
+        "file": "us/word.zeemable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.zeemable.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zeeper": {
+      "uk": {
+        "file": "uk/word.zeeper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.zeeper.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zince": {
+      "us": {
+        "file": "us/word.zince.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.zince.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zink": {
+      "uk": {
+        "file": "uk/word.zink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.zink.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zought": {
+      "us": {
+        "file": "us/word.zought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "uk": {
+        "file": "uk/word.zought.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zumb": {
+      "uk": {
+        "file": "uk/word.zumb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.zumb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.those": {
+      "uk": {
+        "file": "uk/word.those.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.those.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.thumb": {
+      "uk": {
+        "file": "uk/word.thumb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.thumb.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.track": {
+      "uk": {
+        "file": "uk/word.track.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.track.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.tried": {
+      "uk": {
+        "file": "uk/word.tried.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.tried.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.twelve": {
+      "uk": {
+        "file": "uk/word.twelve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.twelve.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.vank": {
+      "uk": {
+        "file": "uk/word.vank.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.vank.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.vealth": {
+      "uk": {
+        "file": "uk/word.vealth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.vealth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.voater": {
+      "uk": {
+        "file": "uk/word.voater.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.voater.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wall": {
+      "uk": {
+        "file": "uk/word.wall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.wall.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.want": {
+      "uk": {
+        "file": "uk/word.want.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.want.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.watch": {
+      "uk": {
+        "file": "uk/word.watch.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.watch.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whack": {
+      "uk": {
+        "file": "uk/word.whack.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.whack.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.when": {
+      "uk": {
+        "file": "uk/word.when.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.when.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whiff": {
+      "uk": {
+        "file": "uk/word.whiff.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.whiff.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whisk": {
+      "uk": {
+        "file": "uk/word.whisk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.whisk.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.whog": {
+      "uk": {
+        "file": "uk/word.whog.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.whog.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wild": {
+      "uk": {
+        "file": "uk/word.wild.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.wild.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.winning": {
+      "uk": {
+        "file": "uk/word.winning.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.winning.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wondrous": {
+      "uk": {
+        "file": "uk/word.wondrous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.wondrous.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.work": {
+      "uk": {
+        "file": "uk/word.work.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.work.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.worm": {
+      "uk": {
+        "file": "uk/word.worm.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.worm.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.wrestle": {
+      "uk": {
+        "file": "uk/word.wrestle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.wrestle.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zeaf": {
+      "uk": {
+        "file": "uk/word.zeaf.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.zeaf.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zicture": {
+      "uk": {
+        "file": "uk/word.zicture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.zicture.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zonth": {
+      "uk": {
+        "file": "uk/word.zonth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.zonth.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
+    },
+    "word.zym": {
+      "uk": {
+        "file": "uk/word.zym.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      },
+      "us": {
+        "file": "us/word.zym.m4a",
+        "status": "draft",
+        "source": "kokoro-draft"
+      }
     }
   }
 }

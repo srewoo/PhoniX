@@ -33,6 +33,15 @@ describe('nodeStates', () => {
     const states = nodeStates(basic, { 'w1-u01': { bestStars: 1, attempts: 1, masteredOn: null } });
     expect(['w1-u02', 'w1-u03'].map((id) => states.get(id))).toEqual(['locked', 'locked']);
   });
+  it('lessons added behind a child are open but optional, and the next lesson stays where the child is', () => {
+    const passed = { bestStars: 3 as const, attempts: 1, masteredOn: '2026-11-02' };
+    const upTo = basic.flatMap((w) => w.units).filter((u) => u.id.startsWith('w1-') || u.id.startsWith('w2-') || u.id === 'w3-u01');
+    const results = Object.fromEntries(upTo.filter((u) => u.id !== 'w2-u05').map((u) => [u.id, passed]));
+    const states = nodeStates(basic, results);
+    expect(states.get('w2-u05')).toBe('open');
+    expect(states.get('w3-u02')).toBe('next');
+    expect([...states.values()].filter((v) => v === 'next')).toHaveLength(1);
+  });
 });
 
 describe('opensTheWay', () => {

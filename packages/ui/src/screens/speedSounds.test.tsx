@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { join } from 'node:path';
 import { act, fireEvent, screen } from '@testing-library/react';
 import { graphemeAudioKey, type LessonState, type Level } from '@phonix/core';
 import { GRAPHEMES } from '@phonix/content';

@@ -1,0 +1,6 @@
+.finder { align-items: center; text-align: center; }
+.finder__form { display: grid; justify-items: center; gap: var(--space-3); }
+.finder__form input { min-height: 56px; width: min(100%, 16rem); padding: 0 var(--space-4); border: 2px solid var(--cocoa); border-radius: var(--radius-control); background: #fff; color: var(--cocoa); font: inherit; }
+.finder__result { display: grid; justify-items: center; gap: var(--space-4); padding: var(--space-6); background: #fff; border-radius: var(--radius-card); max-width: 100%; }
+.finder__word { font-size: var(--text-taught); font-weight: 700; }
+.finder__result .pic { font-size: calc(2 * var(--text-picture)); }

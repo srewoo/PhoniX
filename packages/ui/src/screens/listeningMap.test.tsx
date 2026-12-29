@@ -73,7 +73,8 @@ describe('the map with Listening Land', () => {
     });
     const world = (await screen.findByRole('heading', { name: 'Listening Land' })).closest('section')!;
     expect(within(world).getByRole('button', { name: /rhyme time, 2 stars, play again/i })).toBeInTheDocument();
-    expect(within(world).getByRole('button', { name: /play clap the beats/i })).toBeInTheDocument();
+    expect(within(world).getByRole('button', { name: /clap the beats, your next lesson/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /play clap the beats/i })).toBeInTheDocument();
     expect(within(world).getByRole('button', { name: /sound talk, opens after the one before/i })).toBeDisabled();
   });
   it('finishing Listening Land opens World 1 without skipping, and the skip banner goes', async () => {

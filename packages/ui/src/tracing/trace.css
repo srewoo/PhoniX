@@ -1,8 +1,8 @@
 /* Letter tracing: an inline card like the challenge word, so nothing traps the child. */
 .trace { background: var(--peach); border-radius: var(--radius-card); padding: var(--space-4) var(--space-6); display: grid; gap: var(--space-3); justify-items: center; text-align: center; width: min(100%, 420px); box-sizing: border-box; }
-.trace__title { margin: 0; font-size: 1.25rem; }
+.trace__title { margin: 0; font-size: var(--text-body); }
 .trace__title:focus { outline: none; }
-.trace__hint { margin: 0; font-size: 1rem; }
+.trace__hint { margin: 0; font-size: var(--text-small); }
 .trace__msg { margin: 0; min-height: 1.5em; font-weight: 700; }
 .trace__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
 /* The canvas: square, as wide as the card allows. touch-action none so a finger traces instead of scrolling the page. */

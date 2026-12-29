@@ -1,0 +1,650 @@
+[
+  {
+    "key": "story.w9.p1",
+    "accent": "uk",
+    "text": "We climb a wild hill.",
+    "heard": "We climb a wild hills."
+  },
+  {
+    "key": "word.bald",
+    "accent": "uk",
+    "text": "bald",
+    "heard": "bold."
+  },
+  {
+    "key": "word.berry",
+    "accent": "uk",
+    "text": "berry",
+    "heard": "Barry."
+  },
+  {
+    "key": "word.berry",
+    "accent": "us",
+    "text": "berry",
+    "heard": "Barry."
+  },
+  {
+    "key": "word.bexture",
+    "accent": "us",
+    "text": "bexture",
+    "heard": "Baxter."
+  },
+  {
+    "key": "word.blot",
+    "accent": "uk",
+    "text": "blot",
+    "heard": "blood."
+  },
+  {
+    "key": "word.bought",
+    "accent": "us",
+    "text": "bought",
+    "heard": "spot."
+  },
+  {
+    "key": "word.call",
+    "accent": "uk",
+    "text": "call",
+    "heard": "Cool."
+  },
+  {
+    "key": "word.dalt",
+    "accent": "uk",
+    "text": "dalt",
+    "heard": "assault."
+  },
+  {
+    "key": "word.dearch",
+    "accent": "uk",
+    "text": "dearch",
+    "heard": "Dutch."
+  },
+  {
+    "key": "word.drellous",
+    "accent": "uk",
+    "text": "drellous",
+    "heard": "DRAILERS"
+  },
+  {
+    "key": "word.drellous",
+    "accent": "us",
+    "text": "drellous",
+    "heard": "Drellas."
+  },
+  {
+    "key": "word.earn",
+    "accent": "uk",
+    "text": "earn",
+    "heard": "earned."
+  },
+  {
+    "key": "word.fall",
+    "accent": "uk",
+    "text": "fall",
+    "heard": "full"
+  },
+  {
+    "key": "word.famb",
+    "accent": "uk",
+    "text": "famb",
+    "heard": "Sam."
+  },
+  {
+    "key": "word.fought",
+    "accent": "uk",
+    "text": "fought",
+    "heard": "thought."
+  },
+  {
+    "key": "word.freath",
+    "accent": "uk",
+    "text": "freath",
+    "heard": "breath."
+  },
+  {
+    "key": "word.freath",
+    "accent": "us",
+    "text": "freath",
+    "heard": "breath."
+  },
+  {
+    "key": "word.fronk",
+    "accent": "uk",
+    "text": "fronk",
+    "heard": "Frank."
+  },
+  {
+    "key": "word.fronk",
+    "accent": "us",
+    "text": "fronk",
+    "heard": "Frank."
+  },
+  {
+    "key": "word.gnat",
+    "accent": "uk",
+    "text": "gnat",
+    "heard": "nut."
+  },
+  {
+    "key": "word.gnaw",
+    "accent": "uk",
+    "text": "gnaw",
+    "heard": "No."
+  },
+  {
+    "key": "word.gnaw",
+    "accent": "us",
+    "text": "gnaw",
+    "heard": "not."
+  },
+  {
+    "key": "word.gnop",
+    "accent": "uk",
+    "text": "gnop",
+    "heard": "not."
+  },
+  {
+    "key": "word.gread",
+    "accent": "uk",
+    "text": "gread",
+    "heard": "grid."
+  },
+  {
+    "key": "word.gruckable",
+    "accent": "uk",
+    "text": "gruckable",
+    "heard": "rockable"
+  },
+  {
+    "key": "word.gruckable",
+    "accent": "us",
+    "text": "gruckable",
+    "heard": "Grackable."
+  },
+  {
+    "key": "word.hall",
+    "accent": "uk",
+    "text": "hall",
+    "heard": "cool."
+  },
+  {
+    "key": "word.jaughter",
+    "accent": "uk",
+    "text": "jaughter",
+    "heard": "daughter."
+  },
+  {
+    "key": "word.jaughter",
+    "accent": "us",
+    "text": "jaughter",
+    "heard": "Jotter."
+  },
+  {
+    "key": "word.menk",
+    "accent": "uk",
+    "text": "menk",
+    "heard": "Mink."
+  },
+  {
+    "key": "word.menk",
+    "accent": "us",
+    "text": "menk",
+    "heard": "Mank."
+  },
+  {
+    "key": "word.mince",
+    "accent": "uk",
+    "text": "mince",
+    "heard": "mints."
+  },
+  {
+    "key": "word.mince",
+    "accent": "us",
+    "text": "mince",
+    "heard": "and the"
+  },
+  {
+    "key": "word.mistreat",
+    "accent": "uk",
+    "text": "mistreat",
+    "heard": "street."
+  },
+  {
+    "key": "word.mistreat",
+    "accent": "us",
+    "text": "mistreat",
+    "heard": "street."
+  },
+  {
+    "key": "word.ought",
+    "accent": "us",
+    "text": "ought",
+    "heard": "art."
+  },
+  {
+    "key": "word.pleath",
+    "accent": "uk",
+    "text": "pleath",
+    "heard": "plus."
+  },
+  {
+    "key": "word.pleath",
+    "accent": "us",
+    "text": "pleath",
+    "heard": "plet."
+  },
+  {
+    "key": "word.plech",
+    "accent": "uk",
+    "text": "plech",
+    "heard": "complex."
+  },
+  {
+    "key": "word.plech",
+    "accent": "us",
+    "text": "plech",
+    "heard": "plaque."
+  },
+  {
+    "key": "word.plence",
+    "accent": "uk",
+    "text": "plence",
+    "heard": "plants."
+  },
+  {
+    "key": "word.plence",
+    "accent": "us",
+    "text": "plence",
+    "heard": "plants."
+  },
+  {
+    "key": "word.plervous",
+    "accent": "us",
+    "text": "plervous",
+    "heard": "nervous."
+  },
+  {
+    "key": "word.plought",
+    "accent": "uk",
+    "text": "plought",
+    "heard": "plot."
+  },
+  {
+    "key": "word.plought",
+    "accent": "us",
+    "text": "plought",
+    "heard": "plot."
+  },
+  {
+    "key": "word.pralt",
+    "accent": "uk",
+    "text": "pralt",
+    "heard": "Prolt."
+  },
+  {
+    "key": "word.prysk",
+    "accent": "us",
+    "text": "prysk",
+    "heard": "risk."
+  },
+  {
+    "key": "word.quonk",
+    "accent": "us",
+    "text": "quonk",
+    "heard": "quank."
+  },
+  {
+    "key": "word.schib",
+    "accent": "uk",
+    "text": "schib",
+    "heard": "skip."
+  },
+  {
+    "key": "word.shomb",
+    "accent": "uk",
+    "text": "shomb",
+    "heard": "shum."
+  },
+  {
+    "key": "word.shomb",
+    "accent": "us",
+    "text": "shomb",
+    "heard": "Shum."
+  },
+  {
+    "key": "word.skeb",
+    "accent": "uk",
+    "text": "skeb",
+    "heard": "escape."
+  },
+  {
+    "key": "word.skeb",
+    "accent": "us",
+    "text": "skeb",
+    "heard": "SCAB."
+  },
+  {
+    "key": "word.snall",
+    "accent": "uk",
+    "text": "snall",
+    "heard": "snow."
+  },
+  {
+    "key": "word.snep",
+    "accent": "uk",
+    "text": "snep",
+    "heard": "snip."
+  },
+  {
+    "key": "word.snep",
+    "accent": "us",
+    "text": "snep",
+    "heard": "Snap."
+  },
+  {
+    "key": "word.sprock",
+    "accent": "uk",
+    "text": "sprock",
+    "heard": "broke."
+  },
+  {
+    "key": "word.stob",
+    "accent": "uk",
+    "text": "stob",
+    "heard": "stop."
+  },
+  {
+    "key": "word.stob",
+    "accent": "us",
+    "text": "stob",
+    "heard": "Stop."
+  },
+  {
+    "key": "word.strelt",
+    "accent": "uk",
+    "text": "strelt",
+    "heard": "stroke."
+  },
+  {
+    "key": "word.subsoil",
+    "accent": "uk",
+    "text": "subsoil",
+    "heard": "sub-soul."
+  },
+  {
+    "key": "word.tall",
+    "accent": "uk",
+    "text": "tall",
+    "heard": "tool."
+  },
+  {
+    "key": "word.telve",
+    "accent": "uk",
+    "text": "telve",
+    "heard": "tell"
+  },
+  {
+    "key": "word.telve",
+    "accent": "us",
+    "text": "telve",
+    "heard": "tell"
+  },
+  {
+    "key": "word.thank",
+    "accent": "uk",
+    "text": "thank",
+    "heard": "Thank you."
+  },
+  {
+    "key": "word.thank",
+    "accent": "us",
+    "text": "thank",
+    "heard": "Thank you."
+  },
+  {
+    "key": "word.twelve",
+    "accent": "uk",
+    "text": "twelve",
+    "heard": "12."
+  },
+  {
+    "key": "word.twelve",
+    "accent": "us",
+    "text": "twelve",
+    "heard": "12."
+  },
+  {
+    "key": "word.vall",
+    "accent": "uk",
+    "text": "vall",
+    "heard": "fall."
+  },
+  {
+    "key": "word.vall",
+    "accent": "us",
+    "text": "vall",
+    "heard": "fall."
+  },
+  {
+    "key": "word.vank",
+    "accent": "uk",
+    "text": "vank",
+    "heard": "Bank."
+  },
+  {
+    "key": "word.vank",
+    "accent": "us",
+    "text": "vank",
+    "heard": "Bank."
+  },
+  {
+    "key": "word.varge",
+    "accent": "uk",
+    "text": "varge",
+    "heard": "Vodge."
+  },
+  {
+    "key": "word.vaught",
+    "accent": "uk",
+    "text": "vaught",
+    "heard": "thought."
+  },
+  {
+    "key": "word.vaught",
+    "accent": "us",
+    "text": "vaught",
+    "heard": "VOTE"
+  },
+  {
+    "key": "word.vealth",
+    "accent": "uk",
+    "text": "vealth",
+    "heard": "BELF"
+  },
+  {
+    "key": "word.vealth",
+    "accent": "us",
+    "text": "vealth",
+    "heard": "wealth."
+  },
+  {
+    "key": "word.vecho",
+    "accent": "uk",
+    "text": "vecho",
+    "heard": "Vico."
+  },
+  {
+    "key": "word.voatable",
+    "accent": "us",
+    "text": "voatable",
+    "heard": "VOTABLE."
+  },
+  {
+    "key": "word.voater",
+    "accent": "us",
+    "text": "voater",
+    "heard": "voter."
+  },
+  {
+    "key": "word.vormous",
+    "accent": "uk",
+    "text": "vormous",
+    "heard": "Formus."
+  },
+  {
+    "key": "word.wall",
+    "accent": "uk",
+    "text": "wall",
+    "heard": "bull."
+  },
+  {
+    "key": "word.wamp",
+    "accent": "uk",
+    "text": "wamp",
+    "heard": "Wump."
+  },
+  {
+    "key": "word.whab",
+    "accent": "uk",
+    "text": "whab",
+    "heard": "web."
+  },
+  {
+    "key": "word.whab",
+    "accent": "us",
+    "text": "whab",
+    "heard": "Wab."
+  },
+  {
+    "key": "word.whack",
+    "accent": "uk",
+    "text": "whack",
+    "heard": "works."
+  },
+  {
+    "key": "word.wham",
+    "accent": "uk",
+    "text": "wham",
+    "heard": "warm."
+  },
+  {
+    "key": "word.whep",
+    "accent": "uk",
+    "text": "whep",
+    "heard": "whips."
+  },
+  {
+    "key": "word.whiff",
+    "accent": "uk",
+    "text": "whiff",
+    "heard": "with."
+  },
+  {
+    "key": "word.whiff",
+    "accent": "us",
+    "text": "whiff",
+    "heard": "with."
+  },
+  {
+    "key": "word.whog",
+    "accent": "uk",
+    "text": "whog",
+    "heard": "walk."
+  },
+  {
+    "key": "word.whost",
+    "accent": "uk",
+    "text": "whost",
+    "heard": "worst."
+  },
+  {
+    "key": "word.whost",
+    "accent": "us",
+    "text": "whost",
+    "heard": "Wast."
+  },
+  {
+    "key": "word.whud",
+    "accent": "uk",
+    "text": "whud",
+    "heard": "word."
+  },
+  {
+    "key": "word.worb",
+    "accent": "uk",
+    "text": "worb",
+    "heard": "word."
+  },
+  {
+    "key": "word.worlt",
+    "accent": "uk",
+    "text": "worlt",
+    "heard": "world."
+  },
+  {
+    "key": "word.worlt",
+    "accent": "us",
+    "text": "worlt",
+    "heard": "world."
+  },
+  {
+    "key": "word.zall",
+    "accent": "uk",
+    "text": "zall",
+    "heard": "Zool"
+  },
+  {
+    "key": "word.zall",
+    "accent": "us",
+    "text": "zall",
+    "heard": "salt."
+  },
+  {
+    "key": "word.zamous",
+    "accent": "uk",
+    "text": "zamous",
+    "heard": "famous."
+  },
+  {
+    "key": "word.zamous",
+    "accent": "us",
+    "text": "zamous",
+    "heard": "ZAMUS."
+  },
+  {
+    "key": "word.zeaf",
+    "accent": "uk",
+    "text": "zeaf",
+    "heard": "Zeph."
+  },
+  {
+    "key": "word.zeeper",
+    "accent": "us",
+    "text": "zeeper",
+    "heard": "seeper."
+  },
+  {
+    "key": "word.zicture",
+    "accent": "us",
+    "text": "zicture",
+    "heard": "picture."
+  },
+  {
+    "key": "word.zonth",
+    "accent": "us",
+    "text": "zonth",
+    "heard": "SANT."
+  },
+  {
+    "key": "word.zought",
+    "accent": "uk",
+    "text": "zought",
+    "heard": "sort."
+  },
+  {
+    "key": "word.zought",
+    "accent": "us",
+    "text": "zought",
+    "heard": "sought."
+  }
+]

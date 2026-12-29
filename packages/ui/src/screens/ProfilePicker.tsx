@@ -25,7 +25,10 @@ export function ProfilePicker() {
         ))}
       </ul>
       <Button variant="soft" onClick={() => go({ name: 'onboarding' })}>Add an explorer</Button>
-      <Button variant="quiet" size="md" onClick={() => setGate(true)}>Grown-ups</Button>
+      <div className="row">
+        <Button variant="quiet" size="md" onClick={() => go({ name: 'word', word: '' })}>Sound out a word</Button>
+        <Button variant="quiet" size="md" onClick={() => setGate(true)}>Grown-ups</Button>
+      </div>
       {gate && <ParentGate onPass={() => go({ name: 'parent' })} onCancel={() => setGate(false)} />}
     </main>
   );

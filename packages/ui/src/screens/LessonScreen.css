@@ -10,13 +10,13 @@
 .meet__cards { display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: center; }
 .meet__card { background: var(--peach); border-radius: var(--radius-card); padding: var(--space-6); display: grid; gap: var(--space-3); justify-items: center; }
 .meet__grapheme { font: inherit; color: var(--cocoa); font-size: var(--text-taught); font-weight: 700; min-width: 160px; border: 0; background: var(--cream); border-radius: var(--radius-card); cursor: pointer; }
-.meet__example { border: 0; background: transparent; color: var(--cocoa); font: inherit; font-size: 1.5rem; text-decoration: underline; cursor: pointer; min-height: var(--tap-min); }
-.star { font-size: 3rem; color: var(--peach); }
+.meet__example { border: 0; background: transparent; color: var(--cocoa); font: inherit; font-size: var(--text-lead); text-decoration: underline; cursor: pointer; min-height: var(--tap-min); }
+.star { font-size: var(--text-picture); color: var(--peach); }
 .star--on { color: var(--cocoa); }
 .stars { margin: 0; }
 .meet__card--now { outline: 6px solid var(--cocoa); outline-offset: 4px; }
 .meet__example { display: grid; justify-items: center; gap: var(--space-1); min-width: 100%; min-height: var(--tap-min); text-decoration: none; }
-.meet__picture { font-size: 3rem; line-height: 1; }
+.meet__picture { font-size: var(--text-picture); line-height: 1; }
 /* Heart words: the tricky letters wear a heart. */
 .heart { background: var(--butter); }
 .heart__word { display: inline-flex; align-items: flex-end; padding: var(--space-4) var(--space-6); }
@@ -27,19 +27,19 @@
 .pick__restart-ask { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: center; }
 .pick__restart-ask p { flex-basis: 100%; margin: 0; text-align: center; }
 /* Key word with sound buttons (Basic, Intermediate): bigger than the plain link, marks sit under the letters. */
-.meet__word { font-size: 2.25rem; font-weight: 700; }
+.meet__word { font-size: var(--text-display); font-weight: 700; }
 /* "How to say it" tip under a sound: short text from the card's own sound, then a control that says it again. */
 .meet__tip { display: grid; gap: var(--space-2); justify-items: center; max-width: 21ch; text-align: center; }
-.meet__tip-text { margin: 0; font-size: 1rem; line-height: 1.35; }
-.meet__tip-label { display: block; font-weight: 700; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.04em; }
-.meet__tip-btn { font-size: 1rem; padding: var(--space-2) var(--space-4); }
+.meet__tip-text { margin: 0; font-size: var(--text-small); line-height: 1.35; }
+.meet__tip-label { display: block; font-weight: 700; font-size: var(--text-small); text-transform: uppercase; letter-spacing: 0.04em; }
+.meet__tip-btn { font-size: var(--text-small); padding: var(--space-2) var(--space-4); }
 /* Crowded units show one sound at a time: "Sound 2 of 5" with a dot per sound. */
 .meet__progress { display: grid; gap: var(--space-2); justify-items: center; }
-.meet__progress-text { font-weight: 700; font-size: 1.125rem; }
+.meet__progress-text { font-weight: 700; font-size: var(--text-body); }
 .meet__progress-dots { display: flex; gap: var(--space-2); }
 .meet__progress-dots span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--cocoa); }
 .meet__progress-dots .is-done { background: var(--cocoa); }
 .meet__progress-dots .is-now { background: var(--butter); }
-.chunk__btn { font-size: 1rem; padding: var(--space-2) var(--space-4); }
+.chunk__btn { font-size: var(--text-small); padding: var(--space-2) var(--space-4); }
 .meet .sticky-go { flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-.meet__turn { margin: 0; font-size: 1.25rem; font-weight: 700; text-align: center; }
+.meet__turn { margin: 0; font-size: var(--text-body); font-weight: 700; text-align: center; }

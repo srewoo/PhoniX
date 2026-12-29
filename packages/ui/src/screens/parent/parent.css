@@ -3,18 +3,29 @@
 .parent__tabs [role='tab'] { min-height: var(--tap-min); padding: 0 var(--space-4); border: 2px solid var(--cocoa); border-radius: 12px; background: #fff; color: var(--cocoa); cursor: pointer; }
 .parent__tabs [aria-selected='true'] { background: var(--butter); font-weight: 700; }
 .parent__grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.parent__card { background: #fff; border-radius: var(--radius-card); padding: var(--space-4); }
+.parent__card { background: #fff; border-radius: var(--radius-card); padding: var(--space-6); display: grid; gap: var(--space-3); align-content: start; }
 .parent__form { display: grid; gap: var(--space-6); max-width: 480px; }
 .parent__form fieldset { border: 0; padding: 0; display: grid; gap: var(--space-2); }
 .parent__form label { display: flex; gap: var(--space-2); align-items: center; min-height: var(--tap-min); }
 .parent__list { display: grid; gap: var(--space-3); padding: 0; list-style: none; }
-.parent__prose { max-width: 60ch; }
-.parent__pointer { margin: 0 0 var(--space-3); }
+.parent__prose { max-width: 60ch; display: grid; gap: var(--space-6); justify-items: start; }
+.parent__stack, .parent__backup, .parent__choice { display: grid; gap: var(--space-4); justify-items: start; }
+.parent__stack > * { max-width: 100%; }
+.parent__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.parent__scroll { overflow-x: auto; background: #fff; border-radius: var(--radius-card); padding: var(--space-4); width: 100%; }
+.parent__scroll .parent__table { min-width: 40rem; margin: 0; }
+.parent__table small { display: block; font-weight: 400; }
+.parent__table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.parent__assign { width: 100%; max-width: 32rem; }
+.parent__assign label { display: grid; gap: var(--space-1); }
+.parent__assign select { min-height: var(--tap-min); max-width: 100%; padding: 0 var(--space-3); font: inherit; color: inherit; background: #fff; border: 2px solid var(--cocoa); border-radius: 12px; }
+.parent__reminder { background: var(--butter); border-radius: var(--radius-card); padding: var(--space-4) var(--space-6); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); }
+.parent__reminder p { flex: 1 1 20rem; }
 .parent__link { background: none; border: 0; padding: 0; min-height: var(--tap-min); color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
 .parent__tips { display: grid; gap: var(--space-3); padding-left: 1.25rem; line-height: 1.5; }
 .parent__child-settings { border: 0; padding: 0; display: grid; gap: var(--space-2); }
 .parent__child-settings label { display: flex; gap: var(--space-2); align-items: flex-start; min-height: var(--tap-min); }
 .parent__child-settings small { display: block; opacity: 0.8; }
-.parent__table { width: 100%; border-collapse: collapse; margin: var(--space-3) 0; font-size: 0.9rem; }
+.parent__table { width: 100%; border-collapse: collapse; margin: var(--space-3) 0; font-size: var(--text-small); }
 .parent__table caption { text-align: left; font-weight: 700; padding-bottom: var(--space-2); }
-.parent__table th, .parent__table td { text-align: left; padding: 4px 8px; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
+.parent__table th, .parent__table td { text-align: left; padding: var(--space-2); border-bottom: 1px solid rgba(0, 0, 0, 0.15); }

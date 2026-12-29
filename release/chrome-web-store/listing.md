@@ -37,6 +37,8 @@ FOR GROWN-UPS
 • Progress for each child, "How to help" tips, and a short-lessons setting for under-fives.
 • "I sit with my child" mode: after each sound, your child says it and you tap "Said it" or "Try again". Sounds to practise are listed for you.
 • Placement check: not sure where to start? A two-minute sound check suggests a level.
+• Several children? See everyone on one screen, pick their next lesson, and join up progress from two devices with a backup file.
+• Sound out a word: type "phonix ship" in the address bar to see and hear each sound in a word.
 • US and UK voices.
 
 PRIVATE BY DESIGN
@@ -47,7 +49,7 @@ PRIVATE BY DESIGN
 • Optional "Read it to me" check: off unless a grown-up turns it on, speech is recognised on the device only, nothing is recorded or sent.
 • Grown-ups can delete one child's data or everything, from the grown-ups area.
 
-Click the PhoniX icon to open it in a full tab.
+Click the PhoniX icon, or press Alt+Shift+P, to open it in a full tab.
 
 Credits: pictures from Microsoft Fluent Emoji (MIT licence).
 
@@ -82,7 +84,7 @@ No, I am not using remote code. All JavaScript, audio, pictures and fonts are pa
 
 **Data usage** (what the developer collects)
 
-Tick none of the data types. PhoniX does not collect or transmit any user data. A child's first name (optional), owl choice and learning progress are stored only in the browser's local storage on the device and never leave it.
+Tick none of the data types. PhoniX does not collect or transmit any user data. A child's first name (optional), owl choice and learning progress are stored only in the browser's local storage on the device. They leave it only in a backup or spreadsheet file a grown-up chooses to save.
 
 Certify all three statements:
 - I do not sell or transfer user data to third parties, outside of the approved use cases.

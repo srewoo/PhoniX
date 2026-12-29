@@ -9,3 +9,6 @@ apps/android/android/app/build/
 .superpowers/
 *.zip
 brag-output/
+.DS_Store
+__pycache__/
+*.pyc

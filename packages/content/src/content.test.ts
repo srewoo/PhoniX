@@ -5,7 +5,7 @@ import {
   taughtGraphemesThrough, wordBankThrough, worldsForLevel,
 } from './index';
 
-const EXPECTED_WORLD_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+const EXPECTED_WORLD_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 const REQUIRE_ALL = true;
 
 describe('curriculum content', () => {
@@ -17,10 +17,10 @@ describe('curriculum content', () => {
   });
   it('gives the prefix and suffix units of World 7 a meaning round (polish C3)', () => {
     const withMeanings = allUnits().filter((r) => (r.unit.meanings ?? []).length > 0).map((r) => r.unit.id);
-    expect(withMeanings).toEqual(['w7-u02', 'w7-u03', 'w7-u04', 'w7-u07', 'w7-u08']);
+    expect(withMeanings).toEqual(['w7-u02', 'w7-u03', 'w7-u04', 'w7-u07', 'w7-u08', 'w7-u14', 'w7-u16', 'w7-u17']);
   });
   it('meaning rounds cannot be solved by grammar: w7-u04 plurals offer the base word, w7-u08 ly words get class-fitting distractors (fix round 1)', () => {
-    for (const unitId of ['w7-u02', 'w7-u03', 'w7-u04', 'w7-u07', 'w7-u08']) {
+    for (const unitId of ['w7-u02', 'w7-u03', 'w7-u04', 'w7-u07', 'w7-u08', 'w7-u14', 'w7-u16', 'w7-u17']) {
       const unit = findUnit(unitId)!.unit;
       for (let seed = 1; seed <= 20; seed++) {
         const rounds = buildMeaningRounds({ unit, catalog: GRAPHEMES, taughtGraphemes: taughtGraphemesThrough(unitId), meanings: AFFIX_MEANINGS, rng: createRng(seed) });
@@ -39,9 +39,9 @@ describe('curriculum content', () => {
       for (const key of [m.before, m.after].filter((k) => k !== undefined)) expect(INSTRUCTIONS[key as string], key).toBeTruthy();
     }
   });
-  it('has 80 units (4 in Listening Land, 76 that teach letters) and two advanced worlds', () => {
-    expect(allUnits().length).toBe(80);
-    expect(worldsForLevel('advanced').map((w) => w.id)).toEqual([7, 8]);
+  it('has 114 units (4 in Listening Land, 110 that teach letters) and three advanced worlds', () => {
+    expect(allUnits().length).toBe(114);
+    expect(worldsForLevel('advanced').map((w) => w.id)).toEqual([7, 8, 9]);
   });
   it('has globally unique unit ids', () => {
     const ids = allUnits().map((r) => r.unit.id);

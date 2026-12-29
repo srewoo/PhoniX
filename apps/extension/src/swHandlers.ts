@@ -11,3 +11,11 @@ export function onActionClicked(api: ChromeLike): void {
 export function onInstalled(api: ChromeLike, details: { readonly reason: string }): void {
   if (details.reason === 'install') openOrFocusApp(api).catch(report);
 }
+
+const WORD = /^[a-z][a-z']{0,29}$/;
+
+/** "phonix ship" in the address bar: opens the word ready to sound out. Anything that is not one plain word just opens the app. */
+export function onOmniboxEntered(api: ChromeLike, text: string): void {
+  const word = text.trim().toLowerCase();
+  openOrFocusApp(api, WORD.test(word) ? `#word=${encodeURIComponent(word)}` : '').catch(report);
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { ChromeLike } from './openOrFocusApp';
-import { onActionClicked, onInstalled } from './swHandlers';
+import { onActionClicked, onInstalled, onOmniboxEntered } from './swHandlers';
 
 function fake() {
   const create = vi.fn(async () => ({}));
@@ -34,5 +34,11 @@ describe('service worker handlers', () => {
     await flush();
     expect(err).toHaveBeenCalled();
     err.mockRestore();
+  });
+  it.each([['Ship ', '#word=ship'], ["don't", "#word=don't"], ['two words', ''], ['<b>x', ''], ['', '']])('address bar text %j opens app.html%s', async (typed, hash) => {
+    const { api, create } = fake();
+    onOmniboxEntered(api, typed);
+    await flush();
+    expect(create).toHaveBeenCalledWith({ url: `chrome-extension://abc/app.html${hash}` });
   });
 });

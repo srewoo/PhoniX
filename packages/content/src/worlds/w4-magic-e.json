@@ -1014,6 +1014,69 @@
         "sorting-baskets",
         "magic-wand"
       ]
+    },
+    {
+      "id": "w4-u08",
+      "title": "Short a or long a",
+      "focus": ["a","a_e"],
+      "rule": "No e at the end: short a, as in cap. Magic e: long a, as in cape.",
+      "games": ["sorting-baskets","magic-wand"],
+      "words": [
+        {"text":"cap","graphemes":["c","a","p"],"picture":"🧢"},
+        {"text":"cape","graphemes":["c","a_e","p"],"from":"cap","wand":"e"},
+        {"text":"tap","graphemes":["t","a","p"]},
+        {"text":"tape","graphemes":["t","a_e","p"],"from":"tap","wand":"e"},
+        {"text":"hat","graphemes":["h","a","t"],"picture":"🎩"},
+        {"text":"hate","graphemes":["h","a_e","t"],"from":"hat","wand":"e"},
+        {"text":"plan","graphemes":["p","l","a","n"]},
+        {"text":"plane","graphemes":["p","l","a_e","n"],"from":"plan","wand":"e"},
+        {"text":"mad","graphemes":["m","a","d"]},
+        {"text":"made","graphemes":["m","a_e","d"],"from":"mad","wand":"e"},
+        {"text":"man","graphemes":["m","a","n"],"picture":"👨"},
+        {"text":"mane","graphemes":["m","a_e","n"],"from":"man","wand":"e"}
+      ]
+    },
+    {
+      "id": "w4-u09",
+      "title": "Short i or long i",
+      "focus": ["i","i_e"],
+      "rule": "No e at the end: short i, as in kit. Magic e: long i, as in kite.",
+      "games": ["sorting-baskets","magic-wand"],
+      "words": [
+        {"text":"kit","graphemes":["k","i","t"]},
+        {"text":"kite","graphemes":["k","i_e","t"],"from":"kit","wand":"e","picture":"🪁"},
+        {"text":"pin","graphemes":["p","i","n"],"picture":"📌"},
+        {"text":"pine","graphemes":["p","i_e","n"],"from":"pin","wand":"e"},
+        {"text":"rip","graphemes":["r","i","p"]},
+        {"text":"ripe","graphemes":["r","i_e","p"],"from":"rip","wand":"e"},
+        {"text":"hid","graphemes":["h","i","d"]},
+        {"text":"hide","graphemes":["h","i_e","d"],"from":"hid","wand":"e"},
+        {"text":"bit","graphemes":["b","i","t"]},
+        {"text":"bite","graphemes":["b","i_e","t"],"from":"bit","wand":"e"},
+        {"text":"slid","graphemes":["s","l","i","d"]},
+        {"text":"slide","graphemes":["s","l","i_e","d"],"from":"slid","wand":"e"}
+      ]
+    },
+    {
+      "id": "w4-u10",
+      "title": "Short or long o and u",
+      "focus": ["o","o_e","u","u_e"],
+      "rule": "Look for magic e. Hop has a short o. Hope has a long o.",
+      "games": ["sorting-baskets","magic-wand"],
+      "words": [
+        {"text":"hop","graphemes":["h","o","p"]},
+        {"text":"hope","graphemes":["h","o_e","p"],"from":"hop","wand":"e"},
+        {"text":"not","graphemes":["n","o","t"]},
+        {"text":"note","graphemes":["n","o_e","t"],"from":"not","wand":"e"},
+        {"text":"rob","graphemes":["r","o","b"]},
+        {"text":"robe","graphemes":["r","o_e","b"],"from":"rob","wand":"e"},
+        {"text":"cod","graphemes":["c","o","d"]},
+        {"text":"code","graphemes":["c","o_e","d"],"from":"cod","wand":"e"},
+        {"text":"cub","graphemes":["c","u","b"]},
+        {"text":"cube","graphemes":["c","u_e","b"],"from":"cub","wand":"e"},
+        {"text":"cut","graphemes":["c","u","t"]},
+        {"text":"cute","graphemes":["c","u_e","t"],"from":"cut","wand":"e"}
+      ]
     }
   ],
   "storybook": {

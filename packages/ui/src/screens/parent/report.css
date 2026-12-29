@@ -1,5 +1,5 @@
 .report-tab__controls { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; margin-bottom: var(--space-4); }
-.report { background: #fff; border-radius: var(--radius-card); padding: var(--space-4); max-width: 700px; }
+.report { background: #fff; border-radius: var(--radius-card); padding: var(--space-6); max-width: 700px; display: grid; gap: var(--space-3); }
 
 @media print {
   body * { visibility: hidden; }
