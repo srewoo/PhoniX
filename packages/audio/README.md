@@ -5,12 +5,32 @@ The audio manifest (`public/audio/clips.json`), the clips it points to, and the 
 | Clips | Made by | Status |
 |---|---|---|
 | words, word parts, sentences, stories, instructions, praise | `scripts/generate-elevenlabs.py` (ElevenLabs: Matilda US, Alice UK) | `draft`, `source: "elevenlabs-draft"` |
+| words, sentences and stories of the units added in December 2026 | `scripts/generate-kokoro.py` (Kokoro-82M: af_heart US, bf_emma UK) | `draft`, `source: "kokoro-draft"` |
 | fallback for new content without an ElevenLabs key | `scripts/generate-audio.ts` (macOS `say`, robotic) | `draft` |
 | the 47 phonemes, US and UK | `scripts/generate-phonemes-elevenlabs.py` (same voices) | `draft`, `source: "elevenlabs-draft"` or `"elevenlabs-cut"` |
 
 `generate-audio.ts` never renders phonemes: `say` reads phoneme markup aloud as words, which is how the first
 phoneme clips ended up as 3-second recordings of "input phon...". It skips phoneme jobs and `sayInput` throws if
 one reaches it.
+
+## Clips from Kokoro
+
+Kokoro-82M runs on this machine, needs no key, and is Apache-2.0, so its clips may be used commercially. Needs uv and ffmpeg.
+
+```bash
+uv run --python 3.11 packages/audio/scripts/generate-kokoro.py                        # only clips that do not exist yet
+uv run --python 3.11 packages/audio/scripts/generate-kokoro.py --keys word.wasp       # some clips again
+uv run --python 3.11 packages/audio/scripts/generate-kokoro.py --shard 1/3            # a third of the work; run 1/3, 2/3, 3/3 together
+uv run --python 3.11 packages/audio/scripts/generate-kokoro.py --replace-unlicensed   # also replace ElevenLabs free-plan clips
+npm run audio:licences                                                                # who made the clips; -- --strict fails if any may not be sold
+```
+
+- **Never render a word alone.** Kokoro adds a false syllable in front of very short text ("clam" comes out as "ta clam"),
+  which would teach the wrong first sound. `kokoro_words.py` says each word inside "Okay. … Okay." and cuts it out at the silences.
+- Each clip is checked with Whisper: it must hear the word, or one with the same sounds ("sun" for "son"). A miss is tried
+  again up to 12 ways. What still fails is listed in `kokoro-review.json` for a person to hear.
+- Whisper cannot judge how good a clip is for teaching. Listen with `listen.html` before a release.
+- It never renders phonemes and never touches `studio` clips.
 
 ## Clips from ElevenLabs
 

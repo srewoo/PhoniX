@@ -3,4 +3,4 @@
 .memory__card.is-up { background: var(--cream); }
 .memory__card:disabled { cursor: default; opacity: 1; }
 .memory__card.is-matched { background: var(--mint); border-style: double; border-width: 6px; }
-.memory__tick { font-size: 1.1rem; }
+.memory__tick { font-size: var(--text-body); }

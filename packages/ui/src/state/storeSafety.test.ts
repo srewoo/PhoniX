@@ -66,10 +66,9 @@ describe('storage failure mid-session (I5)', () => {
       clear: () => disk.clear(),
       keys: (p) => disk.keys(p),
     };
-    let store: Store | undefined;
-    const kv = new ResilientKv(flaky, (e) => { void store?.getState().storageLost(e); });
+    const kv: ResilientKv = new ResilientKv(flaky, (e) => { void store.getState().storageLost(e); });
     const ctx = storeOn(kv);
-    store = ctx.store;
+    const store: Store = ctx.store;
     await profileReady(store);
     broken = true;
     await finishUnit(store, 'w1-u01');

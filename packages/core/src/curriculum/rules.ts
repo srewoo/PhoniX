@@ -4,10 +4,10 @@ import type { GraphemeCatalog, Level } from '../model/types';
 import { LISTENING_UNIT_COUNT } from './listening';
 import { rimeOf, spell, tokenize } from './spell';
 
-/** Units in worlds 1 to 8 (index = world id - 1). World 0, Listening Land, has LISTENING_UNIT_COUNT. */
-export const WORLD_UNIT_COUNTS = [10, 8, 9, 7, 14, 10, 10, 8] as const;
+/** Units in worlds 1 to 9 (index = world id - 1). World 0, Listening Land, has LISTENING_UNIT_COUNT. */
+export const WORLD_UNIT_COUNTS = [10, 8, 15, 10, 14, 16, 17, 8, 12] as const;
 export const WORLD_LEVELS: Readonly<Record<number, Level>> = {
-  0: 'basic', 1: 'basic', 2: 'basic', 3: 'basic', 4: 'intermediate', 5: 'intermediate', 6: 'intermediate', 7: 'advanced', 8: 'advanced',
+  0: 'basic', 1: 'basic', 2: 'basic', 3: 'basic', 4: 'intermediate', 5: 'intermediate', 6: 'intermediate', 7: 'advanced', 8: 'advanced', 9: 'advanced',
 };
 
 const DOUBLED_CONSONANTS: ReadonlySet<string> = new Set(['bb', 'dd', 'gg', 'mm', 'nn', 'pp', 'rr', 'tt']);
@@ -116,7 +116,7 @@ export function checkWorldSet(worlds: readonly World[], requireAll: boolean): st
     if (requireAll && world.units.length !== expected) errors.push(`${world.slug}: expected ${expected} units, found ${world.units.length}`);
   }
   if (requireAll) {
-    for (let id = 0; id <= 8; id++) if (!ids.includes(id)) errors.push(`curriculum: missing world ${id}`);
+    for (let id = 0; id <= WORLD_UNIT_COUNTS.length; id++) if (!ids.includes(id)) errors.push(`curriculum: missing world ${id}`);
   }
   return errors;
 }

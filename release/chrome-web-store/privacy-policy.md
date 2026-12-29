@@ -1,6 +1,6 @@
 # PhoniX privacy policy
 
-Last updated: 2 December 2026
+Last updated: 28 December 2026
 
 PhoniX is a phonics app for children aged 4 to 12, available as a Chrome extension, a web app and an Android app. This policy describes what PhoniX does with information. In short: it collects nothing, and everything stays on your device.
 
@@ -12,7 +12,7 @@ To work, PhoniX keeps the following on the device you use it on, in the browser'
 - learning progress: lessons finished, stars, stickers, which sounds and words need review, and grown-up settings such as "Short lessons";
 - if you use "I sit with my child", the list of sounds you marked "Try again".
 
-This information never leaves the device. PhoniX has no servers, no accounts and no sign-in. We, the developers, cannot see it.
+PhoniX never sends this information anywhere. It leaves the device only if you, in the grown-ups area, save a backup or a class spreadsheet and choose where to put the file. PhoniX has no servers, no accounts and no sign-in. We, the developers, cannot see it.
 
 ## What PhoniX does not do
 

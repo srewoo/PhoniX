@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { INSTRUCTIONS } from '@phonix/content';
 import { guideBus } from '../state/guideBus';
 import { Owl, type OwlMood } from './Owl';
+import { TEACHER } from './OwlItems';
 import { useOwlColour } from './owlContext';
 import './OwlGuide.css';
 
@@ -54,7 +55,7 @@ export function OwlGuide() {
   const mood: OwlMood = reaction ?? (line ? 'speaking' : 'idle');
   return (
     <div className="guide" data-testid="owl-guide">
-      <div className="guide__owl"><Owl colour={colour} mood={mood} size={52} label="" /></div>
+      <div className="guide__owl"><Owl colour={colour} mood={mood} size={56} items={TEACHER} label="" /></div>
       <p className={`guide__bubble ${line ? 'is-on' : ''}`} data-testid="owl-bubble" data-text={line ?? ''} aria-hidden="true" />
     </div>
   );

@@ -1,27 +1,21 @@
 import { useMemo, type KeyboardEvent } from 'react';
-import { LEVELS, spokenText, type Level } from '@phonix/core';
+import { LEVELS, type Level } from '@phonix/core';
 import { findUnit, worldsForLevel } from '@phonix/content';
 import { Button } from '../components/Button';
-import { RichText } from '../components/GraphemeLabel';
 import { useTone } from '../components/tone';
 import { Owl } from '../components/Owl';
 import { SpeakButton } from '../components/SpeakButton';
 import { useApp, useDeps } from '../state/AppProvider';
 import { gardenOf, goalMet, sessionOver } from '../state/selectors';
-import { lettersGated, nodeStates } from './mapLogic';
+import { MapHero } from './MapHero';
+import { MapWorld } from './MapWorld';
+import { lettersGated, nodeStates, unitToPlay } from './mapLogic';
 import './WorldMap.css';
 
 /** Ids of the Listening Land units, in order. */
 const listeningUnitIds = (): string[] => ['w0-u01', 'w0-u02', 'w0-u03', 'w0-u04'].filter((id) => findUnit(id) !== undefined);
 
 const LEVEL_LABEL: Record<Level, string> = { basic: 'Basic', intermediate: 'Intermediate', advanced: 'Advanced' };
-
-function nodeLabel(title: string, state: 'done' | 'open' | 'locked', stars: number, waitingForListening: boolean): string {
-  const name = spokenText(title);
-  if (state === 'locked') return waitingForListening ? `${name}, play Listening Land first, or skip to letters` : `${name}, opens after the one before`;
-  if (state === 'open') return `${name}, play when you like`;
-  return `${name}, ${stars} ${stars === 1 ? 'star' : 'stars'}, play again`;
-}
 
 export function WorldMap() {
   const { clock, audio } = useDeps();
@@ -59,16 +53,23 @@ export function WorldMap() {
 
   const play = (unitId: string) => (over ? go({ name: 'rest' }) : void startLesson(unitId));
 
+  const assigned = profile.assignedUnit === undefined ? undefined : findUnit(profile.assignedUnit);
+  const current = unitToPlay(states, gated);
+  const lesson = assigned ?? (current ? findUnit(current) : undefined);
+  const again = !assigned && current !== null && states.get(current) === 'practise';
+
   return (
     <main className="screen map">
-      <header className="map__top">
-        <Owl colour={profile.owlColour} mood="idle" items={progress.equipped} size={72} label="Your owl" />
-        <nav className="map__nav" aria-label="Your things">
-          <Button variant="soft" size="md" onClick={() => go({ name: 'garden' })}>Garden ({plants})</Button>
-          <Button variant="soft" size="md" onClick={() => go({ name: 'stickers' })}>{tone('stickersNav')}</Button>
-          <Button variant="quiet" size="md" onClick={switchProfile}>Switch explorer</Button>
-        </nav>
-      </header>
+      <MapHero lesson={lesson} again={again} picked={assigned !== undefined} level={level} worldId={lesson?.world.id ?? worlds.at(-1)?.id ?? 1} onPlay={play}
+        owl={<Owl colour={profile.owlColour} mood="idle" items={progress.equipped} size={150} label="Your owl" />}
+        nav={
+          <nav className="hero__nav" aria-label="Your things">
+            <Button variant="quiet" size="md" onClick={() => go({ name: 'garden' })}>Garden ({plants})</Button>
+            <Button variant="quiet" size="md" onClick={() => go({ name: 'stickers' })}>{tone('stickersNav')}</Button>
+            <Button variant="quiet" size="md" onClick={switchProfile}>Switch<span className="hero__wide"> explorer</span></Button>
+          </nav>
+        } />
+      <div className="map__body">
       <div role="tablist" aria-label="Level" className="map__levels">
         {LEVELS.map((l, i) => (
           <button key={l} role="tab" id={`tab-${l}`} aria-controls="map-panel" aria-selected={l === level}
@@ -90,38 +91,8 @@ export function WorldMap() {
         </section>
       )}
       <div role="tabpanel" id="map-panel" aria-labelledby={`tab-${level}`} className="map__panel">
-      {worlds.map((world) => (
-        <section key={world.id} className={`map__world map__world--${world.id}`} aria-labelledby={`world-${world.id}`}>
-          <h2 id={`world-${world.id}`}>{world.title}</h2>
-          <ol className="map__path">
-            {world.units.map((unit) => {
-              const state = states.get(unit.id) ?? 'locked';
-              const stars = progress.unitResults[unit.id]?.bestStars ?? 0;
-              return (
-                <li key={unit.id} className={`node node--${state}`}>
-                  {state === 'practise' ? (
-                    <>
-                      <SpeakButton className="btn btn--primary btn--lg" audio={audio} level={level} icon="↺" speak="instruction.label-next-lesson"
-                        aria-label={`Play again ${spokenText(unit.title)}, play once more to open the next one`} onClick={() => play(unit.id)}>
-                        Play again <RichText text={unit.title} />
-                      </SpeakButton>
-                      <p className="node__hint">{tone('playAgainHint')}</p>
-                    </>
-                  ) : state === 'next' ? (
-                    <SpeakButton className="btn btn--primary btn--lg" audio={audio} level={level} icon="▶" speak="instruction.label-next-lesson"
-                      onClick={() => play(unit.id)}>Play <RichText text={unit.title} /></SpeakButton>
-                  ) : (
-                    <button className="node__dot" disabled={state === 'locked'} onClick={() => play(unit.id)}
-                      aria-label={nodeLabel(unit.title, state, stars, gated && unit.id.startsWith('w1-'))}>
-                      <span aria-hidden="true">{state === 'done' ? '★'.repeat(Math.max(stars, 1)) : state === 'open' ? '▶' : ''}</span>
-                    </button>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      ))}
+        {worlds.map((world) => <MapWorld key={world.id} world={world} states={states} results={progress.unitResults} gated={gated} onPlay={play} />)}
+      </div>
       </div>
     </main>
   );

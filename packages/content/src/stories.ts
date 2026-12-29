@@ -54,6 +54,20 @@ export const RULE_STORIES: readonly RuleStory[] = [
     text: 'The letter q nearly always has a best friend, the letter u. They stick together and make two sounds, the start of kite and the start of wet: quick, quiz.' },
   { id: 'y-says-i', units: ['w5-u04'], label: 'Y story', demo: [{ to: 'fly' }, { to: 'my' }, { to: 'sky' }],
     text: 'At the end of a short word, the letter y can pretend to be the letter i. It says eye: fly, my, sky.' },
+  { id: 'n-before-k', units: ['w3-u11'], label: 'Humming n story', demo: [{ to: 'pink' }, { to: 'bank' }, { to: 'sink' }],
+    text: 'When the letter k stands behind it, the letter n moves to the back of your mouth and hums, as at the end of ring: pink, bank.' },
+  { id: 'quiet-b-g', units: ['w6-u12'], label: 'Quiet letters story', demo: [{ to: 'lamb' }, { to: 'gnat' }],
+    text: 'In lamb, the letter b fell asleep behind the letter m. In gnat, the letter g is hiding. Leave them quiet and read the rest.' },
+  { id: 'v-needs-e', units: ['w6-u16'], label: 'Letter v story', demo: [{ to: 'give' }, { to: 'have' }, { to: 'fence' }],
+    text: 'The letter v wobbles, so it nearly always leans on an e at the end: give, have. After c or g, that quiet e makes them soft: fence, hinge.' },
+  { id: 'drop-e', units: ['w7-u11'], label: 'Drop the e story', demo: [{ from: 'make', to: 'making' }, { from: 'hide', to: 'hiding' }],
+    text: 'Magic e has done its work. When ing comes along, the e usually steps aside to make room: make, making.' },
+  { id: 'double-up', units: ['w7-u12'], label: 'Double up story', demo: [{ from: 'tap', to: 'tapping' }, { from: 'hop', to: 'hopping' }],
+    text: 'A short vowel needs a guard. Before ing or ed, the last letter usually doubles up to keep the vowel short: tap, tapping.' },
+  { id: 'y-to-i', units: ['w7-u13'], label: 'Y changes story', demo: [{ from: 'cry', to: 'cried' }, { from: 'baby', to: 'babies' }],
+    text: 'The letter y likes to be last. When an ending pushes in after it, y usually changes into an i: cry, cried.' },
+  { id: 'w-magic', units: ['w9-u04'], label: 'Letter w story', demo: [{ to: 'swan' }, { to: 'want' }, { to: 'wash' }],
+    text: 'The letter w is bossy. When the letter a comes next, it often sounds like the vowel in hot: swan, want, wash.' },
 ];
 
 export const storyKey = (story: RuleStory): string => `instruction.story-${story.id}`;

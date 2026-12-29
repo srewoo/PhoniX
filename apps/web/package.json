@@ -1,4 +1,1 @@
-{ "name": "@phonix/web", "version": "0.2.0", "private": true, "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc -p ../../tsconfig.json && vite build", "preview": "vite preview --port 4173 --strictPort" },
-  "dependencies": { "@capacitor/app": "^6.0.3", "@capacitor/core": "^6.2.4", "@phonix/ui": "0.2.0" },
-  "devDependencies": { "vite": "^5.4.11", "@vitejs/plugin-react": "^4.3.4" } }
+{"name":"@phonix/web","version":"0.3.0","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc -p ../../tsconfig.json && vite build","preview":"vite preview --port 4173 --strictPort"},"dependencies":{"@capacitor/app":"^6.0.3","@capacitor/core":"^6.2.4","@capacitor/filesystem":"^6.0.4","@capacitor/share":"^6.0.4","@phonix/audio":"0.3.0","@phonix/core":"0.3.0","@phonix/ui":"0.3.0"},"devDependencies":{"@vitejs/plugin-react":"^4.3.4","vite":"^5.4.11"}}

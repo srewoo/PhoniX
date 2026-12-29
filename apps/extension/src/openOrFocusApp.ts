@@ -6,7 +6,7 @@ export interface ChromeLike {
   };
   readonly tabs: {
     create(props: { url: string }): Promise<unknown>;
-    update(tabId: number, props: { active: boolean }): Promise<unknown>;
+    update(tabId: number, props: { active: boolean; url?: string }): Promise<unknown>;
   };
   readonly windows: { update(windowId: number, props: { focused: boolean }): Promise<unknown> };
 }
@@ -22,18 +22,18 @@ async function findAppTab(api: ChromeLike, appUrl: string): Promise<{ tabId: num
   }
 }
 
-/** Focus an already-open PhoniX tab, or open a new one. */
-export async function openOrFocusApp(api: ChromeLike): Promise<void> {
+/** Focus an already-open PhoniX tab, or open a new one. `hash` ("#word=ship") opens a word; the open app reads it without reloading. */
+export async function openOrFocusApp(api: ChromeLike, hash = ''): Promise<void> {
   const appUrl = api.runtime.getURL('app.html');
   const existing = await findAppTab(api, appUrl);
   if (existing) {
     try {
-      await api.tabs.update(existing.tabId, { active: true });
+      await api.tabs.update(existing.tabId, { active: true, ...(hash ? { url: appUrl + hash } : {}) });
       await api.windows.update(existing.windowId, { focused: true });
       return;
     } catch {
       // The tab or window vanished between lookup and focus: open a fresh tab instead.
     }
   }
-  await api.tabs.create({ url: appUrl });
+  await api.tabs.create({ url: appUrl + hash });
 }

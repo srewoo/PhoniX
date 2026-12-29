@@ -9,6 +9,7 @@ export type Theme = 'playful' | 'calm';
  */
 const WORDS = {
   mapDone: { playful: "Today's adventure is done. Your owl is proud of you.", calm: 'Done for today. Nice work.' },
+  nextLesson: { playful: 'Next adventure', calm: 'Next lesson' },
   stickersNav: { playful: 'Stickers', calm: 'Progress' },
   stickerBookTitle: { playful: 'Sticker book', calm: 'Your progress' },
   owlHappy: { playful: 'Your owl is happy', calm: 'Well done' },

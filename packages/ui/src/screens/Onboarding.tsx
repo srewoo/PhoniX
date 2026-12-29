@@ -36,10 +36,10 @@ export function Onboarding() {
         <legend>Pick your owl</legend>
         <div className="onboarding__row">
           {OWL_COLOURS.map((c) => (
-            <label key={c} className={`chip ${colour === c ? 'chip--on' : ''}`}>
+            <label key={c} className={`chip owl-pick ${colour === c ? 'chip--on' : ''}`}>
               <input type="radio" name="owl" value={c} checked={colour === c} className="visually-hidden"
                 onChange={() => { setColour(c); if (level === 'basic') void audio.play(`instruction.owl-${c}`); }} />
-              <Owl colour={c} mood="idle" size={56} label="" /> <span>{c} owl</span>
+              <Owl colour={c} mood={colour === c ? 'happy' : 'idle'} size={80} label="" /> <span>{c} owl</span>
             </label>
           ))}
         </div>

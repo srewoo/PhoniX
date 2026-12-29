@@ -1,6 +1,7 @@
-import { parseBackup, serializeBackup } from './backup';
+import { BACKUP_MAX_PROFILES, parseBackup, serializeBackup } from './backup';
 import type { Diagnostics } from './diagnostics';
 import type { KeyValue } from './memoryKv';
+import { mergeProfiles, mergeProgress } from './merge';
 import { migrateRecord, PROGRESS_MIGRATIONS, type MigrationMap } from './migrate';
 import {
   defaultHousehold, emptyProgress, HouseholdSchema, ProfileSchema, ProgressSchema,
@@ -195,5 +196,21 @@ export class ProgressRepo {
     await this.kv.set(keys.household, data.household);
     await this.kv.set(keys.profiles, data.profiles);
     for (const p of Object.values(data.progress)) await this.kv.set(keys.progress(p.profileId), p);
+  }
+
+  /**
+   * Adds a backup to what is already here: explorers with the same id are joined, others are added, settings stay as they are.
+   * The whole file is validated before the first write. The explorer list is written last, so a failure part way through leaves
+   * no explorer without their progress; running it again finishes the job.
+   */
+  async mergeAll(json: string): Promise<void> {
+    const data = parseBackup(json, this.migrations);
+    const mine = await this.profiles();
+    const next = mergeProfiles(mine, data.profiles);
+    if (next.length > BACKUP_MAX_PROFILES) throw new Error(`One device can hold ${BACKUP_MAX_PROFILES} explorers. This backup would make ${next.length}.`);
+    for (const theirs of Object.values(data.progress)) {
+      await this.updateProgress(theirs.profileId, (p) => mergeProgress(p, theirs));
+    }
+    await this.writeProfiles(mine, next);
   }
 }

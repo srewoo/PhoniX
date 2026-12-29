@@ -1,0 +1,16 @@
+{
+  "name": "PhoniX",
+  "short_name": "PhoniX",
+  "description": "Gentle phonics adventures for children aged 4 to 12. Works offline. No accounts, no ads.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF8EE",
+  "theme_color": "#FFF8EE",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

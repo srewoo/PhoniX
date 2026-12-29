@@ -16,6 +16,8 @@ import { StickerBook } from './screens/StickerBook';
 import { StorybookReader } from './screens/StorybookReader';
 import { Placement } from './screens/Placement';
 import { ParentArea } from './screens/parent/ParentArea';
+import { WordFinder } from './screens/WordFinder';
+import { useWordLink } from './state/useWordLink';
 import { MemoryGarden } from './games/memory/MemoryGarden';
 import './styles/base.css';
 
@@ -47,6 +49,7 @@ function Current() {
     case 'stickers': return <StickerBook />;
     case 'story': return <StorybookReader worldId={screen.worldId} />;
     case 'placement': return <Placement />;
+    case 'word': return <WordFinder word={screen.word} />;
     case 'parent': return <ParentArea />;
   }
 }
@@ -57,6 +60,7 @@ export function App() {
   const store = useStoreApi();
   const { diagnostics } = useDeps();
   useEffect(() => { void init(); }, [init]);
+  useWordLink(store);
   return (
     <ErrorBoundary diagnostics={diagnostics} onReset={() => go(resetScreen(store.getState()))}>
       <StorageNotice />

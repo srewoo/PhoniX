@@ -10,7 +10,7 @@
 .speed__card--listen { background: var(--butter); }
 .speed__card--blank { border-style: dashed; opacity: 0.5; }
 .speed__big { margin: 0; font-size: var(--text-taught); font-weight: 700; text-align: center; align-self: center; }
-.speed__prompt { margin: 0; font-size: 1.5rem; font-weight: 700; text-align: center; }
+.speed__prompt { margin: 0; font-size: var(--text-lead); font-weight: 700; text-align: center; }
 .speed__timer { width: min(14rem, 100%); height: 10px; border: 2px solid var(--cocoa); border-radius: 6px; background: #fff; overflow: hidden; }
 .speed__bar { display: block; width: 100%; height: 100%; background: var(--mint); transform-origin: left; animation: speed-drain linear forwards; }
 @keyframes speed-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }

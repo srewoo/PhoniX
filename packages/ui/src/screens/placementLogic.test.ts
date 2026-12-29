@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextRoundIndex, placementRounds, suggestLevel, worldComplete, PLACEMENT_PROBES } from './placementLogic';
+import { nextRoundIndex, placementRounds, suggestLevel, storyOpen, PLACEMENT_PROBES } from './placementLogic';
 import { GRAPHEMES } from '@phonix/content';
 
 const ALL_SOUNDS: readonly boolean[] = Array.from({ length: 7 }, () => true);
@@ -54,7 +54,15 @@ describe('placement', () => {
     expect(nextRoundIndex([true, true, true, false, false])).toBe(7);
     expect(nextRoundIndex([true, true, true, true, true, false, false, true])).toBe(8);
   });
-  it('worldComplete is false for an unknown world', () => {
-    expect(worldComplete(99, { unitResults: {} } as never)).toBe(false);
+  it('storyOpen is false for an unknown world', () => {
+    expect(storyOpen(99, { unitResults: {} } as never)).toBe(false);
+  });
+  it('storyOpen: a world that grew keeps its book open for a child who played the lessons it was written for', () => {
+    const played = (world: number, count: number) => ({ unitResults: Object.fromEntries(
+      Array.from({ length: count }, (_, i) => [`w${world}-u${String(i + 1).padStart(2, '0')}`, { bestStars: 1, attempts: 1, masteredOn: null }])) }) as never;
+    expect(storyOpen(3, played(3, 8))).toBe(false);
+    expect(storyOpen(3, played(3, 9))).toBe(true);
+    expect(storyOpen(5, played(5, 13))).toBe(false);
+    expect(storyOpen(5, played(5, 14))).toBe(true);
   });
 });

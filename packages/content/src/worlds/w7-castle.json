@@ -255,6 +255,151 @@
         {"text": "I see a token and a pencil.", "gap": 3, "distractors": ["loudly", "filled"]}
       ],
       "games": ["syllable-chop", "sentence-train"]
+    },
+    {
+      "id": "w7-u11",
+      "title": "Drop the e",
+      "focus": ["suf-ing"],
+      "rule": "Drop the quiet e, then add ing: make, making.",
+      "games": ["magic-wand","build-a-word"],
+      "words": [
+        {"text":"making","graphemes":["m","a-open","k","suf-ing"],"from":"make","wand":"ing"},
+        {"text":"taking","graphemes":["t","a-open","k","suf-ing"],"from":"take","wand":"ing"},
+        {"text":"baking","graphemes":["b","a-open","k","suf-ing"],"from":"bake","wand":"ing"},
+        {"text":"waving","graphemes":["w","a-open","v","suf-ing"],"from":"wave","wand":"ing"},
+        {"text":"hiding","graphemes":["h","i-open","d","suf-ing"],"from":"hide","wand":"ing"},
+        {"text":"riding","graphemes":["r","i-open","d","suf-ing"],"from":"ride","wand":"ing"},
+        {"text":"smiling","graphemes":["s","m","i-open","l","suf-ing"],"from":"smile","wand":"ing"},
+        {"text":"sliding","graphemes":["s","l","i-open","d","suf-ing"],"from":"slide","wand":"ing"},
+        {"text":"hoping","graphemes":["h","o-open","p","suf-ing"],"from":"hope","wand":"ing"},
+        {"text":"joking","graphemes":["j","o-open","k","suf-ing"],"from":"joke","wand":"ing"}
+      ]
+    },
+    {
+      "id": "w7-u12",
+      "title": "Double it up",
+      "focus": ["suf-ing","suf-ed"],
+      "rule": "After a short vowel, double the last letter: tap, tapping.",
+      "games": ["sorting-baskets","magic-wand"],
+      "words": [
+        {"text":"tapping","graphemes":["t","a","pp","suf-ing"],"from":"tap","wand":"ing"},
+        {"text":"napping","graphemes":["n","a","pp","suf-ing"],"from":"nap","wand":"ing"},
+        {"text":"hugging","graphemes":["h","u","gg","suf-ing"],"from":"hug","wand":"ing"},
+        {"text":"winning","graphemes":["w","i","nn","suf-ing"],"from":"win","wand":"ing"},
+        {"text":"mopping","graphemes":["m","o","pp","suf-ing"],"from":"mop","wand":"ing"},
+        {"text":"shopping","graphemes":["sh","o","pp","suf-ing"],"from":"shop","wand":"ing"},
+        {"text":"dropped","graphemes":["d","r","o","pp","suf-ed"],"from":"drop","wand":"ed"},
+        {"text":"tripped","graphemes":["t","r","i","pp","suf-ed"],"from":"trip","wand":"ed"},
+        {"text":"grabbed","graphemes":["g","r","a","bb","suf-ed"],"from":"grab","wand":"ed"},
+        {"text":"planned","graphemes":["p","l","a","nn","suf-ed"],"from":"plan","wand":"ed"},
+        {"text":"hugged","graphemes":["h","u","gg","suf-ed"],"from":"hug","wand":"ed"},
+        {"text":"skipped","graphemes":["s","k","i","pp","suf-ed"],"from":"skip","wand":"ed"}
+      ]
+    },
+    {
+      "id": "w7-u13",
+      "title": "Change y to i",
+      "focus": ["ie","ie-ee"],
+      "rule": "Change y to i, then add es or ed: cry, cries, cried.",
+      "games": ["sorting-baskets","magic-wand"],
+      "words": [
+        {"text":"cried","graphemes":["c","r","ie","d"],"from":"cry","wand":"ed"},
+        {"text":"tried","graphemes":["t","r","ie","d"],"from":"try","wand":"ed"},
+        {"text":"dried","graphemes":["d","r","ie","d"],"from":"dry","wand":"ed"},
+        {"text":"flies","graphemes":["f","l","ie","s-z"],"from":"fly","wand":"es"},
+        {"text":"skies","graphemes":["s","k","ie","s-z"],"from":"sky","wand":"es"},
+        {"text":"babies","graphemes":["b","a-open","b","ie-ee","s-z"],"from":"baby","wand":"es"},
+        {"text":"ladies","graphemes":["l","a-open","d","ie-ee","s-z"],"from":"lady","wand":"es"},
+        {"text":"cities","graphemes":["c-s","i","t","ie-ee","s-z"],"from":"city","wand":"es"},
+        {"text":"ponies","graphemes":["p","o-open","n","ie-ee","s-z"],"from":"pony","wand":"es"},
+        {"text":"puppies","graphemes":["p","u","pp","ie-ee","s-z"],"from":"puppy","wand":"es"},
+        {"text":"berries","graphemes":["b","e","rr","ie-ee","s-z"],"from":"berry","wand":"es"}
+      ]
+    },
+    {
+      "id": "w7-u14",
+      "title": "ness and ment",
+      "focus": ["suf-ness","suf-ment"],
+      "rule": "Ness and ment turn a word into a naming word: kind, kindness.",
+      "games": ["sorting-baskets","magic-wand"],
+      "meanings": ["kindness","sadness","darkness","goodness","softness","sickness"],
+      "words": [
+        {"text":"kindness","graphemes":["k","i-open","n","d","suf-ness"],"from":"kind","wand":"ness"},
+        {"text":"sadness","graphemes":["s","a","d","suf-ness"],"from":"sad","wand":"ness"},
+        {"text":"darkness","graphemes":["d","ar","k","suf-ness"],"from":"dark","wand":"ness"},
+        {"text":"goodness","graphemes":["g","oo-s","d","suf-ness"],"from":"good","wand":"ness"},
+        {"text":"softness","graphemes":["s","o","f","t","suf-ness"],"from":"soft","wand":"ness"},
+        {"text":"sickness","graphemes":["s","i","ck","suf-ness"],"from":"sick","wand":"ness"},
+        {"text":"payment","graphemes":["p","ay","suf-ment"],"from":"pay","wand":"ment"},
+        {"text":"treatment","graphemes":["t","r","ea","t","suf-ment"],"from":"treat","wand":"ment"},
+        {"text":"shipment","graphemes":["sh","i","p","suf-ment"],"from":"ship","wand":"ment"},
+        {"text":"agreement","graphemes":["a-schwa","g","r","ee","suf-ment"],"from":"agree","wand":"ment"},
+        {"text":"enjoyment","graphemes":["e","n","j","oy","suf-ment"],"from":"enjoy","wand":"ment"}
+      ]
+    },
+    {
+      "id": "w7-u15",
+      "title": "Add y",
+      "focus": ["y-ee"],
+      "rule": "Add y to make a describing word: sand, sandy.",
+      "games": ["magic-wand","build-a-word"],
+      "words": [
+        {"text":"sandy","graphemes":["s","a","n","d","y-ee"],"from":"sand","wand":"y"},
+        {"text":"rainy","graphemes":["r","ai","n","y-ee"],"from":"rain","wand":"y"},
+        {"text":"bumpy","graphemes":["b","u","m","p","y-ee"],"from":"bump","wand":"y"},
+        {"text":"dusty","graphemes":["d","u","s","t","y-ee"],"from":"dust","wand":"y"},
+        {"text":"rocky","graphemes":["r","o","ck","y-ee"],"from":"rock","wand":"y"},
+        {"text":"messy","graphemes":["m","e","ss","y-ee"],"from":"mess","wand":"y"},
+        {"text":"rusty","graphemes":["r","u","s","t","y-ee"],"from":"rust","wand":"y"},
+        {"text":"sleepy","graphemes":["s","l","ee","p","y-ee"],"from":"sleep","wand":"y"},
+        {"text":"muddy","graphemes":["m","u","dd","y-ee"],"from":"mud","wand":"y"},
+        {"text":"funny","graphemes":["f","u","nn","y-ee"],"from":"fun","wand":"y"},
+        {"text":"foggy","graphemes":["f","o","gg","y-ee"],"from":"fog","wand":"y"}
+      ]
+    },
+    {
+      "id": "w7-u16",
+      "title": "People who do",
+      "focus": ["suf-er-who"],
+      "rule": "Add er to name the person who does it: teach, teacher.",
+      "games": ["magic-wand","word-fishing"],
+      "meanings": ["teacher","painter","reader","helper","player","camper","cleaner"],
+      "words": [
+        {"text":"teacher","graphemes":["t","ea","ch","suf-er-who"],"from":"teach","wand":"er"},
+        {"text":"painter","graphemes":["p","ai","n","t","suf-er-who"],"from":"paint","wand":"er"},
+        {"text":"reader","graphemes":["r","ea","d","suf-er-who"],"from":"read","wand":"er"},
+        {"text":"helper","graphemes":["h","e","l","p","suf-er-who"],"from":"help","wand":"er"},
+        {"text":"player","graphemes":["p","l","ay","suf-er-who"],"from":"play","wand":"er"},
+        {"text":"camper","graphemes":["c","a","m","p","suf-er-who"],"from":"camp","wand":"er"},
+        {"text":"cleaner","graphemes":["c","l","ea","n","suf-er-who"],"from":"clean","wand":"er"},
+        {"text":"keeper","graphemes":["k","ee","p","suf-er-who"],"from":"keep","wand":"er"}
+      ],
+      "nonsense": [
+        {"text":"zeeper","graphemes":["z","ee","p","suf-er-who"]},
+        {"text":"plinter","graphemes":["p","l","i","n","t","suf-er-who"]},
+        {"text":"voater","graphemes":["v","oa","t","suf-er-who"]},
+        {"text":"chaiper","graphemes":["ch","ai","p","suf-er-who"]}
+      ]
+    },
+    {
+      "id": "w7-u17",
+      "title": "mis and sub",
+      "focus": ["mis","sub"],
+      "rule": "Mis means the wrong way. Sub often means under.",
+      "games": ["sorting-baskets","syllable-chop"],
+      "meanings": ["misread","misspell","misplace","mistreat","miscount"],
+      "words": [
+        {"text":"misread","graphemes":["mis","r","ea","d"],"from":"read","wand":"mis","syllables":["mis","read"]},
+        {"text":"misspell","graphemes":["mis","s","p","e","ll"],"from":"spell","wand":"mis","syllables":["mis","spell"]},
+        {"text":"misplace","graphemes":["mis","p","l","a_e","c-s"],"from":"place","wand":"mis","syllables":["mis","place"]},
+        {"text":"mistreat","graphemes":["mis","t","r","ea","t"],"from":"treat","wand":"mis","syllables":["mis","treat"]},
+        {"text":"miscount","graphemes":["mis","c","ou","n","t"],"from":"count","wand":"mis","syllables":["mis","count"]},
+        {"text":"subway","graphemes":["sub","w","ay"],"syllables":["sub","way"]},
+        {"text":"subset","graphemes":["sub","s","e","t"],"syllables":["sub","set"]},
+        {"text":"subsoil","graphemes":["sub","s","oi","l"],"syllables":["sub","soil"]},
+        {"text":"submit","graphemes":["sub","m","i","t"],"syllables":["sub","mit"]},
+        {"text":"subtract","graphemes":["sub","t","r","a","c","t"],"syllables":["sub","tract"]}
+      ]
     }
   ],
   "storybook": {

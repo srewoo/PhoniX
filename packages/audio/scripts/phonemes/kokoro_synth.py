@@ -49,15 +49,15 @@ class KokoroSynth:
 
     @torch.no_grad()
     def synth(self, voice: str, phonemes: str, speed: float = 1.0,
-              durations: dict[int, int] | None = None) -> Rendered:
-        """Renders `phonemes`; `durations` maps token index -> frames (25 ms each)."""
+              durations: dict[int, int] | None = None, style_tokens: int = 0) -> Rendered:
+        """Renders `phonemes`; `durations` maps token index -> frames (25 ms each); `style_tokens` borrows the style of a longer utterance."""
         torch.manual_seed(0)  # the decoder's harmonic source draws noise
         vocab = self.model.vocab
         unknown = [c for c in phonemes if c not in vocab]
         if unknown:
             raise ValueError(f"tokens not in Kokoro vocab: {unknown!r} in {phonemes!r}")
         ids = torch.LongTensor([[0, *(vocab[c] for c in phonemes), 0]]).to(self.model.device)
-        ref = self._ref(voice, len(phonemes))
+        ref = self._ref(voice, max(len(phonemes), style_tokens))
         audio, frames = self._forward(ids, ref, speed, durations or {})
         return Rendered(audio=audio, frames=tuple(frames[1:-1]), lead_frames=frames[0])
 

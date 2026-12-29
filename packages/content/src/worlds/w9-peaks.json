@@ -1,0 +1,335 @@
+{
+  "id": 9,
+  "slug": "peaks",
+  "title": "Pattern Peaks",
+  "level": "advanced",
+  "units": [
+    {
+      "id": "w9-u01",
+      "title": "ch in school",
+      "focus": ["ch-k"],
+      "rule": "In some words, ch sounds like the start of kite: school, echo.",
+      "games": ["build-a-word","word-fishing"],
+      "words": [
+        {"text":"school","graphemes":["s","ch-k","oo","l"]},
+        {"text":"echo","graphemes":["e","ch-k","o-open"]},
+        {"text":"chord","graphemes":["ch-k","or","d"]},
+        {"text":"tech","graphemes":["t","e","ch-k"]},
+        {"text":"chrome","graphemes":["ch-k","r","o_e","m"]},
+        {"text":"scheme","graphemes":["s","ch-k","e_e","m"]},
+        {"text":"chemist","graphemes":["ch-k","e","m","i","s","t"]},
+        {"text":"chorus","graphemes":["ch-k","or","u","s"]},
+        {"text":"orchid","graphemes":["or","ch-k","i","d"]}
+      ],
+      "nonsense": [
+        {"text":"choom","graphemes":["ch-k","oo","m"]},
+        {"text":"schib","graphemes":["s","ch-k","i","b"]},
+        {"text":"plech","graphemes":["p","l","e","ch-k"]},
+        {"text":"vecho","graphemes":["v","e","ch-k","o-open"]}
+      ]
+    },
+    {
+      "id": "w9-u02",
+      "title": "o in mother",
+      "focus": ["o-uh"],
+      "rule": "The letter o can sound like the u in cup: son, mother.",
+      "games": ["build-a-word","word-fishing"],
+      "words": [
+        {"text":"son","graphemes":["s","o-uh","n"]},
+        {"text":"won","graphemes":["w","o-uh","n"]},
+        {"text":"month","graphemes":["m","o-uh","n","th"]},
+        {"text":"front","graphemes":["f","r","o-uh","n","t"]},
+        {"text":"mother","graphemes":["m","o-uh","th-v","er"]},
+        {"text":"brother","graphemes":["b","r","o-uh","th-v","er"]},
+        {"text":"other","graphemes":["o-uh","th-v","er"]},
+        {"text":"nothing","graphemes":["n","o-uh","th","i","ng"]},
+        {"text":"love","graphemes":["l","o-uh","ve"]},
+        {"text":"glove","graphemes":["g","l","o-uh","ve"]},
+        {"text":"dove","graphemes":["d","o-uh","ve"]},
+        {"text":"above","graphemes":["a-schwa","b","o-uh","ve"]}
+      ],
+      "nonsense": [
+        {"text":"zonth","graphemes":["z","o-uh","n","th"]},
+        {"text":"plove","graphemes":["p","l","o-uh","ve"]},
+        {"text":"grother","graphemes":["g","r","o-uh","th-v","er"]},
+        {"text":"sprove","graphemes":["s","p","r","o-uh","ve"]}
+      ]
+    },
+    {
+      "id": "w9-u03",
+      "title": "earth and worm",
+      "focus": ["ear-er","or-er"],
+      "rule": "The letters ear can sound like the er in her. So can or, after w: earth, worm.",
+      "games": ["sorting-baskets","word-fishing"],
+      "words": [
+        {"text":"earth","graphemes":["ear-er","th"]},
+        {"text":"early","graphemes":["ear-er","l","y-ee"]},
+        {"text":"earn","graphemes":["ear-er","n"]},
+        {"text":"learn","graphemes":["l","ear-er","n"]},
+        {"text":"pearl","graphemes":["p","ear-er","l"]},
+        {"text":"search","graphemes":["s","ear-er","ch"]},
+        {"text":"heard","graphemes":["h","ear-er","d"]},
+        {"text":"word","graphemes":["w","or-er","d"]},
+        {"text":"work","graphemes":["w","or-er","k"]},
+        {"text":"worm","graphemes":["w","or-er","m"]},
+        {"text":"world","graphemes":["w","or-er","l","d"]},
+        {"text":"worth","graphemes":["w","or-er","th"]},
+        {"text":"worst","graphemes":["w","or-er","s","t"]}
+      ],
+      "nonsense": [
+        {"text":"vearn","graphemes":["v","ear-er","n"]},
+        {"text":"dearch","graphemes":["d","ear-er","ch"]},
+        {"text":"worb","graphemes":["w","or-er","b"]},
+        {"text":"worlt","graphemes":["w","or-er","l","t"]}
+      ]
+    },
+    {
+      "id": "w9-u04",
+      "title": "a after w",
+      "focus": ["a-o"],
+      "rule": "After w or qu, the letter a often sounds like the o in hot: swan, squash.",
+      "games": ["build-a-word","word-fishing"],
+      "words": [
+        {"text":"swan","graphemes":["s","w","a-o","n"]},
+        {"text":"swap","graphemes":["s","w","a-o","p"]},
+        {"text":"wash","graphemes":["w","a-o","sh"]},
+        {"text":"want","graphemes":["w","a-o","n","t"]},
+        {"text":"watch","graphemes":["w","a-o","tch"]},
+        {"text":"wasp","graphemes":["w","a-o","s","p"]},
+        {"text":"wand","graphemes":["w","a-o","n","d"]},
+        {"text":"what","graphemes":["wh","a-o","t"]},
+        {"text":"swamp","graphemes":["s","w","a-o","m","p"]},
+        {"text":"squash","graphemes":["s","qu","a-o","sh"]},
+        {"text":"squad","graphemes":["s","qu","a-o","d"]}
+      ],
+      "nonsense": [
+        {"text":"wamp","graphemes":["w","a-o","m","p"]},
+        {"text":"quasp","graphemes":["qu","a-o","s","p"]},
+        {"text":"swanth","graphemes":["s","w","a-o","n","th"]},
+        {"text":"squand","graphemes":["s","qu","a-o","n","d"]}
+      ]
+    },
+    {
+      "id": "w9-u05",
+      "title": "y in the middle",
+      "focus": ["y-ih"],
+      "rule": "In the middle of a word, y often sounds like the i in sit: gym, myth.",
+      "games": ["build-a-word","word-fishing"],
+      "words": [
+        {"text":"gym","graphemes":["g-j","y-ih","m"]},
+        {"text":"myth","graphemes":["m","y-ih","th"]},
+        {"text":"crypt","graphemes":["c","r","y-ih","p","t"]},
+        {"text":"lynx","graphemes":["l","y-ih","n-ng","x"]},
+        {"text":"system","graphemes":["s","y-ih","s","t","e","m"]},
+        {"text":"symbol","graphemes":["s","y-ih","m","b","o","l"]},
+        {"text":"mystery","graphemes":["m","y-ih","s","t","er","y-ee"]},
+        {"text":"pyramid","graphemes":["p","y-ih","r","a-schwa","m","i","d"]},
+        {"text":"syrup","graphemes":["s","y-ih","r","u","p"]}
+      ],
+      "nonsense": [
+        {"text":"zym","graphemes":["z","y-ih","m"]},
+        {"text":"byth","graphemes":["b","y-ih","th"]},
+        {"text":"glynt","graphemes":["g","l","y-ih","n","t"]},
+        {"text":"prysk","graphemes":["p","r","y-ih","s","k"]}
+      ]
+    },
+    {
+      "id": "w9-u06",
+      "title": "ough and augh",
+      "focus": ["ough-aw","augh-aw"],
+      "rule": "Before t, ough and augh sound like the aw in saw: bought, caught.",
+      "games": ["sorting-baskets","word-fishing"],
+      "words": [
+        {"text":"bought","graphemes":["b","ough-aw","t"]},
+        {"text":"brought","graphemes":["b","r","ough-aw","t"]},
+        {"text":"thought","graphemes":["th","ough-aw","t"]},
+        {"text":"fought","graphemes":["f","ough-aw","t"]},
+        {"text":"ought","graphemes":["ough-aw","t"]},
+        {"text":"sought","graphemes":["s","ough-aw","t"]},
+        {"text":"caught","graphemes":["c","augh-aw","t"]},
+        {"text":"taught","graphemes":["t","augh-aw","t"]},
+        {"text":"daughter","graphemes":["d","augh-aw","t","er"]},
+        {"text":"naughty","graphemes":["n","augh-aw","t","y-ee"]}
+      ],
+      "nonsense": [
+        {"text":"zought","graphemes":["z","ough-aw","t"]},
+        {"text":"plought","graphemes":["p","l","ough-aw","t"]},
+        {"text":"vaught","graphemes":["v","augh-aw","t"]},
+        {"text":"jaughter","graphemes":["j","augh-aw","t","er"]}
+      ]
+    },
+    {
+      "id": "w9-u07",
+      "title": "Sleepy t and sleepy n",
+      "focus": ["st-s","mn"],
+      "rule": "The t in whistle is quiet, and so is the n in autumn.",
+      "games": ["sorting-baskets","syllable-chop"],
+      "words": [
+        {"text":"whistle","graphemes":["wh","i","st-s","le"],"syllables":["whis","tle"]},
+        {"text":"thistle","graphemes":["th","i","st-s","le"],"syllables":["this","tle"]},
+        {"text":"hustle","graphemes":["h","u","st-s","le"],"syllables":["hus","tle"]},
+        {"text":"rustle","graphemes":["r","u","st-s","le"],"syllables":["rus","tle"]},
+        {"text":"listen","graphemes":["l","i","st-s","e","n"],"syllables":["lis","ten"]},
+        {"text":"wrestle","graphemes":["wr","e","st-s","le"],"syllables":["wres","tle"]},
+        {"text":"autumn","graphemes":["au","t","u","mn"],"syllables":["au","tumn"]},
+        {"text":"column","graphemes":["c","o","l","u","mn"],"syllables":["col","umn"]},
+        {"text":"solemn","graphemes":["s","o","l","e","mn"],"syllables":["sol","emn"]},
+        {"text":"hymn","graphemes":["h","y-ih","mn"]}
+      ]
+    },
+    {
+      "id": "w9-u08",
+      "title": "ture",
+      "focus": ["ture"],
+      "rule": "At the end of a word, ture sounds like the end of catcher: picture.",
+      "games": ["syllable-chop","word-fishing"],
+      "words": [
+        {"text":"picture","graphemes":["p","i","c","ture"],"syllables":["pic","ture"]},
+        {"text":"nature","graphemes":["n","a-open","ture"],"syllables":["na","ture"]},
+        {"text":"mixture","graphemes":["m","i","x","ture"],"syllables":["mix","ture"]},
+        {"text":"capture","graphemes":["c","a","p","ture"],"syllables":["cap","ture"]},
+        {"text":"texture","graphemes":["t","e","x","ture"],"syllables":["tex","ture"]},
+        {"text":"fracture","graphemes":["f","r","a","c","ture"],"syllables":["frac","ture"]},
+        {"text":"vulture","graphemes":["v","u","l","ture"],"syllables":["vul","ture"]},
+        {"text":"sculpture","graphemes":["s","c","u","l","p","ture"],"syllables":["sculp","ture"]},
+        {"text":"adventure","graphemes":["a","d","v","e","n","ture"],"syllables":["ad","ven","ture"]}
+      ],
+      "nonsense": [
+        {"text":"zicture","graphemes":["z","i","c","ture"]},
+        {"text":"plature","graphemes":["p","l","a-open","ture"]},
+        {"text":"bexture","graphemes":["b","e","x","ture"]},
+        {"text":"fepture","graphemes":["f","e","p","ture"]}
+      ]
+    },
+    {
+      "id": "w9-u09",
+      "title": "tion and ssion",
+      "focus": ["tion","ssion"],
+      "rule": "The endings tion and ssion both sound like shun: action, mission.",
+      "games": ["sorting-baskets","syllable-chop"],
+      "words": [
+        {"text":"action","graphemes":["a","c","tion"],"syllables":["ac","tion"]},
+        {"text":"station","graphemes":["s","t","a-open","tion"],"syllables":["sta","tion"]},
+        {"text":"nation","graphemes":["n","a-open","tion"],"syllables":["na","tion"]},
+        {"text":"motion","graphemes":["m","o-open","tion"],"syllables":["mo","tion"]},
+        {"text":"lotion","graphemes":["l","o-open","tion"],"syllables":["lo","tion"]},
+        {"text":"fraction","graphemes":["f","r","a","c","tion"],"syllables":["frac","tion"]},
+        {"text":"section","graphemes":["s","e","c","tion"],"syllables":["sec","tion"]},
+        {"text":"mission","graphemes":["m","i","ssion"],"syllables":["mis","sion"]},
+        {"text":"session","graphemes":["s","e","ssion"],"syllables":["ses","sion"]},
+        {"text":"passion","graphemes":["p","a","ssion"],"syllables":["pas","sion"]},
+        {"text":"permission","graphemes":["p","er","m","i","ssion"],"syllables":["per","mis","sion"]}
+      ]
+    },
+    {
+      "id": "w9-u10",
+      "title": "ous",
+      "focus": ["ous"],
+      "rule": "The ending ous sounds like us. It makes describing words: famous.",
+      "games": ["syllable-chop","word-fishing"],
+      "words": [
+        {"text":"famous","graphemes":["f","a-open","m","ous"],"syllables":["fa","mous"]},
+        {"text":"nervous","graphemes":["n","er","v","ous"],"syllables":["ner","vous"]},
+        {"text":"enormous","graphemes":["e","n","or","m","ous"],"syllables":["e","nor","mous"]},
+        {"text":"jealous","graphemes":["j","ea-eh","l","ous"],"syllables":["jeal","ous"]},
+        {"text":"generous","graphemes":["g-j","e","n","er","ous"],"syllables":["gen","er","ous"]},
+        {"text":"dangerous","graphemes":["d","a-open","n","g-j","er","ous"],"syllables":["dan","ger","ous"]},
+        {"text":"monstrous","graphemes":["m","o","n","s","t","r","ous"],"syllables":["mon","strous"]},
+        {"text":"thunderous","graphemes":["th","u","n","d","er","ous"],"syllables":["thun","der","ous"]}
+      ],
+      "nonsense": [
+        {"text":"zamous","graphemes":["z","a-open","m","ous"]},
+        {"text":"plervous","graphemes":["p","l","er","v","ous"]},
+        {"text":"drellous","graphemes":["d","r","e","ll","ous"]},
+        {"text":"vormous","graphemes":["v","or","m","ous"]}
+      ]
+    },
+    {
+      "id": "w9-u11",
+      "title": "able",
+      "focus": ["suf-able"],
+      "rule": "Add able to say that something can be done: fix, fixable.",
+      "games": ["magic-wand","word-fishing"],
+      "words": [
+        {"text":"fixable","graphemes":["f","i","x","suf-able"],"from":"fix","wand":"able"},
+        {"text":"readable","graphemes":["r","ea","d","suf-able"],"from":"read","wand":"able"},
+        {"text":"washable","graphemes":["w","a-o","sh","suf-able"],"from":"wash","wand":"able"},
+        {"text":"teachable","graphemes":["t","ea","ch","suf-able"],"from":"teach","wand":"able"},
+        {"text":"printable","graphemes":["p","r","i","n","t","suf-able"],"from":"print","wand":"able"},
+        {"text":"enjoyable","graphemes":["e","n","j","oy","suf-able"],"from":"enjoy","wand":"able"},
+        {"text":"drinkable","graphemes":["d","r","i","n-ng","k","suf-able"],"from":"drink","wand":"able"},
+        {"text":"reachable","graphemes":["r","ea","ch","suf-able"],"from":"reach","wand":"able"}
+      ],
+      "nonsense": [
+        {"text":"zeemable","graphemes":["z","ee","m","suf-able"]},
+        {"text":"plinkable","graphemes":["p","l","i","n-ng","k","suf-able"]},
+        {"text":"voatable","graphemes":["v","oa","t","suf-able"]},
+        {"text":"gruckable","graphemes":["g","r","u","ck","suf-able"]}
+      ]
+    },
+    {
+      "id": "w9-u12",
+      "title": "Peaks review",
+      "focus": ["tion","ture","ous"],
+      "rule": "Look for the ending first, then read the rest.",
+      "games": ["sentence-train","syllable-chop"],
+      "words": [
+        {"text":"invention","graphemes":["i","n","v","e","n","tion"],"syllables":["in","ven","tion"]},
+        {"text":"direction","graphemes":["d","i","r","e","c","tion"],"syllables":["di","rec","tion"]},
+        {"text":"collection","graphemes":["c","o","ll","e","c","tion"],"syllables":["col","lec","tion"]},
+        {"text":"furniture","graphemes":["f","ur","n","i","ture"],"syllables":["fur","ni","ture"]},
+        {"text":"creature","graphemes":["c","r","ea","ture"],"syllables":["crea","ture"]},
+        {"text":"wondrous","graphemes":["w","o-uh","n","d","r","ous"],"syllables":["won","drous"]},
+        {"text":"poisonous","graphemes":["p","oi","s-z","o","n","ous"],"syllables":["poi","son","ous"]},
+        {"text":"puncture","graphemes":["p","u","n-ng","c","ture"],"syllables":["punc","ture"]},
+        {"text":"moisture","graphemes":["m","oi","s","ture"],"syllables":["mois","ture"]},
+        {"text":"caption","graphemes":["c","a","p","tion"],"syllables":["cap","tion"]}
+      ],
+      "sentences": [
+        {"text":"The famous vulture sat above the station.","gap":2,"distractors":["slowly","caught"]},
+        {"text":"A wasp is on the picture.","gap":5,"distractors":["early","brought"]},
+        {"text":"My mother took the apple to school.","gap":1,"distractors":["nervous","thought"]},
+        {"text":"The swan is enormous.","gap":3,"distractors":["creature","fought"]},
+        {"text":"My brother caught a cold.","gap":2,"distractors":["station","famous"]},
+        {"text":"We heard a creature in the swamp.","gap":6,"distractors":["gladly","taught"]}
+      ]
+    }
+  ],
+  "storybook": {
+    "title": "The Whistle on the Hill",
+    "pages": [
+      {
+        "text": "My brother and I want adventure.",
+        "picture": "⛺"
+      },
+      {
+        "text": "We climb a wild hill.",
+        "picture": "🪨"
+      },
+      {
+        "text": "Listen! We heard a whistle.",
+        "picture": "👂"
+      },
+      {
+        "text": "Was it a dangerous creature?",
+        "picture": "🤔"
+      },
+      {
+        "text": "No! It was a small bird on a thistle.",
+        "picture": "🐦"
+      },
+      {
+        "text": "I took a picture.",
+        "picture": "📱"
+      },
+      {
+        "text": "The world is a wild and enormous place.",
+        "picture": "🌍"
+      },
+      {
+        "text": "I love a good mystery!",
+        "picture": "😊"
+      }
+    ]
+  }
+}

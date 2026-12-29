@@ -4,7 +4,7 @@ import { DEFAULT_LANGUAGE, type Accent, type Language } from '@phonix/core';
 import raw from '../public/audio/clips.json';
 
 const ClipSchema = z.object({
-  file: z.string().regex(/^(us|uk|[a-z]{2,3}-[a-z0-9]{2,8})\/[a-z0-9.\-]+\.m4a$/),
+  file: z.string().regex(/^(us|uk|[a-z]{2,3}-[a-z0-9]{2,8})\/[a-z0-9.-]+\.m4a$/),
   status: z.enum(['draft', 'studio']),
   /** Who made the clip: "elevenlabs-draft" (spoken by ElevenLabs) or "elevenlabs-cut" (a phoneme cut from an ElevenLabs word clip). */
   source: z.string().regex(/^[a-z0-9-]+$/).optional(),

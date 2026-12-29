@@ -44,7 +44,7 @@ export const ListenSchema = z
 
 export const UnitSchema = z
   .object({
-    id: z.string().regex(/^w[0-8]-u\d{2}$/),
+    id: z.string().regex(/^w[0-9]-u\d{2}$/),
     title: z.string().min(2).max(40),
     focus: z.array(z.string().min(1)),
     rule: z.string().min(4).max(120).optional(),
@@ -72,7 +72,7 @@ export const StorybookSchema = z
 
 export const WorldSchema = z
   .object({
-    id: z.number().int().min(0).max(8),
+    id: z.number().int().min(0).max(9),
     slug: z.string().regex(/^[a-z-]+$/),
     title: z.string().min(2).max(40),
     level: z.enum(LEVELS),

@@ -19,6 +19,9 @@ const ROWS: readonly AffixMeaning[] = [
   { affix: 'suf-est', before: 'instruction.meaning-the-most', takes: ['adjective'] },
   { affix: 'suf-ly', before: 'instruction.meaning-in-a', after: 'instruction.meaning-way', takes: ['adjective'] },
   { affix: 'suf-ful', before: 'instruction.meaning-full-of', takes: ['noun'] },
+  { affix: 'suf-ness', before: 'instruction.meaning-being', takes: ['adjective'] },
+  { affix: 'suf-er-who', before: 'instruction.meaning-someone-who-can', takes: ['verb'], withBase: true },
+  { affix: 'mis', after: 'instruction.meaning-the-wrong-way', takes: ['verb'], withBase: true },
   { affix: 'suf-less', before: 'instruction.meaning-without', takes: ['noun'] },
 ];
 

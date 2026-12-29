@@ -244,6 +244,155 @@
         { "text": "jing", "graphemes": ["j", "i", "ng"] }
       ],
       "games": ["build-a-word", "word-fishing"]
+    },
+    {
+      "id": "w3-u10",
+      "title": "wh",
+      "focus": ["wh"],
+      "rule": "The letters w and h work together at the start of when.",
+      "games": ["sound-pop","word-fishing"],
+      "words": [
+        {"text":"when","graphemes":["wh","e","n"]},
+        {"text":"whip","graphemes":["wh","i","p"]},
+        {"text":"which","graphemes":["wh","i","ch"]},
+        {"text":"whisk","graphemes":["wh","i","s","k"]},
+        {"text":"whack","graphemes":["wh","a","ck"]},
+        {"text":"whiff","graphemes":["wh","i","ff"]},
+        {"text":"whizz","graphemes":["wh","i","zz"]},
+        {"text":"wham","graphemes":["wh","a","m"]},
+        {"text":"whim","graphemes":["wh","i","m"]}
+      ],
+      "nonsense": [
+        {"text":"whep","graphemes":["wh","e","p"]},
+        {"text":"whog","graphemes":["wh","o","g"]},
+        {"text":"whab","graphemes":["wh","a","b"]},
+        {"text":"whud","graphemes":["wh","u","d"]},
+        {"text":"whost","graphemes":["wh","o","s","t"]}
+      ]
+    },
+    {
+      "id": "w3-u11",
+      "title": "n before k",
+      "focus": ["n-ng","k"],
+      "rule": "Before k, the letter n hums at the back of your mouth: pink, bank.",
+      "games": ["rhyme-pond","word-fishing"],
+      "words": [
+        {"text":"pink","graphemes":["p","i","n-ng","k"]},
+        {"text":"sink","graphemes":["s","i","n-ng","k"]},
+        {"text":"wink","graphemes":["w","i","n-ng","k"]},
+        {"text":"drink","graphemes":["d","r","i","n-ng","k"]},
+        {"text":"bank","graphemes":["b","a","n-ng","k"]},
+        {"text":"tank","graphemes":["t","a","n-ng","k"]},
+        {"text":"thank","graphemes":["th","a","n-ng","k"]},
+        {"text":"junk","graphemes":["j","u","n-ng","k"]},
+        {"text":"skunk","graphemes":["s","k","u","n-ng","k"]},
+        {"text":"trunk","graphemes":["t","r","u","n-ng","k"]}
+      ],
+      "nonsense": [
+        {"text":"zink","graphemes":["z","i","n-ng","k"]},
+        {"text":"vank","graphemes":["v","a","n-ng","k"]},
+        {"text":"quonk","graphemes":["qu","o","n-ng","k"]},
+        {"text":"menk","graphemes":["m","e","n-ng","k"]},
+        {"text":"fronk","graphemes":["f","r","o","n-ng","k"]}
+      ]
+    },
+    {
+      "id": "w3-u12",
+      "title": "Blends with l",
+      "focus": ["l"],
+      "rule": "Say both sounds, close together: f, l, flap.",
+      "games": ["stepping-stones","rhyme-pond"],
+      "words": [
+        {"text":"flap","graphemes":["f","l","a","p"]},
+        {"text":"clip","graphemes":["c","l","i","p"]},
+        {"text":"slip","graphemes":["s","l","i","p"]},
+        {"text":"flop","graphemes":["f","l","o","p"]},
+        {"text":"plop","graphemes":["p","l","o","p"]},
+        {"text":"clam","graphemes":["c","l","a","m"]},
+        {"text":"slam","graphemes":["s","l","a","m"]},
+        {"text":"plan","graphemes":["p","l","a","n"]},
+        {"text":"plug","graphemes":["p","l","u","g"]},
+        {"text":"glad","graphemes":["g","l","a","d"]},
+        {"text":"plus","graphemes":["p","l","u","s"]},
+        {"text":"blot","graphemes":["b","l","o","t"]},
+        {"text":"slot","graphemes":["s","l","o","t"]}
+      ]
+    },
+    {
+      "id": "w3-u13",
+      "title": "Blends with r",
+      "focus": ["r"],
+      "rule": "Say both sounds, close together: g, r, grin.",
+      "games": ["stepping-stones","rhyme-pond"],
+      "words": [
+        {"text":"grin","graphemes":["g","r","i","n"]},
+        {"text":"drip","graphemes":["d","r","i","p"]},
+        {"text":"grip","graphemes":["g","r","i","p"]},
+        {"text":"crack","graphemes":["c","r","a","ck"]},
+        {"text":"track","graphemes":["t","r","a","ck"]},
+        {"text":"trap","graphemes":["t","r","a","p"]},
+        {"text":"drop","graphemes":["d","r","o","p"]},
+        {"text":"crop","graphemes":["c","r","o","p"]},
+        {"text":"press","graphemes":["p","r","e","ss"]},
+        {"text":"frost","graphemes":["f","r","o","s","t"]},
+        {"text":"crust","graphemes":["c","r","u","s","t"]},
+        {"text":"trust","graphemes":["t","r","u","s","t"]}
+      ]
+    },
+    {
+      "id": "w3-u14",
+      "title": "Blends with s",
+      "focus": ["s"],
+      "rule": "Say both sounds, close together: s, p, spot.",
+      "games": ["stepping-stones","word-fishing"],
+      "words": [
+        {"text":"spot","graphemes":["s","p","o","t"]},
+        {"text":"spin","graphemes":["s","p","i","n"]},
+        {"text":"spell","graphemes":["s","p","e","ll"]},
+        {"text":"stamp","graphemes":["s","t","a","m","p"]},
+        {"text":"stem","graphemes":["s","t","e","m"]},
+        {"text":"smell","graphemes":["s","m","e","ll"]},
+        {"text":"snip","graphemes":["s","n","i","p"]},
+        {"text":"snack","graphemes":["s","n","a","ck"]},
+        {"text":"scan","graphemes":["s","c","a","n"]},
+        {"text":"skid","graphemes":["s","k","i","d"]},
+        {"text":"twist","graphemes":["t","w","i","s","t"]},
+        {"text":"spend","graphemes":["s","p","e","n","d"]}
+      ],
+      "nonsense": [
+        {"text":"snep","graphemes":["s","n","e","p"]},
+        {"text":"stob","graphemes":["s","t","o","b"]},
+        {"text":"spag","graphemes":["s","p","a","g"]},
+        {"text":"smid","graphemes":["s","m","i","d"]},
+        {"text":"skeb","graphemes":["s","k","e","b"]}
+      ]
+    },
+    {
+      "id": "w3-u15",
+      "title": "Three together",
+      "focus": ["s"],
+      "rule": "Three letters can blend at the start: s, t, r, strap.",
+      "games": ["stepping-stones","word-fishing"],
+      "words": [
+        {"text":"split","graphemes":["s","p","l","i","t"]},
+        {"text":"splash","graphemes":["s","p","l","a","sh"]},
+        {"text":"strap","graphemes":["s","t","r","a","p"]},
+        {"text":"strip","graphemes":["s","t","r","i","p"]},
+        {"text":"string","graphemes":["s","t","r","i","ng"]},
+        {"text":"strong","graphemes":["s","t","r","o","ng"]},
+        {"text":"scrub","graphemes":["s","c","r","u","b"]},
+        {"text":"scrap","graphemes":["s","c","r","a","p"]},
+        {"text":"spring","graphemes":["s","p","r","i","ng"]},
+        {"text":"sprint","graphemes":["s","p","r","i","n","t"]},
+        {"text":"script","graphemes":["s","c","r","i","p","t"]}
+      ],
+      "nonsense": [
+        {"text":"splom","graphemes":["s","p","l","o","m"]},
+        {"text":"strub","graphemes":["s","t","r","u","b"]},
+        {"text":"scrig","graphemes":["s","c","r","i","g"]},
+        {"text":"sprock","graphemes":["s","p","r","o","ck"]},
+        {"text":"strelt","graphemes":["s","t","r","e","l","t"]}
+      ]
     }
   ],
   "storybook": {

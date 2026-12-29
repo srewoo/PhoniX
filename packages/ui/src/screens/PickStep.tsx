@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { wordAudioKey, type Level, type PickRound } from '@phonix/core';
 import type { AudioPort } from '../audio/types';
 import type { Mark } from '../components/OptionGrid';
-import { GRAPHEMES, heartShown } from '@phonix/content';
+import { heartShown } from '@phonix/content';
 import { GameShell } from '../components/GameShell';
 import { OptionGrid } from '../components/OptionGrid';
 import { Picture } from '../components/Picture';

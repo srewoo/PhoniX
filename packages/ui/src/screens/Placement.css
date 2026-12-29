@@ -1,1 +1,1 @@
-.placement__word { font-size: 3rem; font-weight: 700; letter-spacing: 0.08em; margin: var(--space-2) 0; }
+.placement__word { font-size: var(--text-picture); font-weight: 700; letter-spacing: 0.08em; margin: var(--space-2) 0; }

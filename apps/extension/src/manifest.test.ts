@@ -13,6 +13,10 @@ describe('extension manifest', () => {
     expect(manifest.action.default_title).toBe('PhoniX');
     expect(manifest.background.service_worker).toBe('sw.js');
   });
+  it('adds a shortcut and an address bar keyword, neither of which needs a permission', () => {
+    expect(manifest.commands).toHaveProperty('_execute_action');
+    expect(manifest.omnibox.keyword).toBe('phonix');
+  });
   it('locks down the extension page CSP with default-src self (spec section 11)', () => {
     const directives = manifest.content_security_policy.extension_pages.split(';').map((d) => d.trim());
     expect(directives[0]).toBe("default-src 'self'");

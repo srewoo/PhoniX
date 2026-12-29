@@ -14,6 +14,8 @@ export const HouseholdSchema = z.object({
   sfxVolume: z.number().min(0).max(1),
   /** Teaching language. Only 'en' has content today; absent = 'en' (saves made before languages existed). */
   language: z.enum(LANGUAGE_IDS).optional(),
+  /** Day a grown-up last saved a backup file. Absent = never. */
+  lastBackupOn: isoDay.optional(),
 }).strict();
 
 export const ProfileSchema = z.object({
@@ -38,6 +40,8 @@ export const ProfileSchema = z.object({
    * turns it on per explorer. Absent = off.
    */
   micCheck: z.boolean().optional(),
+  /** Lesson a grown-up picked for this explorer to play next. Cleared once it is played. Absent = follow the map. */
+  assignedUnit: z.string().max(20).optional(),
 }).strict();
 
 const SrsItemSchema = z.object({

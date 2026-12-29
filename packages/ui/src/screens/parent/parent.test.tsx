@@ -44,9 +44,9 @@ describe('ParentArea', () => {
     expect(screen.getByRole('tab', { name: /settings/i })).toHaveAttribute('tabindex', '-1');
     progress.focus();
     await user.keyboard('{ArrowRight}');
-    const settings = screen.getByRole('tab', { name: /settings/i });
-    expect(settings).toHaveAttribute('aria-selected', 'true');
-    expect(settings).toHaveFocus();
+    const second = screen.getByRole('tab', { name: 'Class' });
+    expect(second).toHaveAttribute('aria-selected', 'true');
+    expect(second).toHaveFocus();
     await user.keyboard('{End}');
     expect(screen.getByRole('tab', { name: /diagnostics/i })).toHaveFocus();
     await user.keyboard('{ArrowRight}');

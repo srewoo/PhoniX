@@ -31,3 +31,4 @@ export * from './progress/memoryBoard';
 export * from './learning/challenge';
 export * from './progress/practise';
 export { BACKUP_MAX_BYTES, BACKUP_MAX_PROFILES, checkBackup } from './progress/backup';
+export { mergeProgress } from './progress/merge';

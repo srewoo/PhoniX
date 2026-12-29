@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allUnits, chunkGraphemeIds, wordChunks, wordGraphemes, wordSyllables } from './index';
+import { allUnits, chunkGraphemeIds, GRAPHEMES, wordChunks, wordGraphemes, wordSyllables } from './index';
 
 const g = (word: string): readonly string[] => wordGraphemes(word) as readonly string[];
 const texts = (word: string) => wordChunks(word)?.map((c) => c.join(','));
@@ -33,12 +33,22 @@ describe('chunkGraphemeIds', () => {
 });
 
 describe('wordChunks on the curriculum', () => {
-  it('every compound or syllable word chunks into its stored parts, except doubled-letter splits (kit|ten cuts the tt grapheme)', () => {
-    const doubled = ['kitten', 'muffin', 'tennis', 'rabbit', 'puppet', 'tunnel', 'ladder'];
-    for (const t of doubled) expect(wordChunks(t), t).toBeUndefined();
-    const withSyl = allUnits().flatMap((r) => r.unit.words).filter((w) => w.syllables && !doubled.includes(w.text));
-    expect(withSyl.length).toBeGreaterThan(5);
-    for (const w of withSyl) {
+  /** True when some syllable ends inside a grapheme (kit|ten cuts tt, whis|tle cuts the st of a sleepy t). */
+  const cutsAGrapheme = (graphemes: readonly string[], syllables: readonly string[]): boolean => {
+    const ends = new Set<number>();
+    let at = 0;
+    for (const id of graphemes) ends.add(at += (GRAPHEMES.get(id)?.display ?? '').replace('_', '').length);
+    let end = 0;
+    return syllables.some((s) => !ends.has(end += s.length));
+  };
+  it('every word with stored syllables chunks into them, except short words and splits that would cut a grapheme', () => {
+    const withSyl = allUnits().flatMap((r) => r.unit.words).filter((w) => w.syllables);
+    const whole = withSyl.filter((w) => w.graphemes.length < 4 || cutsAGrapheme(w.graphemes, w.syllables ?? []));
+    for (const t of ['kitten', 'rabbit', 'whistle', 'mission', 'subway']) expect(whole.map((w) => w.text)).toContain(t);
+    for (const w of whole) expect(wordChunks(w.text), w.text).toBeUndefined();
+    const split = withSyl.filter((w) => !whole.includes(w));
+    expect(split.length).toBeGreaterThan(50);
+    for (const w of split) {
       const chunks = wordChunks(w.text);
       expect(chunks, w.text).toBeDefined();
       expect(chunks?.flat(), w.text).toEqual(w.graphemes);

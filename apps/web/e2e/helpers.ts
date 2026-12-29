@@ -164,6 +164,6 @@ export async function isMastered(page: Page, unitId: string): Promise<boolean> {
     const profiles = (await get('profiles'))?.value as { id: string }[];
     const progress = (await get(`progress:${profiles[0]?.id ?? ''}`))?.value as { unitResults: Record<string, { masteredOn: string | null }> };
     db.close();
-    return progress.unitResults[id]?.masteredOn != null;
+    return typeof progress.unitResults[id]?.masteredOn === 'string';
   }, unitId);
 }

@@ -1,8 +1,10 @@
 {
   "manifest_version": 3,
   "name": "PhoniX",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Gentle phonics adventures for children aged 4 to 12. Works offline. No accounts, no ads.",
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+P" } } },
+  "omnibox": { "keyword": "phonix" },
   "action": { "default_title": "PhoniX" },
   "background": { "service_worker": "sw.js", "type": "module" },
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },

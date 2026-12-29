@@ -9,7 +9,7 @@
   background: var(--butter);
   color: var(--cocoa);
   border-radius: var(--radius-card);
-  font-size: 1rem;
+  font-size: var(--text-small);
 }
 .storage-notice p { margin: 0; flex: 1 1 18rem; }
 .storage-notice__who { font-weight: 700; }

@@ -8,6 +8,11 @@
   border-radius: var(--radius-control); background: #fff; border: 3px solid transparent; cursor: pointer; text-transform: capitalize; }
 .chip--wide { width: 100%; text-transform: none; }
 .chip--on { border-color: var(--cocoa); background: var(--butter); }
+/* The owl cards: solid and softly lifted. The chosen one is paler than a plain chip, so the butter owl still stands out on it. */
+.owl-pick { padding: var(--space-3) var(--space-4); gap: var(--space-3); border-radius: var(--radius-card); box-shadow: 0 4px 16px rgb(126 75 66 / 0.1); }
+.owl-pick .owl { flex: none; }
+.owl-pick.chip--on { background: color-mix(in srgb, var(--butter) 40%, #fff); }
+@media (max-width: 480px) { .owl-pick { flex-direction: column; text-align: center; gap: var(--space-1); } }
 .chip:has(input:focus-visible) { outline: 4px solid var(--focus); outline-offset: 3px; }
 .onboarding__name { display: grid; gap: var(--space-2); width: 100%; }
 .onboarding__name input { min-height: var(--tap-min); border-radius: var(--radius-control); border: 2px solid var(--cocoa); padding: 0 var(--space-4); font: inherit; }

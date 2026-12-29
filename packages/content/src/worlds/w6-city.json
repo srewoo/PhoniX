@@ -1392,6 +1392,159 @@
         "sorting-baskets",
         "sentence-train"
       ]
+    },
+    {
+      "id": "w6-u11",
+      "title": "all",
+      "focus": ["a-aw"],
+      "rule": "Before l, the letter a often sounds like the start of awful: ball, small.",
+      "games": ["sound-pop","word-fishing"],
+      "words": [
+        {"text":"all","graphemes":["a-aw","ll"]},
+        {"text":"ball","graphemes":["b","a-aw","ll"]},
+        {"text":"call","graphemes":["c","a-aw","ll"]},
+        {"text":"fall","graphemes":["f","a-aw","ll"]},
+        {"text":"tall","graphemes":["t","a-aw","ll"]},
+        {"text":"wall","graphemes":["w","a-aw","ll"]},
+        {"text":"hall","graphemes":["h","a-aw","ll"]},
+        {"text":"small","graphemes":["s","m","a-aw","ll"]},
+        {"text":"stall","graphemes":["s","t","a-aw","ll"]},
+        {"text":"bald","graphemes":["b","a-aw","l","d"]},
+        {"text":"almost","graphemes":["a-aw","l","m","o-open","s","t"]}
+      ],
+      "nonsense": [
+        {"text":"zall","graphemes":["z","a-aw","ll"]},
+        {"text":"vall","graphemes":["v","a-aw","ll"]},
+        {"text":"snall","graphemes":["s","n","a-aw","ll"]},
+        {"text":"pralt","graphemes":["p","r","a-aw","l","t"]},
+        {"text":"dalt","graphemes":["d","a-aw","l","t"]}
+      ]
+    },
+    {
+      "id": "w6-u12",
+      "title": "Quiet b and quiet g",
+      "focus": ["mb","gn"],
+      "rule": "The b in lamb and the g in gnat are quiet. Say the other letter.",
+      "games": ["sorting-baskets","word-fishing"],
+      "words": [
+        {"text":"lamb","graphemes":["l","a","mb"]},
+        {"text":"limb","graphemes":["l","i","mb"]},
+        {"text":"thumb","graphemes":["th","u","mb"]},
+        {"text":"crumb","graphemes":["c","r","u","mb"]},
+        {"text":"numb","graphemes":["n","u","mb"]},
+        {"text":"comb","graphemes":["c","o-open","mb"]},
+        {"text":"climb","graphemes":["c","l","i-open","mb"]},
+        {"text":"gnat","graphemes":["gn","a","t"]},
+        {"text":"gnash","graphemes":["gn","a","sh"]},
+        {"text":"gnaw","graphemes":["gn","aw"]},
+        {"text":"gnome","graphemes":["gn","o_e","m"]},
+        {"text":"sign","graphemes":["s","i-open","gn"]}
+      ],
+      "nonsense": [
+        {"text":"zumb","graphemes":["z","u","mb"]},
+        {"text":"famb","graphemes":["f","a","mb"]},
+        {"text":"gnop","graphemes":["gn","o","p"]},
+        {"text":"gnib","graphemes":["gn","i","b"]},
+        {"text":"shomb","graphemes":["sh","o","mb"]}
+      ]
+    },
+    {
+      "id": "w6-u13",
+      "title": "ea in bread",
+      "focus": ["ea-eh"],
+      "rule": "Sometimes ea is short, like the e in bed: bread, head.",
+      "games": ["sound-pop","word-fishing"],
+      "words": [
+        {"text":"bread","graphemes":["b","r","ea-eh","d"]},
+        {"text":"head","graphemes":["h","ea-eh","d"]},
+        {"text":"thread","graphemes":["th","r","ea-eh","d"]},
+        {"text":"spread","graphemes":["s","p","r","ea-eh","d"]},
+        {"text":"breath","graphemes":["b","r","ea-eh","th"]},
+        {"text":"sweat","graphemes":["s","w","ea-eh","t"]},
+        {"text":"health","graphemes":["h","ea-eh","l","th"]},
+        {"text":"deaf","graphemes":["d","ea-eh","f"]},
+        {"text":"instead","graphemes":["i","n","s","t","ea-eh","d"]},
+        {"text":"ready","graphemes":["r","ea-eh","d","y-ee"]},
+        {"text":"heavy","graphemes":["h","ea-eh","v","y-ee"]}
+      ],
+      "nonsense": [
+        {"text":"gread","graphemes":["g","r","ea-eh","d"]},
+        {"text":"pleath","graphemes":["p","l","ea-eh","th"]},
+        {"text":"zeaf","graphemes":["z","ea-eh","f"]},
+        {"text":"freath","graphemes":["f","r","ea-eh","th"]},
+        {"text":"vealth","graphemes":["v","ea-eh","l","th"]}
+      ]
+    },
+    {
+      "id": "w6-u14",
+      "title": "kind and cold",
+      "focus": ["i-open","o-open"],
+      "rule": "Before two consonants, i and o can say their names: kind, cold.",
+      "games": ["sorting-baskets","build-a-word"],
+      "words": [
+        {"text":"kind","graphemes":["k","i-open","n","d"]},
+        {"text":"find","graphemes":["f","i-open","n","d"]},
+        {"text":"mind","graphemes":["m","i-open","n","d"]},
+        {"text":"blind","graphemes":["b","l","i-open","n","d"]},
+        {"text":"wild","graphemes":["w","i-open","l","d"]},
+        {"text":"child","graphemes":["ch","i-open","l","d"]},
+        {"text":"old","graphemes":["o-open","l","d"]},
+        {"text":"cold","graphemes":["c","o-open","l","d"]},
+        {"text":"gold","graphemes":["g","o-open","l","d"]},
+        {"text":"hold","graphemes":["h","o-open","l","d"]},
+        {"text":"told","graphemes":["t","o-open","l","d"]},
+        {"text":"most","graphemes":["m","o-open","s","t"]},
+        {"text":"post","graphemes":["p","o-open","s","t"]}
+      ]
+    },
+    {
+      "id": "w6-u15",
+      "title": "s that buzzes",
+      "focus": ["s-z"],
+      "rule": "The letter s can buzz like the z in zip: his, rose.",
+      "games": ["sound-pop","build-a-word"],
+      "words": [
+        {"text":"as","graphemes":["a","s-z"]},
+        {"text":"has","graphemes":["h","a","s-z"]},
+        {"text":"his","graphemes":["h","i","s-z"]},
+        {"text":"nose","graphemes":["n","o_e","s-z"]},
+        {"text":"rose","graphemes":["r","o_e","s-z"]},
+        {"text":"hose","graphemes":["h","o_e","s-z"]},
+        {"text":"those","graphemes":["th-v","o_e","s-z"]},
+        {"text":"these","graphemes":["th-v","e_e","s-z"]},
+        {"text":"wise","graphemes":["w","i_e","s-z"]},
+        {"text":"rise","graphemes":["r","i_e","s-z"]}
+      ]
+    },
+    {
+      "id": "w6-u16",
+      "title": "ce, ge and ve",
+      "focus": ["ce","ge","ve"],
+      "rule": "The e at the end is quiet. It makes c and g soft, and v never ends a word alone.",
+      "games": ["sorting-baskets","word-fishing"],
+      "words": [
+        {"text":"fence","graphemes":["f","e","n","ce"]},
+        {"text":"prince","graphemes":["p","r","i","n","ce"]},
+        {"text":"since","graphemes":["s","i","n","ce"]},
+        {"text":"mince","graphemes":["m","i","n","ce"]},
+        {"text":"large","graphemes":["l","ar","ge"]},
+        {"text":"hinge","graphemes":["h","i","n","ge"]},
+        {"text":"fringe","graphemes":["f","r","i","n","ge"]},
+        {"text":"charge","graphemes":["ch","ar","ge"]},
+        {"text":"give","graphemes":["g","i","ve"]},
+        {"text":"have","graphemes":["h","a","ve"]},
+        {"text":"twelve","graphemes":["t","w","e","l","ve"]},
+        {"text":"solve","graphemes":["s","o","l","ve"]},
+        {"text":"curve","graphemes":["c","ur","ve"]},
+        {"text":"serve","graphemes":["s","er","ve"]}
+      ],
+      "nonsense": [
+        {"text":"plence","graphemes":["p","l","e","n","ce"]},
+        {"text":"zince","graphemes":["z","i","n","ce"]},
+        {"text":"varge","graphemes":["v","ar","ge"]},
+        {"text":"dringe","graphemes":["d","r","i","n","ge"]},
+        {"text":"telve","graphemes":["t","e","l","ve"]}
+      ]
     }
   ],
   "storybook": {

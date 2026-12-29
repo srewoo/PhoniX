@@ -3,7 +3,7 @@ import { LISTENING_WORLD_ID, type Profile, type ProfileProgress, type World } fr
 /**
  * done: finished and the way on is open. practise: played, but not passed yet, so this is the one thing to play next and the unit
  * after it waits. next: the one to play now (shown as the big button). open: playable but optional (Listening Land for a child
- * who already has World 1 open). locked: opens after the one before (finished and, past the mastery gate, passed).
+ * who already has World 1 open, and lessons added to a world the child has already gone past). locked: opens after the one before (finished and, past the mastery gate, passed).
  */
 export type NodeState = 'done' | 'practise' | 'next' | 'open' | 'locked';
 
@@ -37,7 +37,10 @@ export function nodeStates(worlds: readonly World[], results: ProfileProgress['u
   let listeningWaits = false;
   let nextAssigned = false;
   let lettersWait = false;
-  for (const unit of worlds.flatMap((w) => w.units)) {
+  const units = worlds.flatMap((w) => w.units);
+  // Worlds grow: a lesson added behind a child is offered, but never pulls them back or holds up the lesson they are on.
+  const furthest = units.reduce((last, u, i) => (results[u.id] && !inListening(u.id) ? i : last), -1);
+  for (const [i, unit] of units.entries()) {
     const result = results[unit.id];
     const listening = inListening(unit.id);
     if (result) {
@@ -48,10 +51,21 @@ export function nodeStates(worlds: readonly World[], results: ProfileProgress['u
     } else if (listening) {
       states.set(unit.id, listeningNext || listeningWaits ? 'locked' : gated ? 'next' : 'open');
       listeningNext = true;
+    } else if (i < furthest) {
+      states.set(unit.id, 'open');
     } else if (!nextAssigned && !lettersWait) {
       states.set(unit.id, gated && unit.id.startsWith('w1-') ? 'locked' : 'next');
       nextAssigned = true;
     } else states.set(unit.id, 'locked');
   }
   return states;
+}
+
+/**
+ * The one lesson the map puts first: the child's place on the letters path, or in Listening Land while the letters wait for it.
+ * Null when everything at this level has been played.
+ */
+export function unitToPlay(states: ReadonlyMap<string, NodeState>, gated: boolean): string | null {
+  const now = [...states].filter(([, state]) => state === 'next' || state === 'practise').map(([id]) => id);
+  return now.find((id) => inListening(id) === gated) ?? now[0] ?? null;
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const css = readFileSync(join(__dirname, 'tokens.css'), 'utf8');
@@ -27,9 +27,10 @@ describe('palette contrast (WCAG AA)', () => {
   });
   it('primary button font-size is always large bold text (>= 1.1667rem)', () => {
     const buttonCss = readFileSync(join(__dirname, '../components/Button.css'), 'utf8');
-    const rule = /\.btn--primary\s*\{[^}]*font-size:\s*([\d.]+)rem/.exec(buttonCss);
-    expect(rule?.[1]).toBeDefined();
-    expect(Number(rule?.[1])).toBeGreaterThanOrEqual(1.1667);
+    const step = /\.btn--primary\s*\{[^}]*font-size:\s*var\(--([\w-]+)\)/.exec(buttonCss)?.[1];
+    expect(step).toBeDefined();
+    const size = new RegExp(`--${step}:\\s*([\\d.]+)rem`).exec(css)?.[1];
+    expect(Number(size)).toBeGreaterThanOrEqual(1.1667);
   });
   it('focus ring is visible on cream (>= 3)', () => {
     expect(ratio(token('focus'), token('cream'))).toBeGreaterThanOrEqual(3);
@@ -49,5 +50,15 @@ describe('calm theme palette (WCAG AA)', () => {
   it('never uses pure black and is loaded by the base stylesheet', () => {
     expect(calm).not.toMatch(/#000(000)?\b|\bblack\b/i);
     expect(readFileSync(join(__dirname, 'base.css'), 'utf8')).toContain("@import './calm.css'");
+  });
+});
+
+describe('type scale (DESIGN.md)', () => {
+  it('every text size comes from a token; only the tiny stars inside a map stone are set by hand', () => {
+    const src = join(__dirname, '..');
+    const byHand = readdirSync(src, { recursive: true, encoding: 'utf8' }).filter((file) => file.endsWith('.css'))
+      .flatMap((file) => readFileSync(join(src, file), 'utf8').split('\n').filter((line) => /font-size:\s*[\d.]+(rem|px)/.test(line)).map((line) => `${file}: ${line.trim()}`));
+    expect(byHand).toHaveLength(1);
+    expect(byHand[0]).toContain('.node__stars');
   });
 });

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { Unit } from '@phonix/core';
 import { INSTRUCTIONS } from '@phonix/content';
 import { Owl } from '../components/Owl';
+import { TEACHER } from '../components/OwlItems';
 import { Picture } from '../components/Picture';
 import { useOwlColour } from '../components/owlContext';
 import { SpeakButton } from '../components/SpeakButton';
@@ -34,7 +35,7 @@ export function ListenIntro({ unit }: { readonly unit: Unit }) {
   useEffect(() => { void audio.play(key); }, [audio, key]);
   return (
     <section className="listen-intro" aria-label="The owl explains the game">
-      <Owl colour={owl} mood="happy" size={120} label="Your owl is talking" />
+      <Owl colour={owl} mood="happy" size={144} items={TEACHER} label="Your owl is talking" />
       {level !== 'basic' && <p className="listen-intro__text">{INSTRUCTIONS[key]}</p>}
       <div className="listen-intro__examples">
         {EXAMPLES[kind].map((e) => (

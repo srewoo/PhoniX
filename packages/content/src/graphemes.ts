@@ -27,19 +27,28 @@ const SOUNDS: readonly Row[] = [
   ['tch', 'tch', C, 'ch'], ['dge', 'dge', C, 'j'], ['au', 'au', V, 'aw'], ['aw', 'aw', V, 'aw'],
   ['le', 'le', V, 'schwa'], ['a-schwa', 'a', V, 'schwa'], ['eigh', 'eigh', V, 'ay'], ['ey', 'ey', V, 'ay'],
   ['y-ee', 'y', V, 'ee'], ['ie-ee', 'ie', V, 'ee'],
+  // Appended with the curriculum extension: wh, n before k, quiet letters, soft endings and the advanced spellings.
+  ['wh', 'wh', C, 'w'], ['n-ng', 'n', C, 'ng'], ['a-aw', 'a', V, 'aw'], ['mb', 'mb', C, 'm'], ['gn', 'gn', C, 'n'],
+  ['ea-eh', 'ea', V, 'eh'], ['s-z', 's', C, 'z'], ['ce', 'ce', C, 's'], ['ge', 'ge', C, 'j'], ['ve', 've', C, 'v'],
+  ['ch-k', 'ch', C, 'k'], ['o-uh', 'o', V, 'uh'], ['ear-er', 'ear', V, 'er'], ['or-er', 'or', V, 'er'],
+  ['a-o', 'a', V, 'o'], ['y-ih', 'y', V, 'ih'], ['ough-aw', 'ough', V, 'aw'], ['augh-aw', 'augh', V, 'aw'],
+  ['st-s', 'st', C, 's'], ['mn', 'mn', C, 'm'],
   ['bb', 'bb', C, 'b'], ['dd', 'dd', C, 'd'], ['gg', 'gg', C, 'g'], ['mm', 'mm', C, 'm'],
   ['nn', 'nn', C, 'n'], ['pp', 'pp', C, 'p'], ['rr', 'rr', C, 'r'], ['tt', 'tt', C, 't'],
 ];
 
-const MORPHEMES: readonly [id: string, display: string][] = [
+/** `say` is given where the ending is not spoken as it is spelled (tion is "shun"). */
+const MORPHEMES: readonly [id: string, display: string, say?: string][] = [
   ['un', 'un'], ['re', 're'], ['pre', 'pre'], ['dis', 'dis'], ['suf-s', 's'], ['suf-es', 'es'],
   ['suf-ing', 'ing'], ['suf-ed', 'ed'], ['suf-er', 'er'], ['suf-est', 'est'], ['suf-ly', 'ly'],
   ['suf-ful', 'ful'], ['suf-less', 'less'],
+  ['suf-ness', 'ness'], ['suf-ment', 'ment'], ['suf-er-who', 'er'], ['suf-able', 'able'], ['mis', 'mis'], ['sub', 'sub'],
+  ['ture', 'ture', 'chur'], ['tion', 'tion', 'shun'], ['ssion', 'ssion', 'shun'], ['ous', 'ous', 'us'],
 ];
 
 const all: Grapheme[] = [
   ...SOUNDS.map(([id, display, kind, phoneme]) => ({ id, display, kind, phoneme })),
-  ...MORPHEMES.map(([id, display]) => ({ id, display, kind: 'morpheme' as const, phoneme: null, say: display })),
+  ...MORPHEMES.map(([id, display, say]) => ({ id, display, kind: 'morpheme' as const, phoneme: null, say: say ?? display })),
 ];
 
 export const GRAPHEMES: GraphemeCatalog = new Map(all.map((g) => [g.id, g]));

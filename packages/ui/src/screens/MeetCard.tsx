@@ -80,7 +80,7 @@ function useBasicPresentation(audio: AudioPort, basic: boolean, unit: Unit, exam
     };
     void run();
     return () => { live = false; };
-  }, [audio, basic, unit, examples, tips, only, listening]);
+  }, [audio, basic, unit, examples, tips, only, listening, story]);
   return active;
 }
 

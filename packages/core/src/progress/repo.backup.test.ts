@@ -91,4 +91,26 @@ describe('checkBackup', () => {
     const { checkBackup } = await import('./backup');
     expect(() => checkBackup('{"app":"other","format":1}')).toThrow(/not a PhoniX backup/);
   });
+  it('mergeAll joins the same explorer, adds new ones and keeps this device\'s settings', async () => {
+    const { repo } = await seeded();
+    const json = await repo.exportAll();
+    const other = make();
+    await other.repo.saveProfile(profile('p1', 'Avie'));
+    await other.repo.saveProgress({ ...emptyProgress('p1'), stickers: ['w1-u02'], wordsRead: 9 });
+    await other.repo.saveProfile(profile('p2', 'Ben'));
+    await other.repo.mergeAll(json);
+    expect((await other.repo.profiles()).map((p) => p.name)).toEqual(['Avie', 'Ben']);
+    const joined = await other.repo.progress('p1');
+    expect([...joined.stickers].sort()).toEqual(['w1-u01', 'w1-u02']);
+    expect(joined.wordsRead).toBe(9);
+    expect((await other.repo.household()).accent).toBe('us');
+  });
+  it('mergeAll refuses a bad file or too many explorers and writes nothing', async () => {
+    const { repo } = await seeded();
+    const before = await repo.exportAll();
+    await expect(repo.mergeAll('{}')).rejects.toThrow(/not a PhoniX backup/);
+    const crowd = Array.from({ length: BACKUP_MAX_PROFILES }, (_, i) => profile(`c${i}`));
+    await expect(repo.mergeAll(backupOf({ profiles: crowd, progress: {} }))).rejects.toThrow(/One device can hold/);
+    expect(await repo.exportAll()).toBe(before);
+  });
 });

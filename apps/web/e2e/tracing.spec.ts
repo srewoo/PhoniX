@@ -5,8 +5,7 @@ import { onboard } from './helpers';
 
 const SHOTS = '/private/tmp/claude-502/-Users-sharajrewoo-DemoReposQA-PhoniX/cd99bbc4-0680-43ad-913f-fadd9b0e9b69/scratchpad/teaching/shots';
 
-/** Stroke points of t (UK print: the stem, then the bar) in the 0..100 box. */
-const T_STEM: readonly [number, number][] = [[46, 16], [46, 76]];
+/** Stroke points of the bar of t (UK print) in the 0..100 box. */
 const T_BAR: readonly [number, number][] = [[32, 38], [62, 38]];
 
 async function openTrace(page: Page): Promise<void> {

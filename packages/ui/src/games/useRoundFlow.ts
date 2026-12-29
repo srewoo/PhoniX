@@ -37,6 +37,8 @@ function useFlowTimers() {
   // A pending advance must not fire after the game unmounts (e.g. "Back to the map").
   useEffect(() => {
     alive.current = true;
+    // These refs hold timers, not page elements: the latest one is exactly what must be cancelled.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     return () => { alive.current = false; clearTimeout(timer.current); clearTimeout(replay.current); };
   }, []);
   return { alive, timer, replay };
